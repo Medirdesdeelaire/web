@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soluciones del capítulo 8 · Del vuelo al plano</title>
+<link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../#avisos">Avisos</a></nav></div></header>
+<main class="pagina"><div class="wrap">
+  <p class="migas">Capítulo 8 · Planificación del vuelo</p>
+  <h1>Soluciones comentadas</h1>
+  <p class="lead">Intenta resolver cada ejercicio antes de mirar la solución. Puedes comprobar los cálculos con la <a href="../cap8-calculadora/">calculadora del plan de vuelo</a>.</p>
+
+  <h2>1. Plan completo</h2>
+  <p>Parcela de 600 × 250 m, GSD de 3 cm, cámara de 13,2 mm, 8,8 mm y 5472 × 3648 px, solapes 80 / 70 %, velocidad 9 m/s.</p>
+  <table>
+    <tr><th>Paso</th><th>Cálculo</th><th style="text-align:right">Resultado</th></tr>
+    <tr><td>Altura</td><td>0,03 × 8,8 × 5472 / 13,2</td><td class="v">109 m</td></tr>
+    <tr><td>Huella</td><td>5472 × 0,03 · 3648 × 0,03</td><td class="v">164 × 109 m</td></tr>
+    <tr><td>Separación entre pasadas</td><td>0,30 × 164,2 = 49,2 m → 250 / 49,2 = 5,1 → 6 intervalos</td><td class="v">7 pasadas</td></tr>
+    <tr><td>Distancia entre disparos</td><td>0,20 × 109,4 = 21,9 m → 600 / 21,9 = 27,4 → 28 intervalos</td><td class="v">29 fotos</td></tr>
+    <tr><td>Total</td><td>7 × 29, más una foto en cada extremo</td><td class="v">203 · ≈ 217</td></tr>
+    <tr><td>Fotos movidas</td><td>9 m/s × 1/1000 s = 9 mm = 0,3 GSD</td><td class="v">correcto</td></tr>
+    <tr><td>Tiempo</td><td>≈ 4,5 km a 9 m/s, más giros</td><td class="v">≈ 11 min</td></tr>
+  </table>
+
+  <h2>2. La ladera</h2>
+  <p>Volando a 110 m sobre el despegue, en la parte alta (80 m más arriba) el dron pasa a solo <b>30 m del suelo</b>. Allí la huella mide 164 × 30 / 109 ≈ <b>45 m</b> de ancho, menos que los 49 m entre pasadas: <b>no hay solape lateral y quedan franjas sin fotografiar</b>.</p>
+  <p>Si despegara en la parte alta, sobre la parte baja volaría a 110 + 80 = <b>190 m</b> del suelo: supera el límite de 120 m y además el GSD empeora hasta unos 5 cm. La solución es el seguimiento del terreno.</p>
+
+  <h2>3. La iglesia</h2>
+  <div class="caja">No hay una única solución correcta: esta es una propuesta razonable para una iglesia con torre de 20 m en una plaza.</div>
+  <ul>
+    <li><b>Rejilla cenital</b> de la plaza y el entorno a unos 50 m, con 80 / 70 %, para el contexto y las cubiertas.</li>
+    <li><b>Órbita baja</b> a unos 25 m de altura y 30 m de radio, cámara a −30°, una foto cada 10° (36 fotos).</li>
+    <li><b>Órbita alta</b> a unos 40 m, cámara a −45°, otra foto cada 10° (36 fotos), para enlazar fachadas y cubiertas.</li>
+    <li><b>Fotos manuales</b> de la portada y los detalles a 5–10 m, con solape entre ellas.</li>
+  </ul>
+  <p>En total, unas 150–200 fotos. Comprueba antes las coordinaciones: en zona urbana suele haber restricciones (capítulo 3).</p>
+
+  <h2>4. En el software</h2>
+  <p>El resumen del programa debe coincidir con tu cálculo a mano con diferencias pequeñas, de un 5–10 %. Se deben sobre todo al margen exterior que añade cada programa y a cómo cuenta los giros. Si la diferencia es mayor, revisa la cámara elegida, los solapes y la dirección de las pasadas.</p>
+</div></main>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../privacidad.html">Privacidad</a></span></div></footer>
+</body>
+</html>
