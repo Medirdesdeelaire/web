@@ -127,3 +127,15 @@ td.v{font-family:var(--mono);text-align:right;white-space:nowrap}
   .fila{grid-template-columns:1fr}
   .res{position:static}
 }
+
+/* ajustes de legibilidad y portada sin deformar (dic. 2026) */
+:root{--grey:#454C57}
+body{color:#1B1E23}
+.lead{color:#3A414C}
+.libro{transform:none !important;width:min(320px,78vw);height:auto;aspect-ratio:770/1100;object-fit:cover;border-radius:3px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35),0 24px 60px rgba(0,0,0,.55)}
+.hero::after{background:linear-gradient(90deg,rgba(6,16,30,.95) 0%,rgba(6,16,30,.82) 50%,rgba(6,16,30,.55) 100%)}
+.hero .sub{font-weight:400;color:#E6EEF5}
+.hero .estado{color:#C9D6E2}
+.nav a{color:#E6EEF5}
+.brand{color:#E6F4F2}
