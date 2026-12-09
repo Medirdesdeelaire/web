@@ -1,0 +1,11 @@
+TALAIMENDI · Nube de puntos de una ladera con vegetación (Zarautz, Gipuzkoa)
+PRÁCTICA   Capítulo 12: limpieza, submuestreo y clasificación del suelo
+
+SISTEMA     ETRS89 · UTM huso 30N (EPSG:25830)
+NUBE        6,853,010 puntos · formato LAZ (LAS 1.4 comprimido)
+EXTENSIÓN   X 569657.5 – 570185.3 · Y 4793005.9 – 4793463.7
+COTAS       -16.68 – 92.82 m
+MDT         GeoTIFF de 32 bits, celda de 0.25 m, con su .tfw y su .prj
+SOMBREADO   GeoTIFF de 8 bits del MDT, para usar de fondo en CAD o SIG
+USO         Datos de práctica del libro «Del vuelo al plano». Uso libre para aprender;
+            si los publicas, cita la fuente: Medir desde el aire · medirdesdeelaire.com

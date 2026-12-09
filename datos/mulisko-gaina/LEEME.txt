@@ -1,0 +1,12 @@
+MULISKO GAINA · Conjunto megalítico (Gipuzkoa)
+PRÁCTICA   Capítulo 13: MDT, sombreado y curvas de nivel
+ALTURAS     Relativas al levantamiento, no altitudes sobre el nivel del mar
+
+SISTEMA     ETRS89 · UTM huso 30N (EPSG:25830)
+NUBE        7,042,829 puntos · formato LAZ (LAS 1.4 comprimido)
+EXTENSIÓN   X 585524.4 – 585585.2 · Y 4786646.7 – 4786727.1
+COTAS       -9.49 – 6.39 m
+MDT         GeoTIFF de 32 bits, celda de 0.05 m, con su .tfw y su .prj
+SOMBREADO   GeoTIFF de 8 bits del MDT, para usar de fondo en CAD o SIG
+USO         Datos de práctica del libro «Del vuelo al plano». Uso libre para aprender;
+            si los publicas, cita la fuente: Medir desde el aire · medirdesdeelaire.com

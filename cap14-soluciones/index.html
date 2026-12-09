@@ -9,12 +9,17 @@
 <link rel="stylesheet" href="../assets/estilo.css">
 </head>
 <body>
-<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../#avisos">Avisos</a></nav></div></header>
+<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../paises/">Países</a><a href="../#avisos">Avisos</a></nav></div></header>
 <main class="pagina"><div class="wrap">
   <p class="migas">Capítulo 14 · Del modelo al plano: cartografía y CAD</p>
   <h1>Soluciones</h1>
   <p class="lead">Soluciones comentadas de los cinco ejercicios.</p>
-  <div class="caja aviso">Este recurso se publicará aquí junto con el libro. Si quieres que te avisemos, <a href="../#avisos">apúntate a los avisos</a>.</div>
+  <p class="lead" style="font-size:17px">Intenta resolver cada ejercicio antes de mirar la solución.</p><h2>1 a 3. Restituir, el plano y el cajetín</h2><p>Comprueba tres cosas: que cada elemento está en su capa, que los textos tienen la altura del papel multiplicada por la escala, y que el cajetín dice el sistema de referencia, el geoide y la equidistancia. La <a href="../cap14-plantilla/">plantilla</a> trae las capas y el cajetín preparados.</p><h2>4. La ortofoto en CAD</h2><p>Con el sombreado de <a href="../cap14-datos/">Oialeku</a>, de 737 × 734 píxeles. Su TFW dice:</p><pre>0.05           tamaño del píxel en X
+0              rotación
+0              rotación
+-0.05          tamaño del píxel en Y (negativo: las filas bajan)
+595223.975     X del centro del píxel superior izquierdo
+4789718.425    Y del centro del píxel superior izquierdo</pre><div class="tabla"><table><tr><th>Paso</th><th>Cálculo</th><th>Resultado</th></tr><tr><td>Esquina superior izquierda</td><td>Centro del píxel − medio píxel</td><td class="v">595 223,95 · 4 789 718,45</td></tr><tr><td>Y de la esquina inferior</td><td>4 789 718,45 − 734 × 0,05</td><td class="v">4 789 681,75</td></tr><tr><td>Punto de inserción</td><td>Esquina inferior izquierda</td><td class="v">595 223,95 · 4 789 681,75</td></tr><tr><td>Escala</td><td>737 × 0,05</td><td class="v">36,85</td></tr></table></div><div class="caja">El error más común es usar como esquina el centro del primer píxel: desplaza la imagen medio píxel. Con 5 cm no se nota; con una ortofoto de 25 cm, son 12,5 cm.</div><h2>5. Exportar</h2><p>En QCAD, las coordenadas de un punto deben tener seis cifras en X y siete en Y, y coincidir con las del proyecto. Si salen números pequeños, el DXF se exportó con un desplazamiento; si salen mil veces mayores, en milímetros.</p>
 </div></main>
 <footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../privacidad.html">Privacidad</a></span></div></footer>
 </body>

@@ -87,14 +87,17 @@
     <p class="lead">Los códigos QR del libro llevan aquí: herramientas, datos de práctica, soluciones y normativa actualizada.</p>
     <div class="grid3" style="margin-top:36px">
       <div class="tarjeta"><div class="tag">Herramienta</div><h3>Calculadora del plan de vuelo</h3><p>Altura, pasadas, fotos, tiempo y baterías a partir de la cámara, el GSD y los solapes.</p><a class="ir" href="cap8-calculadora/">Abrir la calculadora →</a></div>
+      <div class="tarjeta"><div class="tag">Datos</div><h3>Datos de práctica</h3><p>Nubes de puntos LAZ, MDT y sombreados reales, en ETRS89 / UTM 30, para hacer los ejercicios.</p><a class="ir" href="datos/">Ver los datos →</a></div>
+      <div class="tarjeta"><div class="tag">Plantillas</div><h3>Plantillas descargables</h3><p>Cuaderno de campo, plano con cajetín, informe de calidad, presupuesto, condiciones y LEEME.</p><a class="ir" href="plantillas/">Ver las plantillas →</a></div>
+      <div class="tarjeta"><div class="tag">Software</div><h3>Paso a paso</h3><p>Rutas de menú de cada capítulo, con una opción de pago y otra gratuita: Metashape, WebODM, CloudCompare, QGIS.</p><a class="ir" href="software/">Ver el paso a paso →</a></div>
+      <div class="tarjeta"><div class="tag">Ejercicios</div><h3>Soluciones comentadas</h3><p>Los cálculos resueltos y comentados de la práctica de cada capítulo, del 6 al 19.</p><a class="ir" href="cap6-soluciones/">Empezar por el capítulo 6 →</a></div>
       <div class="tarjeta"><div class="tag">App</div><h3>Altura 120</h3><p>Tests y repaso para los exámenes teóricos de AESA: A1/A3, A2 y escenarios estándar.</p><a class="ir" href="https://medirdesdeelaire.github.io/AESA-drones/">Abrir Altura 120 →</a></div>
-      <div class="tarjeta"><div class="tag">Capítulo 8</div><h3>Planificación del vuelo</h3><p>Soluciones comentadas, datos de práctica y paso a paso en el software.</p><a class="ir" href="cap8-soluciones/">Ver soluciones →</a></div>
     </div>
     <div style="margin-top:56px">
       <h3>Normativa por país</h3>
-      <p style="color:var(--grey);font-size:15.5px">El libro desarrolla el marco europeo y el caso español. Las fichas del resto de países se publican aquí y se actualizan cuando cambia la norma.</p>
-      <div class="paises"><span class="ok">España · UE</span><span>México</span><span>Colombia</span><span>Argentina</span><span>Chile</span><span>Perú</span><span>EE. UU.</span><span>Reino Unido</span></div>
-      <p class="estado" style="color:var(--grey)">Fichas en preparación</p>
+      <p style="color:var(--grey);font-size:15.5px">El libro desarrolla el marco europeo y el caso español. Las fichas del resto de países resumen la autoridad, las normas y el visor de zonas, y se revisan cuando cambia la norma.</p>
+      <div class="paises"><a class="ok" href="paises/espana/">España · UE</a><a href="paises/mexico/">México</a><a href="paises/colombia/">Colombia</a><a href="paises/argentina/">Argentina</a><a href="paises/chile/">Chile</a><a href="paises/peru/">Perú</a><a href="paises/estados-unidos/">EE. UU.</a><a href="paises/reino-unido/">Reino Unido</a><a href="paises/marruecos/">Marruecos</a></div>
+      <p class="estado" style="color:var(--grey)"><a href="paises/">Ver todas las fichas →</a></p>
     </div>
   </div>
 </section>
@@ -123,20 +126,16 @@
     <div class="kicker" style="color:var(--teal-l)">Avisos</div>
     <h2>Avísame cuando salga</h2>
     <p class="lead">Un correo cuando se publique el libro y cuando haya actualizaciones importantes de normativa o recursos. Nada más.</p>
-    <form class="alta" id="alta">
-      <div class="fila">
-        <input type="email" name="email" placeholder="Tu correo electrónico" required>
-        <select name="pais" required>
-          <option value="">País</option><option>España</option><option>México</option><option>Colombia</option><option>Argentina</option>
-          <option>Chile</option><option>Perú</option><option>Otro país de Hispanoamérica</option><option>Otro país</option>
-        </select>
+    <form class="alta" id="alta" method="POST" action="https://920af4eb.sibforms.com/serve/MUIFAAeAMPr0S_LsDmX1t1duQjThP695kFoU8jmlc5t0bVs7LRF-zykO0eknYaratSzM72p_hoI3YYpZgz1UPje4YshoJbYwi-ei2U_nBbaQcT0_aw5W5HJoxn-XTmitCFQ3Oc9aZimhhWTs4PLjhL1F3hAsly1MPV9EOzaWoDxs8TKsWX8hWXXAjNR9gdqosavFLbdLvxdkgIUUHw==">
+      <div class="fila uno">
+        <input type="email" name="EMAIL" autocomplete="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" required>
+        <button class="btn pri" type="submit">Apuntarme</button>
       </div>
-      <label class="check"><input type="checkbox" name="novedades" checked><span>Quiero recibir el aviso de publicación y las actualizaciones del libro.</span></label>
-      <label class="check"><input type="checkbox" name="sts"><span>Me interesa examinarme del práctico STS-01 en España.</span></label>
-      <label class="check"><input type="checkbox" name="acepto" required><span>He leído la <a href="privacidad.html">política de privacidad</a> y acepto que se usen mis datos para estos fines.</span></label>
-      <button class="btn pri" type="submit">Apuntarme</button>
-      <p class="gracias" id="gracias">Se ha abierto tu programa de correo con la solicitud: solo tienes que enviarla.</p>
-      <p class="legal">Puedes darte de baja en cualquier momento. Tus datos no se ceden a terceros.</p>
+      <label class="check"><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir los avisos del libro y he leído la <a href="privacidad.html">política de privacidad</a>.</span></label>
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">
+      <p class="gracias" id="gracias">Enviando…</p>
+      <p class="legal">Te llegará un correo para confirmar la suscripción. Puedes darte de baja en cualquier momento. Tus datos no se ceden a terceros.</p>
     </form>
   </div>
 </section>
@@ -150,15 +149,13 @@
 
 <script>
 document.getElementById("alta").addEventListener("submit", function (e) {
+  if (!window.fetch || !window.FormData) return;
   e.preventDefault();
-  var f = e.target, intereses = [];
-  if (f.novedades.checked) intereses.push("avisos del libro");
-  if (f.sts.checked) intereses.push("práctico STS-01");
-  var cuerpo = "Correo: " + f.email.value + "\nPaís: " + f.pais.value + "\nIntereses: " + (intereses.join(", ") || "ninguno") +
-               "\nAcepto la política de privacidad.";
-  location.href = "mailto:fpbidasoatopo@gmail.com?subject=" + encodeURIComponent("Alta en avisos · Del vuelo al plano") +
-                  "&body=" + encodeURIComponent(cuerpo);
-  document.getElementById("gracias").style.display = "block";
+  var f = e.target, g = document.getElementById("gracias");
+  g.style.display = "block";
+  fetch(f.action, { method: "POST", body: new FormData(f), mode: "no-cors" })
+    .then(function () { location.href = "gracias.html"; })
+    .catch(function () { f.submit(); });
 });
 </script>
 </body>

@@ -64,8 +64,8 @@ section.alt .tarjeta{background:var(--paper)}
 .tarjeta .ir{margin-top:16px;font-family:var(--sans);font-weight:600;font-size:14px}
 .tarjeta .tag{font-family:var(--mono);font-size:11.5px;color:var(--orange);letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase}
 .paises{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.paises span{font-family:var(--sans);font-size:13.5px;border:1px solid var(--line);border-radius:30px;padding:6px 14px;background:#fff;color:var(--ink)}
-.paises span.ok{border-color:var(--teal);color:var(--teal);font-weight:600}
+.paises span,.paises a{font-family:var(--sans);font-size:13.5px;border:1px solid var(--line);border-radius:30px;padding:6px 14px;background:#fff;color:var(--ink)}
+.paises span.ok,.paises a.ok{border-color:var(--teal);color:var(--teal);font-weight:600}
 .autorbox{border-left:3px solid var(--teal);padding-left:26px}
 .credenciales{list-style:none;margin-top:6px}
 .credenciales li{font-family:var(--sans);font-size:15px;padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
@@ -139,3 +139,29 @@ body{color:#1B1E23}
 .hero .estado{color:#C9D6E2}
 .nav a{color:#E6EEF5}
 .brand{color:#E6F4F2}
+/* páginas de recursos */
+.pagina h3{font-size:18px;margin:26px 0 8px}
+.pagina img.vista{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);margin:18px 0 6px}
+.pagina .pie{font-size:13.5px;color:var(--grey);margin:0 0 18px}
+.pagina code,.pagina pre{font-family:var(--mono);font-size:13.5px;background:#EEF2F5;border-radius:3px}
+.pagina code{padding:1px 5px}
+.pagina pre{padding:12px 14px;overflow-x:auto;line-height:1.5}
+.pagina td,.pagina th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pagina th{font-weight:600;background:#F3F6F8}
+.pagina td.v{text-align:right;white-space:nowrap;font-weight:600}
+.tabla{overflow-x:auto}
+.descargas{display:grid;gap:12px;margin:18px 0}
+.descarga{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.descarga b{display:block;font-family:var(--sans);font-size:15.5px}
+.descarga span{display:block;font-size:14px;color:var(--grey)}
+.descarga .btn{white-space:nowrap;padding:10px 16px;font-size:14px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:22px 0}
+.fichas a{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;color:inherit}
+.fichas a:hover{border-color:var(--teal);text-decoration:none}
+.fichas b{display:block;font-family:var(--sans);font-size:16.5px;margin-bottom:4px}
+.fichas span{font-size:14px;color:var(--grey)}
+.revisado{font-family:var(--mono);font-size:12.5px;color:var(--grey);letter-spacing:.04em}
+@media (max-width:600px){.descarga{flex-direction:column;align-items:flex-start}}
+.fila.uno{grid-template-columns:1fr auto}
+@media (max-width:600px){.fila.uno{grid-template-columns:1fr}}
+.paises a:hover{border-color:var(--teal);text-decoration:none}

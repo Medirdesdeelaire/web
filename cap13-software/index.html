@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="../assets/estilo.css">
 </head>
 <body>
-<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../#avisos">Avisos</a></nav></div></header>
+<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../paises/">Países</a><a href="../#avisos">Avisos</a></nav></div></header>
 <main class="pagina"><div class="wrap">
   <p class="migas">Capítulo 13 · MDT, ortomosaico y curvas de nivel</p>
   <h1>Paso a paso</h1>
   <p class="lead">Capturas de Metashape y QGIS para cada producto.</p>
-  <div class="caja aviso">Este recurso se publicará aquí junto con el libro. Si quieres que te avisemos, <a href="../#avisos">apúntate a los avisos</a>.</div>
+  <div class="caja">Rutas de menú de Agisoft Metashape 2.x en inglés, CloudCompare 2.13, QGIS 3.40 y WebODM. Si tu versión es otra, los nombres pueden cambiar ligeramente; el orden de los pasos, no.</div><h2>Metashape</h2><ol><li><code>Workflow › Build DEM</code>: origen <b>Point cloud</b>; para un MDT, en <b>Point classes</b> deja solo <code>Ground</code>. Fija el sistema y la resolución.</li><li><code>Workflow › Build Orthomosaic</code>: superficie <b>DEM</b> para terrenos y <b>Mesh</b> para edificios; modo de mezcla <code>Mosaic</code>.</li><li><code>Tools › Generate Contours</code> sobre el MDT, con la equidistancia elegida.</li><li><code>File › Export</code> para el MDE (GeoTIFF), el ortomosaico (GeoTIFF con su archivo de mundo) y las curvas (DXF o SHP).</li></ol><h2>QGIS (gratuito)</h2><ol><li><code>Raster › Analysis › Hillshade</code> sobre el MDT para revisarlo: los errores saltan a la vista.</li><li><code>Raster › Extraction › Contour</code>: intervalo, nombre del campo de altitud y archivo de salida.</li><li><code>Raster › Raster Calculator</code>: <code>"MDS@1" - "MDT@1"</code> para la altura de los objetos.</li><li><code>View › Elevation Profile</code>: dibuja la línea y añade las capas del MDT o de la nube.</li><li><code>Project › New Print Layout</code> para el plano: mapa, cuadrícula, escala, norte y cajetín.</li></ol><h2>WebODM (gratuito)</h2><p>Activa <code>dsm</code> y <code>dtm</code> en las opciones de la tarea y fija <code>dem-resolution</code> y <code>orthophoto-resolution</code> en centímetros por píxel. El MDT sale de la clasificación automática del suelo (<code>pc-classify</code>).</p>
 </div></main>
 <footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../privacidad.html">Privacidad</a></span></div></footer>
 </body>

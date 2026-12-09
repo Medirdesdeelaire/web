@@ -1,0 +1,12 @@
+OIALEKU · Crómlech (Gipuzkoa)
+PRÁCTICA   Capítulo 14: insertar el sombreado en CAD con su TFW y dibujar la planta
+ALTURAS     Las del procesado original; compruébalas antes de usarlas como altitudes
+
+SISTEMA     ETRS89 · UTM huso 30N (EPSG:25830)
+NUBE        3,882,902 puntos · formato LAZ (LAS 1.4 comprimido)
+EXTENSIÓN   X 595224.0 – 595260.8 · Y 4789681.8 – 4789718.4
+COTAS       551.19 – 557.34 m
+MDT         GeoTIFF de 32 bits, celda de 0.05 m, con su .tfw y su .prj
+SOMBREADO   GeoTIFF de 8 bits del MDT, para usar de fondo en CAD o SIG
+USO         Datos de práctica del libro «Del vuelo al plano». Uso libre para aprender;
+            si los publicas, cita la fuente: Medir desde el aire · medirdesdeelaire.com

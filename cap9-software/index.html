@@ -9,12 +9,15 @@
 <link rel="stylesheet" href="../assets/estilo.css">
 </head>
 <body>
-<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../#avisos">Avisos</a></nav></div></header>
+<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../paises/">Países</a><a href="../#avisos">Avisos</a></nav></div></header>
 <main class="pagina"><div class="wrap">
   <p class="migas">Capítulo 9 · Georreferenciación</p>
   <h1>Paso a paso</h1>
   <p class="lead">Capturas de cada programa, actualizadas por versión.</p>
-  <div class="caja aviso">Este recurso se publicará aquí junto con el libro. Si quieres que te avisemos, <a href="../#avisos">apúntate a los avisos</a>.</div>
+  <div class="caja">Rutas de menú de Agisoft Metashape 2.x en inglés, CloudCompare 2.13, QGIS 3.40 y WebODM. Si tu versión es otra, los nombres pueden cambiar ligeramente; el orden de los pasos, no.</div><h2>Metashape: puntos de apoyo y control</h2><ol><li>En el panel <b>Reference</b>, pulsa <b>Settings</b> (la rueda). Elige el sistema, por ejemplo ETRS89 / UTM zone 30N, con el geoide si lo has cargado (capítulo 11).</li><li>Precisiones: cámaras 0,02–0,05 m con RTK o 10 m sin RTK; marcadores 0,02 m; en <b>Image coordinates accuracy</b>, 0,5 px para los marcadores.</li><li><b>Import Reference</b> (icono de la carpeta) y elige el CSV con código, X, Y y Z. Indica el separador y el orden de las columnas.</li><li>Abre una foto donde se vea cada punto, clic derecho sobre la diana › <code>Place Marker</code>. Tras tres o cuatro fotos, el programa propone la posición en las demás: revísalas con el filtro de fotos del marcador.</li><li>Desmarca la casilla de los puntos de control para que no entren en el ajuste.</li><li>Pulsa <b>Optimize Cameras</b> y revisa la columna <b>Error</b>: el resumen separa los puntos de apoyo (<i>Control points</i>) de los de control (<i>Check points</i>).</li></ol><h2>WebODM (gratuito): el archivo gcp_list.txt</h2><p>Es un archivo de texto. La primera línea es el sistema; cada una de las siguientes, un punto visto en una foto:</p><pre>EPSG:25830
+582345.12 4794567.89 61.15 2734 1802 DJI_0042.JPG GCP01
+582345.12 4794567.89 61.15 1210 2988 DJI_0043.JPG GCP01
+…</pre><p>Columnas: X, Y, Z, columna y fila del píxel, nombre de la foto y código del punto. Las alturas deben estar ya en el sistema final, con el geoide aplicado. Para marcar los puntos sin escribir píxeles a mano, la herramienta <a href="https://www.opendronemap.org/webodm/" rel="noopener">GCP Interface de WebODM</a> o GCP Editor Pro. WebODM usa todos los puntos del archivo como apoyo: deja fuera los de control y compruébalos después sobre la ortofoto y el MDT en QGIS.</p><h2>Emlid Studio (gratuito): PPK</h2><ol><li>Elige <b>Drone data</b>.</li><li>Carga el archivo de observaciones del dron (rover), el de la base y, si lo tienes, el de efemérides.</li><li>Escribe las coordenadas de la base y la altura de la antena.</li><li>Añade la carpeta de las fotos y el archivo de marcas de tiempo del dron. Procesa: el programa escribe las posiciones corregidas en las fotos o en un CSV.</li></ol>
 </div></main>
 <footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../privacidad.html">Privacidad</a></span></div></footer>
 </body>

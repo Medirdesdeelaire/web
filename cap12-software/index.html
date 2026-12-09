@@ -9,12 +9,18 @@
 <link rel="stylesheet" href="../assets/estilo.css">
 </head>
 <body>
-<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../#avisos">Avisos</a></nav></div></header>
+<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><nav class="nav"><a href="../#recursos">Recursos</a><a href="../paises/">Países</a><a href="../#avisos">Avisos</a></nav></div></header>
 <main class="pagina"><div class="wrap">
   <p class="migas">Capítulo 12 · La nube de puntos</p>
   <h1>Paso a paso</h1>
   <p class="lead">Capturas de CloudCompare y Metashape para cada paso.</p>
-  <div class="caja aviso">Este recurso se publicará aquí junto con el libro. Si quieres que te avisemos, <a href="../#avisos">apúntate a los avisos</a>.</div>
+  <div class="caja">Rutas de menú de Agisoft Metashape 2.x en inglés, CloudCompare 2.13, QGIS 3.40 y WebODM. Si tu versión es otra, los nombres pueden cambiar ligeramente; el orden de los pasos, no.</div><h2>CloudCompare (gratuito)</h2><ol><li><code>File › Open</code> y acepta el desplazamiento global.</li><li>Recorta con la herramienta <code>Segment</code> (tijeras): dibuja el polígono, cierra con clic derecho y elige conservar el interior.</li><li><code>Tools › Clean › SOR filter</code>: <b>Number of points</b> 8 y <b>Standard deviation multiplier</b> 2. El resultado es una nube nueva sin los puntos aislados.</li><li><code>Edit › Subsample</code>: método <code>Space</code> con la distancia mínima entre puntos, por ejemplo 0,10 m.</li><li><code>Plugins › CSF Filter</code>: tipo de terreno (<i>Relief</i> para laderas), resolución de la tela de 0,5 a 1 m y umbral de 0,2 a 0,5 m. Salen dos nubes: suelo y no suelo.</li><li><code>Tools › Distances › Cloud/Cloud Dist.</code> para compararla con el LiDAR público.</li><li><code>File › Save</code>, en LAS o LAZ.</li></ol><h2>Metashape</h2><ol><li><code>Tools › Point Cloud › Classify Ground Points</code>: <b>Max angle</b> 15°, <b>Max distance</b> 1 m y <b>Cell size</b> 50 m como punto de partida; en laderas, aumenta el ángulo.</li><li>Para corregir a mano, selecciona los puntos y usa <code>Tools › Point Cloud › Assign Class</code>.</li><li><code>File › Export › Export Point Cloud</code>, eligiendo el formato, el sistema y los atributos.</li></ol><h2>PDAL (gratuito): el suelo por línea de comandos</h2><p>Para procesar muchas nubes iguales, un archivo <code>suelo.json</code>:</p><pre>[
+  "nube.laz",
+  { "type": "filters.outlier", "method": "statistical", "mean_k": 8, "multiplier": 2 },
+  { "type": "filters.smrf" },
+  { "type": "filters.range", "limits": "Classification[2:2]" },
+  "suelo.laz"
+]</pre><p>Se ejecuta con <code>pdal pipeline suelo.json</code>. QGIS incluye las herramientas de PDAL en la caja de herramientas de procesos.</p>
 </div></main>
 <footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../privacidad.html">Privacidad</a></span></div></footer>
 </body>
