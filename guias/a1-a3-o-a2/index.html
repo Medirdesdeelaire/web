@@ -52,10 +52,18 @@
 .ctas img{height:72px;width:auto;border-radius:6px;align-self:flex-start}
 .ctas b{color:var(--navy);font-size:16px}
 .ctas span.ir{color:var(--teal);font-weight:600;margin-top:auto}
+.saber{display:flex;gap:12px;align-items:flex-start;background:#EEF6F4;border-radius:8px;padding:12px 16px;margin:18px 0;font-family:var(--sans);font-size:14.5px;line-height:1.5}
+.saber svg{flex:0 0 20px;margin-top:1px}.saber a{font-weight:600;white-space:nowrap}
+.linea{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 10px;font-family:var(--sans);font-size:13.5px}
+.linea::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 70%,var(--orange) 70%,#C2334D 100%)}
+.linea div{position:relative;padding-top:28px;padding-right:10px}
+.linea div::before{content:"";position:absolute;top:2px;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--teal)}
+.linea div.fin::before{border-color:#C2334D}.linea div.av::before{border-color:var(--orange)}
+.linea b{display:block;color:var(--navy);font-size:14.5px}
 .guia details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}
 .guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
 .guia details p{margin:10px 0 0}
-@media (max-width:760px){.camino{grid-template-columns:1fr 1fr}.cert,.ctas,.selector .fila{grid-template-columns:1fr}}
+@media (max-width:760px){.linea{grid-template-columns:1fr 1fr;row-gap:14px}.linea::before{display:none}.camino{grid-template-columns:1fr 1fr}.cert,.ctas,.selector .fila{grid-template-columns:1fr}}
 </style><main class="pagina guia"><div class="wrap">
   <p class="migas"><a href="../../">Medir desde el aire</a> · <a href="../">Guías</a> · A1/A3 o A2</p>
   <h1>A1/A3 o A2: qué certificado necesitas</h1>
@@ -84,6 +92,7 @@
   <p>La clase la pone el fabricante y suele estar en el propio dron y en la caja. Manda la etiqueta, no el peso:</p>
   <div class="tabla"><table><tr><th>Tu dron</th><th>Dónde vuela</th><th>Qué certificado necesitas</th></tr><tr><td>C0, menos de 250 g</td><td>A1</td><td>Ninguno: leer el manual del fabricante</td></tr><tr><td>C1, menos de 900 g</td><td>A1</td><td>A1/A3</td></tr><tr><td>C2, menos de 4 kg</td><td>A2, o A3 lejos de la gente</td><td>A2 para volar cerca de personas; A1/A3 en A3</td></tr><tr><td>C3 o C4, menos de 25 kg</td><td>A3</td><td>A1/A3</td></tr><tr><td>Sin etiqueta, menos de 250 g</td><td>A1</td><td>Ninguno</td></tr><tr><td>Sin etiqueta, de 250 g a 25 kg</td><td>Solo A3</td><td>A1/A3</td></tr></table></div>
   <p class="leyenda">Los límites son de masa máxima de despegue, con la carga incluida: si a un dron de 860 g le pones un accesorio de 60 g, deja de caber en la C1.</p>
+  <p class="saber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F8A84" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span><b>Saber más:</b> las clases de C0 a C4, los drones sin etiqueta y las reglas de toda la categoría abierta, en el capítulo 5 de <i>Piloto de dron</i>. <a href="https://www.amazon.es/dp/B0HVKPKWBM" rel="noopener">Ver el libro en Amazon →</a></span></p>
 
   <h2>Los dos certificados, frente a frente</h2>
   <div class="tabla"><table><tr><th></th><th>A1/A3</th><th>A2</th></tr><tr><td>Requisito previo</td><td>Registro de operador y curso en línea de AESA</td><td>Tener el A1/A3</td></tr><tr><td>Práctica</td><td>No</td><td>Autoformación que declaras tú, en condiciones de A3</td></tr><tr><td>Examen</td><td>40 preguntas en línea; aprobado con 30</td><td>30 preguntas televigilado; aprobado con 23</td></tr><tr><td>Precio</td><td>Gratis</td><td>Gratis</td></tr><tr><td>Seguro</td><td>No obligatorio por debajo de 20 kg</td><td>Obligatorio</td></tr><tr><td>Validez</td><td>5 años</td><td>5 años</td></tr></table></div>
@@ -102,6 +111,7 @@
 
   <h2>La autoformación práctica del A2</h2>
   <p>El A2 tiene una parte práctica, pero no la evalúa nadie: es una <b>autoformación</b> que declaras tú al matricularte. Se hace en condiciones de A3, lejos de personas, con el dron que vas a usar, y debe cubrir la preparación del vuelo, el vuelo normal y las situaciones anormales. Aprovéchala para conocer el modo de baja velocidad, el comportamiento con viento y la vuelta a casa antes de volar cerca de gente.</p>
+  <p class="saber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F8A84" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span><b>Saber más:</b> qué practicar en la autoformación del A2 y cómo declararla, en el capítulo 21 de <i>Piloto de dron</i>. <a href="https://www.amazon.es/dp/B0HVKPKWBM" rel="noopener">Ver el libro en Amazon →</a></span></p>
 
   <h2>Errores frecuentes</h2>
   <ul><li><b>Tratar un dron antiguo de 900 g sin etiqueta como un C1.</b> Sin etiqueta, va a A3.</li><li><b>Sacarse el A2 para volar un C1.</b> No añade nada: el C1 ya vuela en A1.</li><li><b>Pensar que el A2 permite sobrevolar personas.</b> Permite acercarse, nunca pasar por encima.</li><li><b>Olvidar el seguro en A2.</b> Es obligatorio.</li></ul>
@@ -116,6 +126,7 @@
   <h2>Preguntas frecuentes</h2>
   <details><summary>¿Puedo sacarme el A2 sin tener el A1/A3?</summary><p>No. El A2 exige tener antes el certificado A1/A3 y declarar la autoformación práctica al matricularte del examen.</p></details><details><summary>¿El A2 me sirve si mi dron es C1?</summary><p>No te añade nada: un C1 ya vuela en A1 con el certificado A1/A3. El A2 solo sirve para volar un dron C2 cerca de personas.</p></details><details><summary>¿Con el A2 puedo volar sobre la gente?</summary><p>No. En A2 no se sobrevuela a nadie: hay que mantener 30 m en horizontal con las personas que no participan, o 5 m con el modo de baja velocidad. Y nunca sobre aglomeraciones, con ningún dron.</p></details><details><summary>Tengo un dron antiguo de 900 g sin etiqueta, ¿es un C1?</summary><p>No. Sin etiqueta de clase, un dron de 250 g o más solo puede volar en A3, lejos de la gente, desde el 1 de enero de 2024.</p></details><details><summary>¿El seguro es obligatorio en A1/A3?</summary><p>En España, en A1 y A3 con menos de 20 kg no es obligatorio, aunque es muy recomendable. En A2 sí lo es.</p></details><details><summary>¿Me conviene el A2 si voy a hacer el STS?</summary><p>No es obligatorio, pero quien tiene el A2 hace un examen teórico del STS más corto: 30 preguntas en 30 minutos en lugar de 40 en 40.</p></details>
   <div class="caja" style="margin-top:34px">La normativa cambia. Esta guía recoge lo vigente en diciembre de 2026; antes de volar, comprueba los requisitos en la web de <a href="https://www.seguridadaerea.gob.es" rel="noopener">AESA</a>.</div>
+  <h2>Más guías</h2><ul><li><a href="../como-sacar-el-carnet-de-dron/">Cómo sacarse el carnet de dron en 2027</a></li><li><a href="../que-es-el-sts-01/">Qué es el STS-01 y cómo conseguirlo</a></li><li><a href="../revalidar-certificado-dron/">Cómo revalidar el certificado de dron</a></li><li><a href="../donde-puedo-volar-mi-dron/">Dónde puedo volar mi dron</a></li></ul>
 </div></main>
 <div class="compra"><div class="wrap"><span><b>Piloto de dron</b> · ya en Kindle; la tapa blanda a todo color, en unos días</span><a class="btn pri" href="https://www.amazon.es/dp/B0HVKPKWBM" rel="noopener">Comprar en Amazon</a></div></div>
 <footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../../autor/">Sobre el autor</a> · <a href="../../privacidad.html">Privacidad</a></span></div></footer>
