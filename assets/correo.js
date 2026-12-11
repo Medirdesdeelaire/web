@@ -5,7 +5,7 @@
 (function () {
   var BREVO = "https://920af4eb.sibforms.com/serve/MUIFAAeAMPr0S_LsDmX1t1duQjThP695kFoU8jmlc5t0bVs7LRF-zykO0eknYaratSzM72p_hoI3YYpZgz1UPje4YshoJbYwi-ei2U_nBbaQcT0_aw5W5HJoxn-XTmitCFQ3Oc9aZimhhWTs4PLjhL1F3hAsly1MPV9EOzaWoDxs8TKsWX8hWXXAjNR9gdqosavFLbdLvxdkgIUUHw==";
   var LLAVE = "mda_correo";
-  var CONTACTO = "fpbidasoatopo@gmail.com";
+  var CONTACTO = "flydonostia@gmail.com";
   var PRIVACIDAD = "https://medirdesdeelaire.com/privacidad.html";
 
   function desbloqueado() { try { return localStorage.getItem(LLAVE) === "1"; } catch (e) { return false; } }
