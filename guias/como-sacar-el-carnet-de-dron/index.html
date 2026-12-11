@@ -52,10 +52,18 @@
 .ctas img{height:72px;width:auto;border-radius:6px;align-self:flex-start}
 .ctas b{color:var(--navy);font-size:16px}
 .ctas span.ir{color:var(--teal);font-weight:600;margin-top:auto}
+.saber{display:flex;gap:10px;align-items:flex-start;border-left:2px solid var(--teal-l);padding:4px 0 4px 14px;margin:22px 0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--grey)}
+.saber svg{flex:0 0 20px;margin-top:1px}.saber a{font-weight:600;white-space:nowrap}
+.linea{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 10px;font-family:var(--sans);font-size:13.5px}
+.linea::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 70%,var(--orange) 70%,#C2334D 100%)}
+.linea div{position:relative;padding-top:28px;padding-right:10px}
+.linea div::before{content:"";position:absolute;top:2px;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--teal)}
+.linea div.fin::before{border-color:#C2334D}.linea div.av::before{border-color:var(--orange)}
+.linea b{display:block;color:var(--navy);font-size:14.5px}
 .guia details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}
 .guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
 .guia details p{margin:10px 0 0}
-@media (max-width:760px){.camino{grid-template-columns:1fr 1fr}.cert,.ctas,.selector .fila{grid-template-columns:1fr}}
+@media (max-width:760px){.linea{grid-template-columns:1fr 1fr;row-gap:14px}.linea::before{display:none}.camino{grid-template-columns:1fr 1fr}.cert,.ctas,.selector .fila{grid-template-columns:1fr}}
 </style><main class="pagina guia"><div class="wrap">
   <p class="migas"><a href="../../">Medir desde el aire</a> · <a href="../">Guías</a> · Carnet de dron</p>
   <h1>Cómo sacarse el carnet de dron en 2027</h1>
@@ -122,7 +130,8 @@
       <dt>Examen</dt><dd>40 preguntas en 40 minutos; con el A2, 30 en 30</dd>
       <dt>Aprobado</dt><dd>75 %</dd><dt>Precio</dt><dd>Teoría gratis; la práctica, de pago</dd></dl></div>
   </div>
-  <p>Los tres valen <b>cinco años</b> y sirven en toda la Unión Europea, además de Noruega, Islandia, Liechtenstein y Suiza. Antes de que caduquen se revalidan con un examen.</p>
+  <p>Los tres valen <b>cinco años</b> y sirven en toda la Unión Europea, además de Noruega, Islandia, Liechtenstein y Suiza. Antes de que caduquen se revalidan con un examen (<a href="../revalidar-certificado-dron/">cómo revalidar</a>).</p>
+  <p class="saber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F8A84" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg><span><b>Saber más:</b> el temario oficial, el día del examen y un plan de estudio de cuatro semanas, en el capítulo 20 de <i>Piloto de dron</i>. <a href="https://www.amazon.es/dp/B0HVKPKWBM" rel="noopener">Ver el libro →</a></span></p>
 
   <h2>Antes de matricularte: tu identidad digital</h2>
   <p>Todo se hace en la sede electrónica de AESA, y sin una identidad digital en orden no se puede ni empezar. Prepárala con calma, no la víspera:</p>
@@ -133,6 +142,7 @@
   <p>La buena noticia: <b>todos los exámenes de AESA son gratis</b>. Solo la práctica del STS tiene coste obligatorio.</p>
   <div class="tabla"><table><tr><th>Paso</th><th>Si lo haces por tu cuenta</th><th>Con un curso (precios anunciados en diciembre de 2026)</th></tr><tr><td>Registro de operador</td><td>En la sede de AESA</td><td>Lo haces tú igualmente</td></tr><tr><td>A1/A3</td><td><b>Gratis</b> en AESA</td><td>Gratis en AESA, o de regalo en los cursos</td></tr><tr><td>A2</td><td><b>Gratis</b>: examen de AESA y autoprácticas con tu dron</td><td>Cursos en línea desde unos 100 €</td></tr><tr><td>STS</td><td>Teoría <b>gratis</b>; pagas solo la práctica (en Orio, 250 €)</td><td>Teoría y una jornada de prácticas por unos 400 a 500 €</td></tr></table></div>
   <p class="leyenda">Los precios de los cursos cambian y cada escuela incluye cosas distintas. Pide siempre el detalle por escrito: horas de vuelo, si ponen el dron y si te ayudan con los trámites.</p>
+  <div class="caja" style="border-left-color:var(--orange)"><b>Antes de pagar un curso, ten en cuenta</b> que el curso y el examen del A1/A3, los exámenes del A2 y del STS, la autoformación del A2 y la revalidación son gratuitos. Si un curso te los incluye «de regalo», no te está regalando nada: lo único que de verdad se paga es la práctica del STS.</div>
 
   <h2>Los errores que más se repiten</h2>
   <ul><li><b>Creer que los drones de menos de 250 g no tienen papeles.</b> Si llevan cámara, su dueño tiene que registrarse como operador.</li><li><b>Pensar que el STS teórico basta para volar en un escenario.</b> Falta la formación práctica y la declaración del operador.</li><li><b>Dejar la notificación de AESA sin abrir.</b> El plazo para examinarte corre igual.</li><li><b>Olvidar el seguro.</b> Es obligatorio en A2, en la categoría específica y siempre a partir de 20 kg.</li></ul>
@@ -148,6 +158,7 @@
   <details><summary>¿Hace falta carnet para un dron de menos de 250 gramos?</summary><p>No hace falta examen para volar en A1 con un dron C0 o de menos de 250 g: basta con leer el manual del fabricante. Pero si lleva cámara, y casi todos la llevan, su dueño tiene que registrarse como operador en AESA.</p></details><details><summary>¿Cuánto cuesta sacarse el carnet de dron?</summary><p>Los exámenes de AESA son gratuitos: el A1/A3, el A2 y la teoría del STS. Solo la formación práctica del STS tiene un coste obligatorio, porque se hace con una entidad reconocida o un operador. Los cursos completos se anuncian desde unos 100 € el A2 hasta 400 o 500 € el STS con una jornada de prácticas.</p></details><details><summary>¿Se puede sacar el carnet de dron sin hacer un curso?</summary><p>Sí. La teoría del A1/A3, el A2 y el STS se puede preparar por tu cuenta y los exámenes los hace AESA. La única parte que no se puede hacer solo es la práctica del STS.</p></details><details><summary>¿Cuánto tiempo vale el carnet de dron?</summary><p>Cinco años. Antes de que caduque se revalida con un examen; si caduca, hay que renovarlo desde cero.</p></details><details><summary>¿El carnet de dron español vale en otros países?</summary><p>Sí. Los certificados que expide AESA valen en toda la Unión Europea y también en Noruega, Islandia, Liechtenstein y Suiza.</p></details><details><summary>¿Qué necesito para hacer el examen en la web de AESA?</summary><p>Una identidad digital: certificado digital (por ejemplo, el de la FNMT o el DNI electrónico) o Cl@ve, y Autofirma para firmar. Los resultados llegan por notificación electrónica, que conviene aceptar en cuanto llega.</p></details>
 
   <div class="caja" style="margin-top:34px">La normativa cambia. Esta guía recoge lo vigente en diciembre de 2026; antes de examinarte o de un trabajo, comprueba los requisitos en la web de <a href="https://www.seguridadaerea.gob.es" rel="noopener">AESA</a>.</div>
+  <h2>Más guías</h2><ul><li><a href="../que-es-el-sts-01/">Qué es el STS-01 y cómo conseguirlo</a></li><li><a href="../a1-a3-o-a2/">A1/A3 o A2: qué certificado necesitas</a></li><li><a href="../revalidar-certificado-dron/">Cómo revalidar el certificado de dron</a></li><li><a href="../donde-puedo-volar-mi-dron/">Dónde puedo volar mi dron</a></li></ul>
 </div></main>
 <div class="compra"><div class="wrap"><span><b>Piloto de dron</b> · ya en Kindle; la tapa blanda a todo color, en unos días</span><a class="btn pri" href="https://www.amazon.es/dp/B0HVKPKWBM" rel="noopener">Comprar en Amazon</a></div></div>
 <footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../../autor/">Sobre el autor</a> · <a href="../../privacidad.html">Privacidad</a></span></div></footer>
