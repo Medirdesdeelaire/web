@@ -169,3 +169,18 @@ body{color:#1B1E23}
 @media (max-width:600px){.fila.uno{grid-template-columns:1fr}}
 .paises a:hover{border-color:var(--teal);text-decoration:none}
 .compra{background:#0B1B30;color:#E6EEF5;padding:18px 0}.compra .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.compra b{color:#fff}
+/* menú en el móvil */
+.menu{display:none;background:none;border:0;padding:12px;margin-right:-12px;cursor:pointer}
+.menu span,.menu span::before,.menu span::after{display:block;width:22px;height:2px;background:#E6EEF5;border-radius:2px;position:relative;transition:transform .2s,background .2s,top .2s}
+.menu span::before,.menu span::after{content:"";position:absolute;left:0}
+.menu span::before{top:-7px}.menu span::after{top:7px}
+.top.abierto .menu span{background:transparent}
+.top.abierto .menu span::before{top:0;transform:rotate(45deg)}
+.top.abierto .menu span::after{top:0;transform:rotate(-45deg)}
+@media (max-width:860px){
+  .menu{display:block}
+  .top.claro{position:relative;z-index:5}
+  .top.abierto .nav{display:flex;flex-direction:column;gap:0;position:absolute;top:72px;left:0;right:0;background:var(--navy-d);padding:6px 20px 14px;box-shadow:0 14px 24px rgba(0,0,0,.25)}
+  .top.abierto .nav a{font-size:16px;padding:13px 0;color:#E6EEF5;border-bottom:1px solid rgba(255,255,255,.08)}
+  .top.abierto .nav a:last-child{border-bottom:0}
+}
