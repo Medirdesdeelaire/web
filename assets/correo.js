@@ -20,6 +20,7 @@
     ".mda-caja label input{margin-top:3px;flex:none;width:18px;height:18px;accent-color:#E07A3F}" +
     ".mda-caja a{color:#7FD6CB}" +
     ".mda-btn{display:block;width:100%;box-sizing:border-box;text-align:center;padding:13px 16px;border:0;border-radius:10px;background:#E07A3F;color:#fff !important;font:600 16px system-ui,sans-serif;cursor:pointer;text-decoration:none;margin-top:6px}" +
+    ".mda-btn2{background:#1B3550;border:1px solid #3A5A78}" +
     ".mda-sec{display:block;width:100%;padding:11px;border:0;background:none;color:#8FA6BA;font:14px system-ui,sans-serif;cursor:pointer;margin-top:4px}" +
     ".mda-x{position:absolute;top:8px;right:10px;border:0;background:none;color:#8FA6BA;font-size:26px;line-height:1;cursor:pointer}" +
     ".mda-nota{font-size:12.5px !important;color:#8FA6BA !important;margin:12px 0 0 !important}" +
@@ -31,10 +32,48 @@
     var s = document.createElement("style"); s.id = "mda-css"; s.textContent = CSS; document.head.appendChild(s);
   }
 
+  var ASUNTO = "Examen práctico STS-01 · lista de interesados";
+  var CUERPO = "Hola:\n\nMe gustaría apuntarme a la formación y el examen práctico del escenario STS-01 en Orio.\n\nProvincia: \nFechas que me vienen bien: \nTeléfono (opcional): \n\nGracias.";
   function mailtoSTS() {
-    var asunto = "Examen práctico STS-01 · lista de interesados";
-    var cuerpo = "Hola:\n\nMe gustaría apuntarme a la formación y el examen práctico del escenario STS-01 en Orio.\n\nProvincia: \nFechas que me vienen bien: \nTeléfono (opcional): \n\nGracias.";
-    return "mailto:" + CONTACTO + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+    return "mailto:" + CONTACTO + "?subject=" + encodeURIComponent(ASUNTO) + "&body=" + encodeURIComponent(CUERPO);
+  }
+  function gmailSTS() {
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONTACTO) + "&su=" + encodeURIComponent(ASUNTO) + "&body=" + encodeURIComponent(CUERPO);
+  }
+  /* Tres caminos, porque un enlace mailto no hace nada si el ordenador no tiene un programa de correo configurado. */
+  function opcionesSTS() {
+    return '<a class="mda-btn" href="' + gmailSTS() + '" target="_blank" rel="noopener">Escribir con Gmail</a>' +
+      '<a class="mda-btn mda-btn2" href="' + mailtoSTS() + '">Abrir mi programa de correo</a>' +
+      '<button type="button" class="mda-btn mda-btn2" data-mda-copiar>Copiar la dirección y el texto</button>' +
+      '<p class="mda-nota">O escribe tú a <b style="color:#fff;user-select:all">' + CONTACTO + '</b> con tu provincia y las fechas que te vienen bien.</p>';
+  }
+  function copiar(b) {
+    var txt = CONTACTO + "\n\nAsunto: " + ASUNTO + "\n\n" + CUERPO;
+    var hecho = function () { b.textContent = "Copiado ✓ · pégalo en tu correo"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(hecho, function () { a_mano(txt); hecho(); }); }
+    else { a_mano(txt); hecho(); }
+  }
+  function a_mano(txt) {
+    var t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove();
+  }
+  function cablear(caja) {
+    var b = caja.querySelector("[data-mda-copiar]"); if (b) b.onclick = function () { copiar(b); };
+  }
+  function contactoSTS() {
+    estilo();
+    var velo = document.createElement("div");
+    velo.className = "mda-velo";
+    velo.innerHTML = '<div class="mda-caja" role="dialog" aria-modal="true" aria-labelledby="mda-t2">' +
+      '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
+      '<h2 id="mda-t2">Apúntate al práctico del STS-01</h2>' +
+      "<p>Envía un correo con tu provincia y las fechas que te vienen bien. Te contestaré con la próxima convocatoria en Orio.</p>" +
+      opcionesSTS() + "</div>";
+    document.body.appendChild(velo);
+    var cerrar = function () { velo.remove(); };
+    velo.querySelector(".mda-x").onclick = cerrar;
+    velo.addEventListener("click", function (e) { if (e.target === velo) cerrar(); });
+    cablear(velo);
   }
 
   function pedir(op, alDesbloquear) {
@@ -77,9 +116,10 @@
         f.innerHTML = '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
           "<h2>¡Listo! Un último paso</h2>" +
           "<p>Para apuntarte al <b>examen práctico del STS-01</b> en Orio, envía este correo con tu provincia y las fechas que te vienen bien. Te contestaré con la próxima convocatoria.</p>" +
-          '<a class="mda-btn" href="' + mailtoSTS() + '">Enviar el correo</a>' +
+          opcionesSTS() +
           '<button type="button" class="mda-sec">Continuar</button>' +
           '<p class="mda-nota">Recuerda confirmar también la suscripción desde el correo que te acaba de llegar.</p>';
+        cablear(f);
         var seguir = function () { cerrar(); if (alDesbloquear) alDesbloquear(); };
         f.querySelector(".mda-x").onclick = seguir; f.querySelector(".mda-sec").onclick = seguir;
       }).catch(function () {
@@ -89,5 +129,5 @@
     });
   }
 
-  window.MDA = { desbloqueado: desbloqueado, pedir: pedir, mailtoSTS: mailtoSTS };
+  window.MDA = { desbloqueado: desbloqueado, pedir: pedir, mailtoSTS: mailtoSTS, gmailSTS: gmailSTS, contactoSTS: contactoSTS };
 })();
