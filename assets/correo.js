@@ -33,7 +33,7 @@
 
   function mailtoSTS() {
     var asunto = "Examen práctico STS-01 · lista de interesados";
-    var cuerpo = "Hola:\n\nMe gustaría que me avisaras de la próxima convocatoria del examen práctico del escenario STS-01.\n\nProvincia: \nTeléfono (opcional): \n\nGracias.";
+    var cuerpo = "Hola:\n\nMe gustaría apuntarme a la formación y el examen práctico del escenario STS-01 en Orio.\n\nProvincia: \nFechas que me vienen bien: \nTeléfono (opcional): \n\nGracias.";
     return "mailto:" + CONTACTO + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
   }
 
@@ -50,7 +50,7 @@
       "<p>" + (op.texto || "Solo te pedimos tu correo. Te avisaremos de novedades de normativa y de los libros de la serie. Nada más.") + "</p>" +
       '<input type="email" name="EMAIL" autocomplete="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" required>' +
       '<label><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir los avisos de Medir desde el aire y he leído la <a href="' + PRIVACIDAD + '" target="_blank" rel="noopener">política de privacidad</a>.</span></label>' +
-      '<label class="mda-sts"><input type="checkbox" class="mda-quiere"><span>Vivo en España y me gustaría hacer el <b>examen práctico del STS-01</b> cuando haya convocatoria. <i>Opcional.</i></span></label>' +
+      '<label class="mda-sts"><input type="checkbox" class="mda-quiere"><span>Vivo en España y me gustaría hacer el <b>examen práctico del STS-01</b>. <i>Opcional.</i><br><small style="color:#8FA6BA">Cada mes en Orio (Gipuzkoa) · formación y examen en una mañana · 150 € con el certificado · <a href="https://medirdesdeelaire.com/practico-sts-01/" target="_blank" rel="noopener">Detalles</a></small></span></label>' +
       '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
       '<input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">' +
       '<p class="mda-err"></p>' +
@@ -76,7 +76,7 @@
         if (!quiere) { cerrar(); if (alDesbloquear) alDesbloquear(); return; }
         f.innerHTML = '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
           "<h2>¡Listo! Un último paso</h2>" +
-          "<p>Para entrar en la lista del <b>examen práctico del STS-01</b>, envía este correo indicando tu provincia. Te avisaré cuando haya convocatoria.</p>" +
+          "<p>Para apuntarte al <b>examen práctico del STS-01</b> en Orio, envía este correo con tu provincia y las fechas que te vienen bien. Te contestaré con la próxima convocatoria.</p>" +
           '<a class="mda-btn" href="' + mailtoSTS() + '">Enviar el correo</a>' +
           '<button type="button" class="mda-sec">Continuar</button>' +
           '<p class="mda-nota">Recuerda confirmar también la suscripción desde el correo que te acaba de llegar.</p>';
