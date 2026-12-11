@@ -1,4 +1,4 @@
-const CACHE = "altura120-v22";
+const CACHE = "altura120-v23";
 const FICHEROS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "../../assets/correo.js"];
 
 self.addEventListener("install", (e) => {
