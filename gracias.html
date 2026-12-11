@@ -23,7 +23,7 @@
   <p class="lead">Te hemos enviado un mensaje para confirmar la suscripción.</p>
   <div class="caja">Abre el correo de confirmación y pulsa el enlace. Si no lo ves en unos minutos, mira en la carpeta de correo no deseado o en «Promociones».</div><p>Mientras tanto, puedes ver los <a href="./#recursos">recursos del libro</a> o preparar los exámenes de AESA con <a href="https://medirdesdeelaire.com/altura-120/app/">Altura 120</a>.</p>
 <div class="caja" id="sts" style="display:none"><b>Examen práctico del STS-01.</b> Para entrar en la lista de interesados, envía este correo indicando tu provincia. Te avisaré cuando haya convocatoria.<p style="margin-top:14px"><a class="btn pri" id="sts-mail" href="#">Enviar el correo</a></p></div>
-<script src="assets/correo.js"></script><script>if (/[?&]sts=1/.test(location.search)) { document.getElementById("sts").style.display = "block"; document.getElementById("sts-mail").href = MDA.mailtoSTS(); }</script>
+<script src="assets/correo.js"></script><script>if (/[?&]sts=1/.test(location.search)) { document.getElementById("sts").style.display = "block"; var sm = document.getElementById("sts-mail"); sm.href = MDA.mailtoSTS(); sm.onclick = function (e) { e.preventDefault(); MDA.contactoSTS(); }; }</script>
 </div></main>
 <div class="compra"><div class="wrap"><span><b>Del vuelo al plano</b> · tapa blanda a todo color y Kindle</span><a class="btn pri" href="https://www.amazon.es/dp/B0HVJFZL2J" rel="noopener">Comprar en Amazon</a></div></div>
 <footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="privacidad.html">Privacidad</a></span></div></footer>
