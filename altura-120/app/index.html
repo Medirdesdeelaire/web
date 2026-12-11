@@ -277,6 +277,7 @@ body h1, body h2, body h3, body .cond {
 <noscript><p>Esta aplicación necesita JavaScript activado para funcionar.</p></noscript>
 </main>
 <nav class="nav" id="nav"></nav>
+<script src="../../assets/correo.js"></script>
 <script>const TRACKS = {
   a13: {
     id: "a13",
@@ -3781,7 +3782,7 @@ function vResultado() {
     <div class="bar" style="margin-top:14px"><div class="fill" style="width:${p}%"></div><span class="bug" style="left:${corte}%"></span></div>
   </div>
 
-  <div class="card">
+  ${MDA_OK() ? `<div class="card">
     <h3>Diagnóstico por materia</h3>
     <div class="diag">
       ${temas
@@ -3800,7 +3801,7 @@ function vResultado() {
             .join("")}</div>`
         : ""
     }
-  </div>
+  </div>` : velado()}
 
   ${
     fallos.length
@@ -4009,6 +4010,13 @@ function pintar() {
   window.scrollTo(0, 0);
 }
 
+function MDA_OK() { return !window.MDA || window.MDA.desbloqueado(); }
+function velado() {
+  return `<div class="card"><h3>Diagnóstico por materia</h3>
+    <p class="note">Mira qué materia falla y practica solo esa. Se desbloquea gratis con tu correo, igual que los simulacros y el repaso espaciado.</p>
+    <button class="btn" data-a="desbloquear">Desbloquear gratis</button></div>`;
+}
+
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-a]");
   if (!b) return;
@@ -4073,6 +4081,27 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 
+</script>
+<script>
+/* ---------- simulacros, repaso espaciado y diagnóstico: gratis con correo (assets/correo.js) ---------- */
+(function () {
+  var CERRADO = { examen: 1, reval: 1, repasar: 1, ciega: 1, desbloquear: 1 };
+  function relanzar(a, v) {
+    var t = document.createElement("button"); t.dataset.a = a; if (v != null) t.dataset.v = v;
+    t.style.display = "none"; document.body.appendChild(t); t.click(); t.remove();
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-a]"); if (!b || !window.MDA) return;
+    var a = b.dataset.a, v = b.dataset.v;
+    if (!(CERRADO[a] || (a === "tab" && v === "repaso"))) return;
+    if (MDA.desbloqueado()) { if (a === "desbloquear") pintar(); return; }
+    ev.stopImmediatePropagation(); ev.preventDefault();
+    MDA.pedir({ titulo: "Altura 120 completa, gratis",
+                texto: "Los simulacros con cronómetro, el repaso espaciado y el diagnóstico por materia se desbloquean con tu correo. Te avisaremos de novedades de normativa y de los libros. Nada más.",
+                boton: "Desbloquear Altura 120" },
+              function () { if (a === "desbloquear") pintar(); else relanzar(a, v); });
+  }, true);
+})();
 </script>
 </body>
 </html>
