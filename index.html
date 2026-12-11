@@ -151,6 +151,7 @@
         <button class="btn pri" type="submit">Apuntarme</button>
       </div>
       <label class="check"><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir los avisos del libro y he leído la <a href="privacidad.html">política de privacidad</a>.</span></label>
+      <label class="check"><input type="checkbox" class="mda-quiere-home"><span>Vivo en España y me gustaría hacer el examen práctico del STS-01 cuando haya convocatoria. <i>Opcional.</i></span></label>
       <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">
       <p class="gracias" id="gracias">Enviando…</p>
@@ -173,7 +174,7 @@ document.getElementById("alta").addEventListener("submit", function (e) {
   var f = e.target, g = document.getElementById("gracias");
   g.style.display = "block";
   fetch(f.action, { method: "POST", body: new FormData(f), mode: "no-cors" })
-    .then(function () { location.href = "gracias.html"; })
+    .then(function () { location.href = f.querySelector(".mda-quiere-home").checked ? "gracias.html?sts=1" : "gracias.html"; })
     .catch(function () { f.submit(); });
 });
 </script>
