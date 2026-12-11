@@ -23,6 +23,9 @@ p+p{margin-top:14px}
 .brand:hover{text-decoration:none;color:#fff}
 .nav{display:flex;gap:26px}
 .nav a{font-family:var(--sans);font-size:14px;color:#D2DFEA}
+.nav a{white-space:nowrap}
+@media (max-width:1180px){.nav{gap:16px}.nav a{font-size:13px}}
+@media (max-width:1000px){.brand{white-space:nowrap}}
 .nav a:hover{color:#fff;text-decoration:none}
 .top.claro{position:static;background:var(--navy-d)}
 
