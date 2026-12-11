@@ -237,6 +237,14 @@ body{color:#1B1E23}
 .ps-cifras b{display:block;font-family:var(--serif);font-size:48px;line-height:1.1;color:var(--navy);margin:4px 0 8px}
 .ps-cifras p{font-size:15.5px;color:var(--ink)}
 .ps-nota{font-family:var(--sans);font-size:13.5px;color:var(--grey)}
+.ps-gratis{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 34px}
+.ps-gratis h3{font-family:var(--serif);font-size:23px;color:var(--navy);margin:0 0 16px}
+.ps-gratis ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 34px}
+.ps-gratis li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;font-size:15.5px;line-height:1.55}
+.ps-gratis li span{justify-self:start;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);border:1px solid var(--teal-l);border-radius:20px;padding:3px 9px;margin-top:2px}
+.ps-gratis li span.tu{color:var(--navy);border-color:var(--line)}
+.ps-gratis>p{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink)}
+@media (max-width:860px){.ps-gratis{padding:22px 20px}.ps-gratis ul{grid-template-columns:1fr}}
 @media (max-width:860px){
   .ps-cifras{grid-template-columns:1fr}
   .ps-hero .wrap{grid-template-columns:1fr}
