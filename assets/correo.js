@@ -46,7 +46,7 @@
     return '<a class="mda-btn" href="' + gmailSTS() + '" target="_blank" rel="noopener">Escribir con Gmail</a>' +
       '<a class="mda-btn mda-btn2" href="' + mailtoSTS() + '">Abrir mi programa de correo</a>' +
       '<button type="button" class="mda-btn mda-btn2" data-mda-copiar>Copiar la dirección y el texto</button>' +
-      '<p class="mda-nota">O escribe tú a <b style="color:#fff;user-select:all">' + CONTACTO + '</b> para reservar plaza.</p>';
+      '<p class="mda-nota">Te contestaré personalmente para confirmar la plaza.</p>';
   }
   function copiar(b) {
     var txt = CONTACTO + "\n\nAsunto: " + ASUNTO + "\n\n" + CUERPO;
