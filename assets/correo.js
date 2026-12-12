@@ -1,11 +1,10 @@
 /* Medir desde el aire · desbloqueo con correo (Brevo) y lista de interesados en el examen práctico STS-01.
    Uso: MDA.desbloqueado() → true/false · MDA.pedir({titulo, texto, boton}, alDesbloquear)
    El correo va al formulario de avisos de Brevo que ya existe (EMAIL + OPT_IN). La casilla del STS-01 no se envía
-   a Brevo: si se marca, se ofrece mandar un correo al autor. La marca de desbloqueo se guarda en este navegador. */
+   a Brevo: si se marca, se abre el formulario de inscripción del práctico. La marca de desbloqueo se guarda en este navegador. */
 (function () {
   var BREVO = "https://920af4eb.sibforms.com/serve/MUIFAAeAMPr0S_LsDmX1t1duQjThP695kFoU8jmlc5t0bVs7LRF-zykO0eknYaratSzM72p_hoI3YYpZgz1UPje4YshoJbYwi-ei2U_nBbaQcT0_aw5W5HJoxn-XTmitCFQ3Oc9aZimhhWTs4PLjhL1F3hAsly1MPV9EOzaWoDxs8TKsWX8hWXXAjNR9gdqosavFLbdLvxdkgIUUHw==";
   var LLAVE = "mda_correo";
-  var CONTACTO = "flydonostia@gmail.com";
   var PROXIMA = "sábado 30 de enero de 2027";  /* próxima convocatoria del práctico STS-01 */
   var PRIVACIDAD = "https://medirdesdeelaire.com/privacidad.html";
 
@@ -26,56 +25,100 @@
     ".mda-x{position:absolute;top:8px;right:10px;border:0;background:none;color:#8FA6BA;font-size:26px;line-height:1;cursor:pointer}" +
     ".mda-nota{font-size:12.5px !important;color:#8FA6BA !important;margin:12px 0 0 !important}" +
     ".mda-sts{border-top:1px solid #23405C;padding-top:10px;margin-top:4px}" +
-    ".mda-err{color:#F29B8F !important;font-size:14px !important;display:none}";
+    ".mda-err{color:#F29B8F !important;font-size:14px !important;display:none}" +
+    ".mda-ins{max-width:480px}" +
+    ".mda-fila{margin:0 0 12px;border:0;padding:0;min-width:0}" +
+    ".mda-et{display:block !important;margin:0 0 5px !important;font-size:13px !important;font-weight:600;letter-spacing:.02em;color:#9FB4C7 !important;cursor:default !important;padding:0}" +
+    ".mda-et i{font-weight:400}" +
+    ".mda-ins input:not([type=checkbox]):not([type=radio]),.mda-ins select,.mda-ins textarea{display:block;width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;border:1px solid #3A5A78;background:#081525;color:#fff;font:inherit;margin:0}" +
+    ".mda-ins input:focus,.mda-ins select:focus,.mda-ins textarea:focus{outline:2px solid #5FB8B0;outline-offset:1px;border-color:#5FB8B0}" +
+    ".mda-ins textarea{resize:vertical;min-height:58px}" +
+    ".mda-dos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}" +
+    "@media (max-width:420px){.mda-dos{grid-template-columns:1fr}}" +
+    ".mda-opc{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+    ".mda-opc label{margin:0;padding:10px 12px;border:1px solid #3A5A78;border-radius:10px;background:#081525;align-items:center}" +
+    ".mda-opc label:has(input:checked){border-color:#E07A3F;background:#1A2533}" +
+    ".mda-opc label input{margin-top:0}" +
+    ".mda-ok{background:#12352F;border:1px solid #2E6B61;border-radius:10px;padding:9px 12px;font-size:14px;color:#BFE9E2 !important}" +
+    ".mda-hecho{width:54px;height:54px;border-radius:50%;background:#12352F;border:1px solid #5FB8B0;color:#7FD6CB;font-size:28px;display:flex;align-items:center;justify-content:center;margin:4px 0 12px}";
 
   function estilo() {
     if (document.getElementById("mda-css")) return;
     var s = document.createElement("style"); s.id = "mda-css"; s.textContent = CSS; document.head.appendChild(s);
   }
 
-  var ASUNTO = "Examen práctico STS-01 · lista de interesados";
-  var CUERPO = "Hola:\n\nMe gustaría apuntarme a la formación y el examen práctico del escenario STS-01 en Orio.\n\nConvocatoria: " + PROXIMA + " (si no puedo, otra fecha: )\nProvincia: \nTeléfono (opcional): \n\nGracias.";
-  function mailtoSTS() {
-    return "mailto:" + CONTACTO + "?subject=" + encodeURIComponent(ASUNTO) + "&body=" + encodeURIComponent(CUERPO);
-  }
-  function gmailSTS() {
-    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONTACTO) + "&su=" + encodeURIComponent(ASUNTO) + "&body=" + encodeURIComponent(CUERPO);
-  }
-  /* Tres caminos, porque un enlace mailto no hace nada si el ordenador no tiene un programa de correo configurado. */
-  function opcionesSTS() {
-    return '<a class="mda-btn" href="' + gmailSTS() + '" target="_blank" rel="noopener">Escribir con Gmail</a>' +
-      '<a class="mda-btn mda-btn2" href="' + mailtoSTS() + '">Abrir mi programa de correo</a>' +
-      '<button type="button" class="mda-btn mda-btn2" data-mda-copiar>Copiar la dirección y el texto</button>' +
-      '<p class="mda-nota">Te contestaré personalmente para confirmar la plaza.</p>';
-  }
-  function copiar(b) {
-    var txt = CONTACTO + "\n\nAsunto: " + ASUNTO + "\n\n" + CUERPO;
-    var hecho = function () { b.textContent = "Copiado ✓ · pégalo en tu correo"; };
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(hecho, function () { a_mano(txt); hecho(); }); }
-    else { a_mano(txt); hecho(); }
-  }
-  function a_mano(txt) {
-    var t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove();
-  }
-  function cablear(caja) {
-    var b = caja.querySelector("[data-mda-copiar]"); if (b) b.onclick = function () { copiar(b); };
-  }
-  function contactoSTS() {
+  /* Inscripción al práctico: el formulario envía los datos a la hoja de cálculo del autor (Google Apps Script),
+     que los ordena por convocatoria y le avisa por correo. La dirección del autor no aparece en la web. */
+  var INSCRIPCION = "https://script.google.com/macros/s/AKfycbyJJp0U7W-qqgK-MRg05HZ6BE5ymx8GD6cY2n5WUx8_Pv2nzNrj-cmUv0BU05WPxxZWLg/exec";
+  var PROXIMA_ISO = "2027-01-30";
+  function mayus(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function inscripcionSTS(op) {
+    op = op || {};
     estilo();
     var velo = document.createElement("div");
     velo.className = "mda-velo";
-    velo.innerHTML = '<div class="mda-caja" role="dialog" aria-modal="true" aria-labelledby="mda-t2">' +
+    velo.innerHTML =
+      '<form class="mda-caja mda-ins" role="dialog" aria-modal="true" aria-labelledby="mda-t2" novalidate>' +
       '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
       '<h2 id="mda-t2">Apúntate al práctico del STS-01</h2>' +
-      "<p>Próxima convocatoria: <b>" + PROXIMA + "</b> en Orio. Envía este correo para reservar plaza y te la confirmaré.</p>" +
-      opcionesSTS() + "</div>";
+      (op.aviso ? '<p class="mda-ok">' + op.aviso + "</p>" : "") +
+      "<p>Formación y examen en una mañana, en Orio (Gipuzkoa). Se paga el día del examen. Rellena tus datos y te escribiré para confirmar la plaza.</p>" +
+      '<div class="mda-fila"><label class="mda-et" for="mda-nombre">Nombre y apellidos</label><input id="mda-nombre" name="nombre" autocomplete="name" required></div>' +
+      '<div class="mda-fila"><label class="mda-et" for="mda-correo">Correo electrónico</label><input id="mda-correo" type="email" name="correo" autocomplete="email" required value="' + esc(op.correo || "") + '"></div>' +
+      '<div class="mda-dos"><div class="mda-fila"><label class="mda-et" for="mda-tel">Teléfono <i>(opcional)</i></label><input id="mda-tel" type="tel" name="telefono" autocomplete="tel"></div>' +
+      '<div class="mda-fila"><label class="mda-et" for="mda-prov">Provincia</label><input id="mda-prov" name="provincia" autocomplete="address-level1"></div></div>' +
+      '<div class="mda-fila"><label class="mda-et" for="mda-conv">Convocatoria</label><select id="mda-conv" name="conv">' +
+      '<option value="' + PROXIMA_ISO + '">' + mayus(PROXIMA) + "</option>" +
+      '<option value="otra">No puedo ese día: avísame de la siguiente</option></select></div>' +
+      '<fieldset class="mda-fila"><legend class="mda-et">¿Tienes alguno de los libros de la serie?</legend>' +
+      '<div class="mda-opc"><label><input type="radio" name="libro" value="si"><span>Sí · <b>200 €</b></span></label>' +
+      '<label><input type="radio" name="libro" value="no" checked><span>No · <b>250 €</b></span></label></div></fieldset>' +
+      '<div class="mda-fila"><label class="mda-et" for="mda-notas">Algo que deba saber <i>(opcional)</i></label><textarea id="mda-notas" name="notas" rows="2" placeholder="Por ejemplo, si vienes con otra persona"></textarea></div>' +
+      '<input type="text" name="web" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
+      '<label><input type="checkbox" name="acepto"><span>He leído la <a href="' + PRIVACIDAD + '#sts" target="_blank" rel="noopener">política de privacidad</a>. Los datos solo se usan para organizar el práctico.</span></label>' +
+      '<p class="mda-err"></p>' +
+      '<button type="submit" class="mda-btn">Apuntarme</button>' +
+      '<p class="mda-nota">Apuntarte no te compromete a nada: la plaza queda reservada cuando te la confirme. Si es con libro, lo enseñas el día del examen.</p>' +
+      "</form>";
     document.body.appendChild(velo);
-    var cerrar = function () { velo.remove(); };
-    velo.querySelector(".mda-x").onclick = cerrar;
-    velo.addEventListener("click", function (e) { if (e.target === velo) cerrar(); });
-    cablear(velo);
+    var f = velo.querySelector("form"), err = velo.querySelector(".mda-err");
+    var fin = function () { velo.remove(); if (op.alCerrar) op.alCerrar(); };
+    velo.querySelector(".mda-x").onclick = fin;
+    velo.addEventListener("click", function (e) { if (e.target === velo) fin(); });
+    setTimeout(function () { var i = f.nombre; if (i) i.focus(); }, 50);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nombre = f.nombre.value.trim(), correo = f.correo.value.trim();
+      var fallo = !nombre ? "Escribe tu nombre." :
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) ? "Escribe un correo válido." :
+        !f.acepto.checked ? "Marca la casilla de la política de privacidad para continuar." : "";
+      if (fallo) { err.textContent = fallo; err.style.display = "block"; return; }
+      err.style.display = "none";
+      var otra = f.conv.value === "otra";
+      var libro = f.querySelector("input[name=libro]:checked");
+      var datos = new URLSearchParams({
+        web: f.web.value, nombre: nombre, correo: correo,
+        telefono: f.telefono.value.trim(), provincia: f.provincia.value.trim(), notas: f.notas.value.trim(),
+        convocatoria: otra ? "Próximas fechas" : mayus(PROXIMA), iso: otra ? "9999-12-31" : PROXIMA_ISO,
+        libro: libro ? libro.value : "no"
+      });
+      var b = f.querySelector(".mda-btn"); b.disabled = true; b.textContent = "Enviando…";
+      fetch(INSCRIPCION, { method: "POST", body: datos, mode: "no-cors" }).then(function () {
+        f.innerHTML = '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
+          '<div class="mda-hecho">✓</div><h2 id="mda-t2">¡Apuntado!</h2>' +
+          "<p>Gracias, " + esc(nombre.split(" ")[0]) + ". " + (otra ? "Te escribiré cuando haya una nueva convocatoria." : "Te escribiré a <b>" + esc(correo) + "</b> para confirmar tu plaza del " + PROXIMA + ".") + "</p>" +
+          '<p class="mda-nota">Si en unos días no ves mi respuesta, mira en la carpeta de correo no deseado.</p>' +
+          '<button type="button" class="mda-btn mda-btn2">Cerrar</button>';
+        f.querySelector(".mda-x").onclick = fin; f.querySelector(".mda-btn2").onclick = fin;
+      }).catch(function () {
+        b.disabled = false; b.textContent = "Apuntarme";
+        err.textContent = "No hay conexión. Inténtalo de nuevo cuando tengas internet."; err.style.display = "block";
+      });
+    });
   }
+  function contactoSTS() { inscripcionSTS(); }
 
   function pedir(op, alDesbloquear) {
     op = op || {};
@@ -114,15 +157,9 @@
       fetch(BREVO, { method: "POST", body: new FormData(f), mode: "no-cors" }).then(function () {
         marcar();
         if (!quiere) { cerrar(); if (alDesbloquear) alDesbloquear(); return; }
-        f.innerHTML = '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
-          "<h2>¡Listo! Un último paso</h2>" +
-          "<p>Para apuntarte al <b>examen práctico del STS-01</b> en Orio, envía este correo. La próxima convocatoria es el " + PROXIMA + ".</p>" +
-          opcionesSTS() +
-          '<button type="button" class="mda-sec">Continuar</button>' +
-          '<p class="mda-nota">Recuerda confirmar también la suscripción desde el correo que te acaba de llegar.</p>';
-        cablear(f);
-        var seguir = function () { cerrar(); if (alDesbloquear) alDesbloquear(); };
-        f.querySelector(".mda-x").onclick = seguir; f.querySelector(".mda-sec").onclick = seguir;
+        cerrar();
+        inscripcionSTS({ correo: correo, alCerrar: alDesbloquear,
+          aviso: "Suscripción hecha. Recuerda confirmarla desde el correo que te acaba de llegar." });
       }).catch(function () {
         b.disabled = false; b.textContent = op.boton || "Desbloquear gratis";
         err.textContent = "No hay conexión. Inténtalo de nuevo cuando tengas internet."; err.style.display = "block";
@@ -130,5 +167,5 @@
     });
   }
 
-  window.MDA = { desbloqueado: desbloqueado, pedir: pedir, mailtoSTS: mailtoSTS, gmailSTS: gmailSTS, contactoSTS: contactoSTS };
+  window.MDA = { desbloqueado: desbloqueado, pedir: pedir, inscripcionSTS: inscripcionSTS, contactoSTS: contactoSTS };
 })();
