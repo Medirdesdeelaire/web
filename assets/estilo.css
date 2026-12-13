@@ -202,11 +202,12 @@ body{color:#1B1E23}
 @media (max-width:860px){.hero::after{background:linear-gradient(180deg,rgba(6,16,30,.92) 0%,rgba(6,16,30,.80) 55%,rgba(6,16,30,.45) 100%)}}
 .ps-hero .wrap{grid-template-columns:1.05fr .95fr}
 .ps-hero h1{font-size:clamp(44px,6.4vw,74px)}
-.ps-libros{position:relative;height:440px}
-.ps-libros>*{position:absolute;top:50%;width:196px;height:auto;aspect-ratio:770/1100;border-radius:3px;box-shadow:0 22px 48px rgba(0,0,0,.45)}
-.ps-libros .l1{left:0;transform:translateY(-48%) rotate(-6deg)}
-.ps-libros .l2{left:50%;transform:translate(-50%,-52%);width:232px;z-index:2}
-.ps-libros .l3{right:0;top:64%;width:168px;transform:translateY(-50%) rotate(7deg);z-index:3;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.ps-libros{position:relative;height:440px;isolation:isolate}
+.ps-libros::before{content:"";position:absolute;left:50%;top:50%;width:125%;height:120%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(143,211,201,.5),rgba(143,211,201,.32) 62%,rgba(143,211,201,0));z-index:-1;pointer-events:none}
+.ps-libros>*{position:absolute;top:50%;width:196px;height:auto;aspect-ratio:770/1100;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 28px 60px rgba(0,0,0,.7)}
+.ps-libros .l1{left:0;transform:translateY(-47%) rotate(-7deg);z-index:2}
+.ps-libros .l2{left:56%;transform:translate(-50%,-50%);width:240px;z-index:3}
+.ps-libros .l3{right:-2%;top:36%;width:150px;transform:translateY(-50%) rotate(8deg);z-index:1;filter:brightness(.78) saturate(.8)}
 .ps-libros .l3 b{font-size:17px}.ps-libros .l3 small{font-size:9px}.ps-libros .l3 span{font-size:9.5px;padding:3px 8px}
 .ps-tercero{aspect-ratio:330/471;display:flex;flex-direction:column;justify-content:space-between;padding:18px 16px;color:#fff;font-family:var(--sans);
   background:radial-gradient(120% 80% at 80% 0%,#F2A23A 0%,rgba(242,162,58,0) 55%),linear-gradient(165deg,#2A0B24 0%,#7E1650 48%,#C2334D 100%)}
@@ -253,6 +254,6 @@ body{color:#1B1E23}
   .ps-cifras{grid-template-columns:1fr}
   .ps-hero .wrap{grid-template-columns:1fr}
   .ps-libros{height:330px;max-width:420px;width:100%;margin:0 auto}
-  .ps-libros>*{width:150px}.ps-libros .l2{width:172px}.ps-libros .l3{width:128px}
+  .ps-libros>*{width:150px}.ps-libros .l2{width:182px}.ps-libros .l3{width:118px}
   .ps-tomos,.ps-mas .wrap{grid-template-columns:1fr}
 }
