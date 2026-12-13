@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del modelo al plano CAD: de un vuelo de dron a un DXF topográfico</title>
+<meta name="description" content="Cómo convertir la ortofoto, la nube de puntos y el MDT de un vuelo con dron en un plano topográfico en DXF o DWG: restitución, capas, curvas de nivel, cajetín y exportación sin perder la georreferencia. Con software gratuito y de pago.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/guias/del-modelo-al-plano-cad/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Del modelo al plano CAD: de un vuelo de dron a un DXF topográfico"><meta property="og:description" content="Cómo convertir la ortofoto, la nube de puntos y el MDT de un vuelo con dron en un plano topográfico en DXF o DWG: restitución, capas, curvas de nivel, cajetín y exportación sin perder la georreferencia. Con software gratuito y de pago.">
+<meta property="og:url" content="https://medirdesdeelaire.com/guias/del-modelo-al-plano-cad/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/piloto-social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://medirdesdeelaire.com/guias/del-modelo-al-plano-cad/#articulo", "headline": "Del modelo al plano CAD: el paso que de verdad cobra el cliente", "description": "Cómo convertir la ortofoto, la nube de puntos y el MDT de un vuelo con dron en un plano topográfico en DXF o DWG: restitución, capas, curvas de nivel, cajetín y exportación sin perder la georreferencia. Con software gratuito y de pago.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "es", "mainEntityOfPage": "https://medirdesdeelaire.com/guias/del-modelo-al-plano-cad/", "image": "https://medirdesdeelaire.com/assets/guias/cad-restitucion.jpg", "author": {"@type": "Person", "name": "Dani Tena", "url": "https://medirdesdeelaire.com/autor/"}, "publisher": {"@type": "Organization", "name": "Medir desde el aire", "url": "https://medirdesdeelaire.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Se puede hacer un plano topográfico solo con un dron?", "acceptedAnswer": {"@type": "Answer", "text": "Sí en zonas abiertas, con una precisión de pocos centímetros si el apoyo GNSS está bien hecho. Bajo arbolado denso o en zonas muy ocultas hay que completar con topografía clásica."}}, {"@type": "Question", "name": "¿DXF o DWG?", "acceptedAnswer": {"@type": "Answer", "text": "El DXF lo abre cualquier programa de CAD y SIG; el DWG es el formato nativo de AutoCAD. Pregunta al cliente qué usa y, si dudas, entrega DXF y un PDF a escala."}}, {"@type": "Question", "name": "¿Por qué el plano aparece lejísimos o diminuto al abrirlo?", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre por las unidades (milímetros en lugar de metros) o porque se desplazó el dibujo al origen. Trabaja en metros y con coordenadas reales."}}, {"@type": "Question", "name": "¿Hay software gratuito para restituir?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: QGIS para dibujar sobre la ortofoto con las cotas del MDT, y QCAD o LibreCAD para terminar el plano en CAD."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://medirdesdeelaire.com/guias/"}, {"@type": "ListItem", "position": 3, "name": "Del modelo al plano CAD: el paso que de verdad cobra el cliente", "item": "https://medirdesdeelaire.com/guias/del-modelo-al-plano-cad/"}]}]}</script>
+<link rel="icon" href="../../assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<header class="top claro"><div class="wrap"><a class="brand" href="../../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../../piloto/">Piloto de dron</a><a href="../../piloto/recursos/">Recursos</a><a href="../../altura-120/">Altura 120</a><a href="../../practico-sts-01/">Práctico STS</a><a href="../../guias/">Guías</a><a href="../../#avisos">Avisos</a></nav></div></header>
+<style>
+.guia .meta{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;color:var(--grey);margin:4px 0 26px}
+.guia .meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.guia .meta a{color:var(--navy);font-weight:600}
+.rapida{background:var(--navy);color:#E6EEF5;border-radius:10px;padding:26px 28px;margin:26px 0 8px}
+.rapida h2{color:#fff;font-size:21px;margin:0 0 14px}
+.rapida ol{margin:0 0 0 20px} .rapida li{margin:8px 0;font-size:16.5px} .rapida b{color:#fff}
+.rapida a{color:var(--teal-l)}
+.camino{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 8px;counter-reset:p}
+.camino div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;padding:14px 12px;font-family:var(--sans);font-size:13.5px;line-height:1.4;position:relative}
+.camino div::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:600;font-size:13px;margin-bottom:8px}
+.camino b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.camino .opc{border-top-color:#9AA6B5} .camino .opc::before{background:#9AA6B5}
+.camino .pago{border-top-color:var(--orange)} .camino .pago::before{background:var(--orange)}
+.camino em{display:block;margin-top:8px;font-style:normal;font-weight:600;color:var(--teal)}
+.camino .pago em{color:var(--orange)} .camino .opc em{color:#6B7684}
+.leyenda{font-family:var(--sans);font-size:13px;color:var(--grey)}
+.selector{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:18px 0}
+.selector label{display:block;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--navy);margin:0 0 6px}
+.selector select{width:100%;font-family:var(--sans);font-size:15px;line-height:1.3;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;margin-bottom:14px}
+.selector .fila{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.resultado{border-radius:8px;padding:16px 18px;background:var(--navy-l);font-family:var(--sans);font-size:15px;line-height:1.5}
+.resultado b{display:block;font-size:19px;color:var(--navy);margin-bottom:4px}
+.cert{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.cert>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.cert h3{font-family:var(--serif);font-size:22px;margin:0 0 2px}
+.cert .para{font-family:var(--sans);font-size:13.5px;color:var(--grey);margin-bottom:10px}
+.cert dl{font-family:var(--sans);font-size:14px;margin:0}
+.cert dt{color:var(--grey);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-top:9px}
+.cert dd{margin:2px 0 0;color:var(--ink)}
+.ctas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.ctas a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.45}
+.ctas a:hover{text-decoration:none;border-color:var(--teal);box-shadow:0 6px 18px rgba(19,41,75,.08)}
+.ctas img{height:72px;width:auto;border-radius:6px;align-self:flex-start}
+.ctas b{color:var(--navy);font-size:16px}
+.ctas span.ir{color:var(--teal);font-weight:600;margin-top:auto}
+.saber{display:flex;gap:10px;align-items:flex-start;border-left:2px solid var(--teal-l);padding:4px 0 4px 14px;margin:22px 0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--grey)}
+.saber svg{flex:0 0 20px;margin-top:1px}.saber a{font-weight:600;white-space:nowrap}
+.linea{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 10px;font-family:var(--sans);font-size:13.5px}
+.linea::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--teal) 0%,var(--teal) 70%,var(--orange) 70%,#C2334D 100%)}
+.linea div{position:relative;padding-top:28px;padding-right:10px}
+.linea div::before{content:"";position:absolute;top:2px;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--teal)}
+.linea div.fin::before{border-color:#C2334D}.linea div.av::before{border-color:var(--orange)}
+.linea b{display:block;color:var(--navy);font-size:14.5px}
+.pq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.pq .tema{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.pq h3{font-family:var(--serif);font-size:18px;margin:4px 0 10px;color:var(--navy);line-height:1.35}
+.pq ol{list-style:upper-alpha;margin:0 0 6px 22px}.pq li{margin:6px 0;font-family:var(--sans);font-size:15px;cursor:pointer;border-radius:6px;padding:3px 8px}
+.pq li:hover{background:var(--navy-l)}.pq li.ok{background:#E3F2EF;font-weight:600}.pq li.ko{background:#FBE9DE;text-decoration:line-through}
+.pq details{border:0;padding:0;margin:8px 0 0;background:none}.pq summary{font-size:14px}
+.fig{margin:22px 0}.fig img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 34px rgba(11,27,48,.18)}
+.fig figcaption{font-family:var(--sans);font-size:13px;color:var(--grey);margin-top:8px}
+.gcalc{background:var(--navy);color:#E6EEF5;border-radius:12px;padding:24px 26px;margin:20px 0}
+.gcalc h3{font-family:var(--serif);color:#fff;font-size:21px;margin:0 0 4px}.gcalc p.s{font-family:var(--sans);font-size:13.5px;color:#B9C7D6;margin:0 0 16px}
+.gcalc .ent{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px}
+.gcalc label{font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:#B9C7D6;display:block}
+.gcalc input{width:100%;margin-top:4px;font-family:var(--sans);font-size:16px;padding:8px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff}
+.gcalc .sal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.gcalc .sal div{font-family:var(--sans);font-size:12px;color:#B9C7D6}.gcalc .sal b{display:block;font-family:var(--serif);font-size:22px;white-space:nowrap;color:#fff;font-weight:600;margin-top:2px}
+.gcalc .sal div:first-child b{color:#8FD3C9}
+@media (max-width:760px){.gcalc .ent,.gcalc .sal{grid-template-columns:1fr 1fr}}
+.guia details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}
+.guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
+.guia details p{margin:10px 0 0}
+@media (max-width:760px){.linea{grid-template-columns:1fr 1fr;row-gap:14px}.linea::before{display:none}.camino{grid-template-columns:1fr 1fr}.cert,.ctas,.selector .fila{grid-template-columns:1fr}}
+</style><main class="pagina guia"><div class="wrap">
+  <p class="migas"><a href="../../">Medir desde el aire</a> · <a href="../">Guías</a> · Del modelo al plano CAD</p>
+  <h1>Del modelo al plano CAD: el paso que de verdad cobra el cliente</h1>
+  <p class="lead">El cliente de un topógrafo casi nunca pide una nube de puntos: pide un plano. Esta guía explica cómo pasar del modelo al dibujo, cómo organizarlo para que parezca profesional y cómo exportarlo sin que llegue desplazado.</p>
+  <div class="meta"><img src="../../assets/autor.jpg" alt="" width="40" height="40"><span>Por <a href="../../autor/">Dani Tena</a>, ingeniero técnico en topografía · Actualizado en diciembre de 2026</span></div>
+  <div class="rapida"><h2>Del modelo al plano en seis pasos</h2><ol><li><b>Prepara los productos:</b> ortofoto con su archivo de mundo, MDT y curvas.</li><li><b>Abre una plantilla</b> con las capas, los textos y el cajetín ya creados.</li><li><b>Restituye</b> sobre la ortofoto lo que interesa al proyecto.</li><li><b>Dale la cota</b> con el MDT o la nube.</li><li><b>Completa el plano:</b> curvas, puntos de cota, rótulos y cajetín.</li><li><b>Exporta</b> en metros, con coordenadas reales, y comprueba que cae en su sitio.</li></ol></div>
+  <h2>Restituir: dibujar lo que importa</h2>
+  <p>Pasar del modelo al plano es <b>restituir</b>: dibujar sobre la ortofoto y la nube, como líneas, puntos y símbolos, los elementos que interesan al proyecto. Es la parte que más tiempo lleva y la que más depende del criterio del técnico, porque decide qué se dibuja y con qué precisión.</p>
+  <p>La ortofoto da la posición en planta; la nube y el MDT, la altura. Por eso se restituye sobre los dos: la línea se dibuja sobre la ortofoto y toma la cota del MDT, o se dibuja en 3D enganchando los vértices a la nube.</p>
+  <figure class="fig"><img src="../../assets/guias/cad-restitucion.jpg" alt="Restitución sobre la ortofoto de un camino, el borde del arbolado y árboles aislados, y el plano resultante con curvas de nivel" width="1400" height="551" loading="lazy"><figcaption>a) Camino, borde del arbolado y árboles aislados dibujados sobre la ortofoto. b) El plano: planimetría, curvas cada metro con maestras cada 5 m y puntos de cota. Del capítulo 14 de <i>Del vuelo al plano</i>.</figcaption></figure>
+  <div class="tabla"><table><tr><th>Grupo</th><th>Qué se dibuja</th></tr><tr><td>Vías</td><td>Bordes de calzada y de camino, aceras y bordillos</td></tr><tr><td>Construcciones</td><td>Edificios, muros, vallas y casetas</td></tr><tr><td>Terreno</td><td>Cabezas y pies de talud, cunetas y líneas de rotura</td></tr><tr><td>Vegetación</td><td>Límite del arbolado y árboles aislados</td></tr><tr><td>Servicios</td><td>Postes, arquetas, farolas y líneas eléctricas</td></tr></table></div>
+  <div class="caja"><b>Los edificios, por el pie.</b> En una ortofoto normal, los edificios altos se inclinan hacia fuera y el tejado no coincide con la base. El plano necesita la huella en el suelo: dibújala por el pie de la fachada en la nube, o usa una ortofoto verdadera.</div>
+  <h2>Capas: lo que hace que un plano parezca profesional</h2>
+  <p>Cada tipo de elemento va en su capa, con el color, el tipo de línea y el grosor definidos en la capa, no en cada objeto. Así se apaga la vegetación, se cambia el color de todas las curvas o se exporta solo la planimetría con un clic. Lo importante no es una convención concreta, sino usar siempre la misma, por ejemplo con nombres del tipo <code>GRUPO_ELEMENTO</code>.</p>
+  <p>Los textos se dimensionan pensando en el papel: la altura en el dibujo es la del papel por la escala. Un rótulo de 2 mm a escala 1:1000 mide 2 m en el dibujo.</p>
+  <div class="caja"><b>Empieza siempre desde una plantilla.</b> Tienes una <a href="../../cap14-plantilla/">plantilla DXF de plano topográfico con capas y cajetín</a> lista para usar, y <a href="../../cap14-datos/">datos reales de un crómlech</a> para practicar la restitución.</div>
+  <h2>El cajetín</h2>
+  <p>El cajetín identifica el plano y dice cómo leerlo: título y lugar, escala gráfica y numérica, <b>sistema de coordenadas y de altitudes</b>, fecha del vuelo, equidistancia de las curvas, autor y número de plano. Un DXF no guarda el sistema de coordenadas, así que si no está en el cajetín, el cliente no tiene forma de saberlo.</p>
+  <h2>Exportar sin perder la georreferencia</h2>
+  <p>El último paso es el que más trabajos estropea: un DXF que llega desplazado, a una escala absurda o sin cotas. Las reglas son sencillas:</p>
+  <ul><li><b>Unidades en metros</b> y coordenadas reales, sin llevar el dibujo al origen por comodidad.</li><li><b>Todo insertado en 0,0,0,</b> con escala 1 y rotación 0.</li><li><b>La altura viaja con el dibujo:</b> curvas como polilíneas con su elevación; puntos como bloques con número, cota y código.</li><li><b>La ortofoto, con su archivo de mundo</b> (TFW para un TIFF, JGW para un JPG): seis líneas con el tamaño del píxel y la posición de la esquina.</li></ul>
+  <figure class="fig"><img src="../../assets/guias/cad-georreferencia.jpg" alt="Los dos errores de georreferencia más frecuentes al pasar a CAD: milímetros en lugar de metros y coordenadas locales" width="1400" height="428" loading="lazy"><figcaption>Los dos errores más frecuentes al pasar a CAD: trabajar en milímetros en vez de en metros, y usar coordenadas locales en lugar de las reales. Del capítulo 14 de <i>Del vuelo al plano</i>.</figcaption></figure>
+  <div class="caja"><b>Si las líneas tiemblan al acercarte,</b> el problema no es el dibujo: muchos programas guardan con pocos decimales las coordenadas grandes, como los 4,7 millones de metros de la Y en UTM.</div>
+  <h2>Software: de pago o gratis</h2>
+  <div class="tabla"><table><tr><th>Tarea</th><th>De pago</th><th>Gratis</th></tr><tr><td>Curvas, MDT y ortofoto</td><td>Metashape, Pix4D</td><td>QGIS, WebODM</td></tr><tr><td>Restitución sobre ortofoto</td><td>AutoCAD, BricsCAD, Civil 3D</td><td>QCAD, LibreCAD, QGIS</td></tr><tr><td>Dibujo 3D sobre la nube</td><td>Civil 3D, TcpMDT</td><td>CloudCompare + QGIS</td></tr><tr><td>Entrega a SIG</td><td>ArcGIS</td><td>QGIS (GeoPackage, GeoTIFF)</td></tr></table></div>
+  <p>Las rutas de menú de cada programa están en el <a href="../../software/">paso a paso por capítulos</a>.</p>
+  <div class="ctas" style="grid-template-columns:1fr">
+    <a href="https://www.amazon.es/dp/B0HVJFZL2J" rel="noopener" style="flex-direction:row;align-items:center;gap:18px"><img src="../../assets/portada.jpg" alt="" width="70" height="100" style="height:100px"><span><b style="display:block">Del vuelo al plano</b>El capítulo 14 desarrolla la restitución, los levantamientos para proyecto, los alzados de patrimonio y la exportación a CAD, con casos reales.<br><span class="ir">Ver el libro en Amazon →</span></span></a>
+  </div>
+  <h2>Preguntas frecuentes</h2>
+<details><summary>¿Se puede hacer un plano topográfico solo con un dron?</summary><p>Sí en zonas abiertas, con una precisión de pocos centímetros si el apoyo GNSS está bien hecho. Bajo arbolado denso o en zonas muy ocultas hay que completar con topografía clásica.</p></details><details><summary>¿DXF o DWG?</summary><p>El DXF lo abre cualquier programa de CAD y SIG; el DWG es el formato nativo de AutoCAD. Pregunta al cliente qué usa y, si dudas, entrega DXF y un PDF a escala.</p></details><details><summary>¿Por qué el plano aparece lejísimos o diminuto al abrirlo?</summary><p>Casi siempre por las unidades (milímetros en lugar de metros) o porque se desplazó el dibujo al origen. Trabaja en metros y con coordenadas reales.</p></details><details><summary>¿Hay software gratuito para restituir?</summary><p>Sí: QGIS para dibujar sobre la ortofoto con las cotas del MDT, y QCAD o LibreCAD para terminar el plano en CAD.</p></details>
+  <h2>Más guías</h2><ul><li><a href="../fotogrametria-con-dron/">Fotogrametría con dron, paso a paso</a></li><li><a href="../dia-del-vuelo-fotogrametria/">El día del vuelo: lista paso a paso</a></li><li><a href="../cuanto-cobrar-trabajo-dron/">Cuánto cobrar por un trabajo con dron</a></li><li><a href="../">Todas las guías</a></li></ul>
+</div></main>
+<div class="compra"><div class="wrap"><span><b>Del vuelo al plano</b> · tapa blanda a todo color y Kindle</span><a class="btn pri" href="https://www.amazon.es/dp/B0HVJFZL2J" rel="noopener">Comprar en Amazon</a></div></div>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../../autor/">Sobre el autor</a> · <a href="../../privacidad.html">Privacidad</a></span></div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/aviso.js" defer></script>
+</body>
+</html>
