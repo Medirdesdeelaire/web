@@ -8,7 +8,11 @@
   var PROXIMA = "sábado 30 de enero de 2027";  /* próxima convocatoria del práctico STS-01 */
   var PRIVACIDAD = "https://medirdesdeelaire.com/privacidad.html";
 
-  function desbloqueado() { try { return localStorage.getItem(LLAVE) === "1"; } catch (e) { return false; } }
+  /* Modo aula (enlace para los alumnos del instituto: ?aula=120): todo abierto, sin correo, sin práctico ni avisos. Se recuerda en el dispositivo. */
+  var AULA = "mda_aula", ENLACE_AULA = /[?&]aula=120(&|$)/.test(location.search);
+  try { if (ENLACE_AULA) localStorage.setItem(AULA, "1"); } catch (e) {}
+  function enAula() { try { return ENLACE_AULA || localStorage.getItem(AULA) === "1"; } catch (e) { return ENLACE_AULA; } }
+  function desbloqueado() { if (enAula()) return true; try { return localStorage.getItem(LLAVE) === "1"; } catch (e) { return false; } }
   function marcar() { try { localStorage.setItem(LLAVE, "1"); } catch (e) {} }
 
   var CSS = ".mda-velo{position:fixed;inset:0;z-index:9999;background:rgba(4,10,18,.72);display:flex;align-items:center;justify-content:center;padding:16px}" +
@@ -121,6 +125,7 @@
   function contactoSTS() { inscripcionSTS(); }
 
   function pedir(op, alDesbloquear) {
+    if (enAula()) { if (alDesbloquear) alDesbloquear(); return; }
     op = op || {};
     if (desbloqueado()) { if (alDesbloquear) alDesbloquear(); return; }
     estilo();
@@ -167,5 +172,5 @@
     });
   }
 
-  window.MDA = { desbloqueado: desbloqueado, pedir: pedir, inscripcionSTS: inscripcionSTS, contactoSTS: contactoSTS };
+  window.MDA = { enAula: enAula, desbloqueado: desbloqueado, pedir: pedir, inscripcionSTS: inscripcionSTS, contactoSTS: contactoSTS };
 })();

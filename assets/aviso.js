@@ -7,6 +7,7 @@
       url: "https://www.amazon.es/dp/B0HVJFZL2J",
       desde: "2026-12-16T08:00:00Z", hasta: "2026-12-19T08:00:00Z", app: false }
   ];
+  try { if (/[?&]aula=120(&|$)/.test(location.search) || localStorage.getItem("mda_aula") === "1") return; } catch (e) {}
   var enApp = /\/altura-120\/app\//.test(location.pathname);
   var prueba = /[?&]aviso=prueba/.test(location.search);
   var ahora = Date.now(), p = null;
