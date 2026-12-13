@@ -91,6 +91,7 @@
         <div class="campo"><label for="int">Disparo mínimo cada (s)</label><input id="int" type="number" step="0.1" value="2"></div>
         <div class="campo"><label for="obt">Obturación 1/x (s)</label><input id="obt" type="number" value="1000"></div>
       </fieldset>
+      <button type="button" id="calcular" class="btn pri" style="width:100%;margin-top:12px;font:600 15px var(--sans);padding:11px;border:0;border-radius:6px;cursor:pointer">Calcular</button>
       <div class="alerta" id="al1">La altura supera los 120 m: en la UE no está permitido. Reduce el GSD o usa otra cámara.</div>
       <div class="alerta" id="al2">Durante la exposición el dron avanza más de 0,5 GSD: las fotos pueden salir movidas. Baja la velocidad o acorta la obturación.</div>
       <div class="alerta" id="al3">La zona es muy grande para dibujar todos los disparos: se muestran solo las pasadas.</div>
@@ -282,7 +283,11 @@ document.querySelectorAll("input[name=modo]").forEach((r) => r.addEventListener(
   if (!rect && mapa) setTimeout(() => mapa.invalidateSize(), 50);
   calc();
 }));
-document.querySelectorAll("#plan input[type=number]").forEach((i) => i.addEventListener("input", calc));
+document.querySelectorAll("#plan input[type=number]").forEach((i) => {
+  i.addEventListener("input", calc); i.addEventListener("change", calc);
+  i.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); calc(); i.blur(); } });
+});
+$("calcular").addEventListener("click", calc);
 iniciaMapa(); calc();
 </script>
 <script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
