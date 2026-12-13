@@ -257,3 +257,16 @@ body{color:#1B1E23}
   .ps-libros>*{width:140px}.ps-libros .l2{width:176px}.ps-libros .l3{width:128px}
   .ps-tomos,.ps-mas .wrap{grid-template-columns:1fr}
 }
+
+/* Compra directa en la portada */
+.ps-compra{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:580px}
+.ps-compra a{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:12px 14px;color:#fff;font-family:var(--sans);font-size:13px;line-height:1.35}
+.ps-compra a:hover{text-decoration:none;border-color:var(--orange);background:rgba(255,255,255,.12)}
+.ps-compra img{flex:0 0 40px;width:40px;height:auto;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.ps-compra b{display:block;font-size:15px;margin-bottom:2px}
+.ps-compra .pr{display:block;color:#C9D6E2}
+.ps-compra .pr span{display:block;white-space:nowrap}
+.ps-compra em{display:inline-block;font-style:normal;font-weight:600;background:var(--orange);color:#fff;border-radius:4px;padding:5px 10px;margin-top:7px}
+.ps-enl{margin-top:16px;font-family:var(--sans);font-size:14px}
+.ps-enl a{color:#C9D6E2;margin-right:20px}
+@media (max-width:560px){.ps-compra{grid-template-columns:1fr}}
