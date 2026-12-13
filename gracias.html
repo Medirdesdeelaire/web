@@ -15,12 +15,12 @@
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
 <body>
-<header class="top claro"><div class="wrap"><a class="brand" href="">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="piloto/">Piloto de dron</a><a href="altura-120/">Altura 120</a><a href="practico-sts-01/">Práctico STS</a><a href="guias/">Guías</a><a href="#recursos">Recursos</a><a href="paises/">Países</a><a href="#avisos">Avisos</a></nav></div></header>
+<header class="top claro"><div class="wrap"><a class="brand" href="">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="piloto/">Piloto de dron</a><a href="altura-120/">Altura 120</a><a href="practico-sts-01/">Práctico STS</a><a href="guias/">Guías</a><a href="recursos/">Recursos</a><a href="paises/">Países</a><a href="./#avisos">Avisos</a></nav></div></header>
 <main class="pagina"><div class="wrap">
   <p class="migas">Avisos</p>
   <h1>Revisa tu correo</h1>
   <p class="lead">Te hemos enviado un mensaje para confirmar la suscripción.</p>
-  <div class="caja">Abre el correo de confirmación y pulsa el enlace. Si no lo ves en unos minutos, mira en la carpeta de correo no deseado o en «Promociones».</div><p>Mientras tanto, puedes ver los <a href="./#recursos">recursos del libro</a> o preparar los exámenes de AESA con <a href="https://medirdesdeelaire.com/altura-120/app/">Altura 120</a>.</p>
+  <div class="caja">Abre el correo de confirmación y pulsa el enlace. Si no lo ves en unos minutos, mira en la carpeta de correo no deseado o en «Promociones».</div><p>Mientras tanto, puedes ver los <a href="./recursos/">recursos del libro</a> o preparar los exámenes de AESA con <a href="https://medirdesdeelaire.com/altura-120/app/">Altura 120</a>.</p>
 <div class="caja" id="sts" style="display:none"><b>Examen práctico del STS-01.</b> Para apuntarte, rellena el formulario de inscripción y te escribiré para confirmar la plaza.<p style="margin-top:14px"><a class="btn pri" id="sts-mail" href="practico-sts-01/">Apuntarme</a></p></div>
 <script src="assets/correo.js"></script><script>if (/[?&]sts=1/.test(location.search)) { document.getElementById("sts").style.display = "block"; var sm = document.getElementById("sts-mail"); sm.onclick = function (e) { e.preventDefault(); MDA.inscripcionSTS(); }; }</script>
 </div></main>

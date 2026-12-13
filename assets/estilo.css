@@ -298,3 +298,5 @@ body{color:#1B1E23}
 .ps-enl a.hero-gratis:hover{text-decoration:none;background:rgba(143,211,201,.12)}
 @media (max-width:900px){.g-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.g-grid{grid-template-columns:1fr}}
+.g-mas{margin-top:22px;font-family:var(--sans);font-size:15px}
+.g-mas a{font-weight:600}
