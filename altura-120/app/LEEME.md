@@ -10,7 +10,7 @@ Funciona en el móvil, se puede instalar como aplicación y no necesita conexió
 
 - **Temario** en 37 bloques, organizados por las materias oficiales de cada examen.
 - **42 esquemas** dibujados a medida: distancias y subcategorías, regla de los 120 m, clases C0 a C6, espacio aéreo, viento y turbulencia, anillo de vórtices, volumen operacional, zona terrestre controlada y buffer de riesgo en tierra, entre otros.
-- **331 preguntas tipo test**, todas con explicación del porqué. El orden de las opciones cambia en cada intento.
+- **490 preguntas tipo test**, todas con explicación del porqué. El orden de las opciones cambia en cada intento.
 - **Simulacro de examen** con el número real de preguntas y temporizador: 40 preguntas para A1/A3 y STS, 30 para A2, con el corte en el 75 %.
 - **Diagnóstico por materia** al terminar cada test, con acceso directo a practicar solo el bloque que falla.
 - **Repaso espaciado**: las preguntas falladas vuelven al día siguiente y se van espaciando a los 3 días, la semana, las dos semanas y el mes conforme se aciertan.
@@ -38,7 +38,7 @@ El contenido se apoya en:
 
 Los escenarios nacionales STS-ES-01 y STS-ES-02 dejaron de ser válidos el 31 de diciembre de 2025; la aplicación trabaja ya con los escenarios europeos STS-01 y STS-02.
 
-Última revisión normativa: noviembre de 2026.
+Última revisión normativa: diciembre de 2026.
 
 ## Aviso
 
