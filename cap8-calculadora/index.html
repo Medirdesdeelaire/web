@@ -31,11 +31,29 @@
 .descargas button{font:600 14px var(--sans);padding:9px 14px;border-radius:4px;cursor:pointer;border:1px solid var(--teal);background:#fff;color:var(--teal)}
 .descargas button.pri{background:var(--teal);color:#fff}
 .oculto{display:none!important}
+.plan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);gap:22px;align-items:start;margin-top:6px}
+.plan-mapa{position:sticky;top:12px}
+.plan-mapa #mapa{height:calc(100vh - 190px);min-height:420px;max-height:none}
+.plan-panel{max-height:calc(100vh - 24px);overflow:auto;position:sticky;top:12px;padding-right:4px}
+.plan.solo-panel{grid-template-columns:1fr;max-width:640px}
+.plan.solo-panel .plan-panel{max-height:none;overflow:visible;position:static}
+.resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.resumen div{background:var(--navy);color:#fff;border-radius:8px;padding:10px 12px;font-family:var(--sans)}
+.resumen span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9FC9C3}
+.resumen b{display:block;font-size:22px;line-height:1.2;font-family:var(--mono)}
+.plan-panel fieldset{border:1px solid var(--line);border-radius:6px;background:#fff;padding:12px 14px 4px;margin:12px 0 0}
+.plan-panel legend{font-family:var(--sans);font-weight:600;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);padding:0 6px}
+.plan-panel .campo{grid-template-columns:1fr 112px;font-size:14px;margin-bottom:8px}
+.plan-panel .campo input,.plan-panel .campo select{padding:6px 8px;font-size:14px}
+.plan-panel details{margin-top:12px;font-family:var(--sans);font-size:14px}
+.plan-panel details summary{cursor:pointer;font-weight:600;color:var(--navy);padding:6px 0}
+.plan-panel .rumbo{margin:0 0 4px}
+@media (max-width:900px){.plan{grid-template-columns:1fr}.plan-mapa,.plan-panel{position:static;max-height:none;overflow:visible}.plan-mapa #mapa{height:58vh;min-height:320px}.resumen{position:sticky;top:0;z-index:5;background:var(--paper);padding:6px 0;gap:6px;margin-bottom:8px}.resumen div{padding:6px 9px}.resumen span{font-size:10px}.resumen b{font-size:16px}}
 </style>
 </head>
 <body>
 <header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../piloto/">Piloto de dron</a><a href="../altura-120/">Altura 120</a><a href="../practico-sts-01/">Práctico STS</a><a href="../guias/">Guías</a><a href="../recursos/">Recursos</a><a href="../#avisos">Avisos</a></nav></div></header>
-<main class="pagina"><div class="wrap" style="max-width:1000px">
+<main class="pagina"><div class="wrap" style="max-width:1280px">
   <p class="migas">Capítulo 8 · Planificación del vuelo</p>
   <h1>Planificador del vuelo sobre ortofoto</h1>
   <p class="lead">Dibuja tu zona sobre la imagen aérea, elige la cámara, el GSD y los solapes, y verás las pasadas sobre el terreno con las fotos, el tiempo y las baterías. También puedes introducir solo el largo y el ancho, como en el ejemplo resuelto del apartado 8.6.</p>
@@ -45,16 +63,25 @@
     <label><input type="radio" name="modo" value="rect">Solo largo × ancho</label>
   </div>
 
-  <section id="bloqueMapa">
-    <form class="barra" id="busca"><input type="search" id="q" placeholder="Busca un lugar: municipio, paraje, dirección…" aria-label="Buscar un lugar"><button type="submit">Buscar</button><button type="button" id="yo">Mi ubicación</button></form>
-    <div class="barra"><button type="button" class="pri" id="dibujar">Dibujar zona</button><button type="button" id="terminar" disabled>Terminar</button><button type="button" id="borrar">Borrar</button><span id="estado" style="color:var(--grey)"></span></div>
-    <div id="mapa"></div>
-    <div class="rumbo"><label for="ang">Dirección de las pasadas</label><input type="range" id="ang" min="0" max="179" step="1" value="90"><b id="angv">90°</b><button type="button" id="auto" class="barra" style="font:600 13px var(--sans);padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--navy);cursor:pointer">Automática</button></div>
-    <p class="ayuda">Pulsa «Dibujar zona», marca los vértices sobre el mapa y pulsa «Terminar». Arrastra los puntos naranjas para corregirla. Las líneas son las pasadas y los puntos, los disparos.</p>
-  </section>
-
-  <div class="calc">
-    <div>
+  <div class="plan" id="plan">
+    <section id="bloqueMapa" class="plan-mapa">
+      <form class="barra" id="busca"><input type="search" id="q" placeholder="Busca un lugar: municipio, paraje, dirección…" aria-label="Buscar un lugar"><button type="submit">Buscar</button><button type="button" id="yo">Mi ubicación</button></form>
+      <div class="barra"><button type="button" class="pri" id="dibujar">Dibujar zona</button><button type="button" id="terminar" disabled>Terminar</button><button type="button" id="borrar">Borrar</button><span id="estado" style="color:var(--grey)"></span></div>
+      <div id="mapa"></div>
+      <p class="ayuda">Pulsa «Dibujar zona», marca los vértices sobre el mapa y pulsa «Terminar». Arrastra los puntos naranjas para corregirla. Las líneas son las pasadas y los puntos, los disparos.</p>
+    </section>
+    <aside class="plan-panel">
+      <div class="resumen" id="resumen"></div>
+      <div class="rumbo" id="filaRumbo"><label for="ang">Dirección de las pasadas</label><input type="range" id="ang" min="0" max="179" step="1" value="90"><b id="angv">90°</b><button type="button" id="auto" class="barra" style="font:600 13px var(--sans);padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--navy);cursor:pointer">Automática</button></div>
+      <fieldset><legend>Vuelo y zona</legend>
+        <div class="campo"><label for="gsd">GSD (cm/px)</label><input id="gsd" type="number" step="0.1" value="2.5"></div>
+        <div class="campo"><label for="p">Solape frontal (%)</label><input id="p" type="number" value="80"></div>
+        <div class="campo"><label for="qq">Solape lateral (%)</label><input id="qq" type="number" value="70"></div>
+        <div class="campo rect oculto"><label for="lx">Largo de la zona (m)</label><input id="lx" type="number" value="400"></div>
+        <div class="campo rect oculto"><label for="ly">Ancho de la zona (m)</label><input id="ly" type="number" value="300"></div>
+        <div class="campo"><label for="v">Velocidad deseada (m/s)</label><input id="v" type="number" step="0.5" value="8"></div>
+        <div class="campo"><label for="bat">Minutos útiles por batería</label><input id="bat" type="number" value="20"></div>
+      </fieldset>
       <fieldset><legend>Cámara</legend>
         <div class="campo"><label for="preset">Modelo</label><select id="preset"><option value="1">1″ · 20 MP</option><option value="2">4/3″ · 20 MP</option><option value="0">Personalizada</option></select></div>
         <div class="campo"><label for="a">Ancho del sensor (mm)</label><input id="a" type="number" step="0.1" value="13.2"></div>
@@ -64,24 +91,13 @@
         <div class="campo"><label for="int">Disparo mínimo cada (s)</label><input id="int" type="number" step="0.1" value="2"></div>
         <div class="campo"><label for="obt">Obturación 1/x (s)</label><input id="obt" type="number" value="1000"></div>
       </fieldset>
-      <fieldset style="margin-top:18px"><legend>Vuelo y zona</legend>
-        <div class="campo"><label for="gsd">GSD (cm/px)</label><input id="gsd" type="number" step="0.1" value="2.5"></div>
-        <div class="campo"><label for="p">Solape frontal (%)</label><input id="p" type="number" value="80"></div>
-        <div class="campo"><label for="qq">Solape lateral (%)</label><input id="qq" type="number" value="70"></div>
-        <div class="campo rect oculto"><label for="lx">Largo de la zona (m)</label><input id="lx" type="number" value="400"></div>
-        <div class="campo rect oculto"><label for="ly">Ancho de la zona (m)</label><input id="ly" type="number" value="300"></div>
-        <div class="campo"><label for="v">Velocidad deseada (m/s)</label><input id="v" type="number" step="0.5" value="8"></div>
-        <div class="campo"><label for="bat">Minutos útiles por batería</label><input id="bat" type="number" value="20"></div>
-      </fieldset>
-    </div>
-    <div class="res">
-      <table id="tabla"></table>
       <div class="alerta" id="al1">La altura supera los 120 m: en la UE no está permitido. Reduce el GSD o usa otra cámara.</div>
       <div class="alerta" id="al2">Durante la exposición el dron avanza más de 0,5 GSD: las fotos pueden salir movidas. Baja la velocidad o acorta la obturación.</div>
       <div class="alerta" id="al3">La zona es muy grande para dibujar todos los disparos: se muestran solo las pasadas.</div>
       <div class="descargas" id="descargas"><button type="button" class="pri" id="kmlZona">Descargar la zona (KML)</button><button type="button" id="kmlRuta">Descargar las pasadas (KML)</button></div>
       <div class="caja" id="nota">La altura es sobre el punto de despegue y supone un terreno llano: con desnivel, usa el seguimiento del terreno de tu app. El total incluye una foto más en cada extremo de pasada, y el tiempo un 35 % extra por giros, subida y bajada. Es una ayuda para planificar: la misión se crea en la app de tu dron, importando la zona en KML.</div>
-    </div>
+      <details><summary>Todos los cálculos</summary><table id="tabla"></table></details>
+    </aside>
   </div>
   <p class="ayuda" style="margin-top:22px">¿Primera vez? Lee la guía <a href="../guias/planificar-vuelo-dron/">Cómo planificar un vuelo fotogramétrico, en cualquier app</a>. Para practicar tienes una <a href="../cap8-datos/">zona de práctica con su modelo del terreno</a>.</p>
 <div class="caja" id="resena" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:40px"><span style="font-size:26px;line-height:1;color:var(--orange)">★</span><span style="flex:1;min-width:220px">¿Te está sirviendo <i>Del vuelo al plano</i>? Tu opinión sincera en Amazon ayuda a otros lectores a encontrarlo, y a mí a mejorarlo.</span><a class="btn pri" href="https://www.amazon.es/review/create-review/?asin=B0HVJFZL2J" target="_blank" rel="noopener">Escribir una reseña</a></div></div></main>
@@ -224,6 +240,9 @@ function calc() {
   else filas.push(["Zona", "Dibuja la zona en el mapa"]);
   $("tabla").innerHTML = "<tr><th>Resultado</th><th style='text-align:right'>Valor</th></tr>" +
     filas.map(([k, x]) => `<tr><td>${k}</td><td class="v">${x}</td></tr>`).join("");
+  const R = [["Altura", fmt(H, 0) + " m"], ["Superficie", sup !== null ? fmt(sup / 10000, 1) + " ha" : "—"], ["Pasadas", pas ? fmt(pas) : "—"],
+    ["Fotos", pas ? fmt(tot) : "—"], ["Tiempo", pas ? fmt(tmin, 0) + " min" : "—"], ["Baterías", pas ? fmt(bats) : "—"]];
+  $("resumen").innerHTML = R.map(([k, x]) => `<div><span>${k}</span><b>${x}</b></div>`).join("");
   $("al1").style.display = H > 120 ? "block" : "none";
   $("al2").style.display = pas && blur > 0.5 ? "block" : "none";
   $("descargas").classList.toggle("oculto", modo() === "rect" || pts.length < 3 || dibujando);
@@ -257,6 +276,8 @@ $("kmlRuta").addEventListener("click", () => {
 document.querySelectorAll("input[name=modo]").forEach((r) => r.addEventListener("change", () => {
   const rect = modo() === "rect";
   $("bloqueMapa").classList.toggle("oculto", rect);
+  $("plan").classList.toggle("solo-panel", rect);
+  $("filaRumbo").classList.toggle("oculto", rect);
   document.querySelectorAll(".campo.rect").forEach((e) => e.classList.toggle("oculto", !rect));
   if (!rect && mapa) setTimeout(() => mapa.invalidateSize(), 50);
   calc();
