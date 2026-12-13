@@ -1,5 +1,5 @@
-const CACHE = "altura120-v29";
-const FICHEROS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "../../assets/correo.js", "./fuentes.css", "../../assets/fuentes/barlow-latin-400-normal.woff2", "../../assets/fuentes/barlow-latin-500-normal.woff2", "../../assets/fuentes/barlow-latin-600-normal.woff2", "../../assets/fuentes/barlow-condensed-latin-500-normal.woff2", "../../assets/fuentes/barlow-condensed-latin-600-normal.woff2", "../../assets/fuentes/barlow-condensed-latin-700-normal.woff2"];
+const CACHE = "altura120-v30";
+const FICHEROS = ["./", "./index.html", "./manifest.webmanifest", "./manifest-aula.webmanifest", "./icon-192.png", "./icon-512.png", "../../assets/correo.js", "./fuentes.css", "../../assets/fuentes/barlow-latin-400-normal.woff2", "../../assets/fuentes/barlow-latin-500-normal.woff2", "../../assets/fuentes/barlow-latin-600-normal.woff2", "../../assets/fuentes/barlow-condensed-latin-500-normal.woff2", "../../assets/fuentes/barlow-condensed-latin-600-normal.woff2", "../../assets/fuentes/barlow-condensed-latin-700-normal.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHEROS)).then(() => self.skipWaiting()));
