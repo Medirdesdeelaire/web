@@ -2,24 +2,61 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de GSD y plan de vuelo para drones</title>
-<meta name="description" content="Calcula la altura de vuelo, el GSD, las pasadas, el número de fotos, el tiempo y las baterías de tu vuelo fotogramétrico, gratis.">
-<meta property="og:title" content="Calculadora de GSD y plan de vuelo para drones"><meta property="og:description" content="Calcula la altura de vuelo, el GSD, las pasadas, el número de fotos, el tiempo y las baterías de tu vuelo fotogramétrico, gratis."><meta property="og:image" content="https://medirdesdeelaire.com/assets/social.jpg"><meta property="og:url" content="https://medirdesdeelaire.com/cap8-calculadora/"><meta name="twitter:card" content="summary_large_image">
+<title>Planificador de vuelo de dron sobre ortofoto: GSD, pasadas y fotos</title>
+<meta name="description" content="Dibuja tu zona sobre la ortofoto y calcula al momento la altura de vuelo, el GSD, las pasadas, las fotos, el tiempo y las baterías. Descarga la zona en KML. Gratis.">
+<meta property="og:title" content="Planificador de vuelo de dron sobre ortofoto: GSD, pasadas y fotos"><meta property="og:description" content="Dibuja tu zona sobre la ortofoto y calcula al momento la altura de vuelo, el GSD, las pasadas, las fotos, el tiempo y las baterías. Descarga la zona en KML. Gratis."><meta property="og:image" content="https://medirdesdeelaire.com/assets/social.jpg"><meta property="og:url" content="https://medirdesdeelaire.com/cap8-calculadora/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/estilo.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="canonical" href="https://medirdesdeelaire.com/cap8-calculadora/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Calculadora de GSD y plan de vuelo para drones", "description": "Calcula la altura de vuelo, el GSD, las pasadas, el número de fotos, el tiempo y las baterías de tu vuelo fotogramétrico, gratis.", "url": "https://medirdesdeelaire.com/cap8-calculadora/", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Recursos", "item": "https://medirdesdeelaire.com/recursos/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de GSD y plan de vuelo para drones", "item": "https://medirdesdeelaire.com/cap8-calculadora/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Planificador de vuelo de dron sobre ortofoto", "description": "Dibuja tu zona sobre la ortofoto y calcula la altura de vuelo, el GSD, las pasadas, las fotos, el tiempo y las baterías de un vuelo fotogramétrico. Descarga la zona en KML.", "url": "https://medirdesdeelaire.com/cap8-calculadora/", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Recursos", "item": "https://medirdesdeelaire.com/recursos/"}, {"@type": "ListItem", "position": 3, "name": "Planificador de vuelo de dron sobre ortofoto", "item": "https://medirdesdeelaire.com/cap8-calculadora/"}]}]}</script>
+<style>
+#bloqueMapa{padding:0;margin:0}
+.modo{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px;font-family:var(--sans);font-size:14.5px}
+.modo label{border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;background:#fff}
+.modo input{margin-right:6px}
+.modo label:has(input:checked){border-color:var(--teal);background:#EAF5F2;font-weight:600}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-family:var(--sans);font-size:14px}
+.barra input[type=search]{flex:1;min-width:180px;font:14px var(--sans);padding:8px 10px;border:1px solid var(--line);border-radius:4px}
+.barra button{font:600 14px var(--sans);padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--navy);cursor:pointer}
+.barra button.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.barra button:disabled{opacity:.45;cursor:default}
+#mapa{height:min(62vh,560px);border-radius:8px;border:1px solid var(--line);z-index:0}
+#mapa.dibujando{cursor:crosshair}
+.rumbo{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--sans);font-size:14px;flex-wrap:wrap}
+.rumbo input[type=range]{flex:1;min-width:160px;accent-color:var(--teal)}
+.ayuda{font-family:var(--sans);font-size:13.5px;color:var(--grey);margin-top:8px}
+.vert{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #E07B39;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.descargas{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.descargas button{font:600 14px var(--sans);padding:9px 14px;border-radius:4px;cursor:pointer;border:1px solid var(--teal);background:#fff;color:var(--teal)}
+.descargas button.pri{background:var(--teal);color:#fff}
+.oculto{display:none!important}
+</style>
 </head>
 <body>
 <header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../piloto/">Piloto de dron</a><a href="../altura-120/">Altura 120</a><a href="../practico-sts-01/">Práctico STS</a><a href="../guias/">Guías</a><a href="../recursos/">Recursos</a><a href="../#avisos">Avisos</a></nav></div></header>
 <main class="pagina"><div class="wrap" style="max-width:1000px">
   <p class="migas">Capítulo 8 · Planificación del vuelo</p>
-  <h1>Calculadora del plan de vuelo</h1>
-  <p class="lead">Introduce la cámara, el GSD, los solapes y la zona. Los valores iniciales son los del ejemplo resuelto del apartado 8.6.</p>
+  <h1>Planificador del vuelo sobre ortofoto</h1>
+  <p class="lead">Dibuja tu zona sobre la imagen aérea, elige la cámara, el GSD y los solapes, y verás las pasadas sobre el terreno con las fotos, el tiempo y las baterías. También puedes introducir solo el largo y el ancho, como en el ejemplo resuelto del apartado 8.6.</p>
+
+  <div class="modo" role="radiogroup">
+    <label><input type="radio" name="modo" value="mapa" checked>Dibujar la zona en el mapa</label>
+    <label><input type="radio" name="modo" value="rect">Solo largo × ancho</label>
+  </div>
+
+  <section id="bloqueMapa">
+    <form class="barra" id="busca"><input type="search" id="q" placeholder="Busca un lugar: municipio, paraje, dirección…" aria-label="Buscar un lugar"><button type="submit">Buscar</button><button type="button" id="yo">Mi ubicación</button></form>
+    <div class="barra"><button type="button" class="pri" id="dibujar">Dibujar zona</button><button type="button" id="terminar" disabled>Terminar</button><button type="button" id="borrar">Borrar</button><span id="estado" style="color:var(--grey)"></span></div>
+    <div id="mapa"></div>
+    <div class="rumbo"><label for="ang">Dirección de las pasadas</label><input type="range" id="ang" min="0" max="179" step="1" value="90"><b id="angv">90°</b><button type="button" id="auto" class="barra" style="font:600 13px var(--sans);padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--navy);cursor:pointer">Automática</button></div>
+    <p class="ayuda">Pulsa «Dibujar zona», marca los vértices sobre el mapa y pulsa «Terminar». Arrastra los puntos naranjas para corregirla. Las líneas son las pasadas y los puntos, los disparos.</p>
+  </section>
+
   <div class="calc">
     <div>
       <fieldset><legend>Cámara</legend>
-        <div class="campo"><label for="preset">Modelo</label><select id="preset"><option value="1">1″ · 20 MP</option><option value="0">Personalizada</option></select></div>
+        <div class="campo"><label for="preset">Modelo</label><select id="preset"><option value="1">1″ · 20 MP</option><option value="2">4/3″ · 20 MP</option><option value="0">Personalizada</option></select></div>
         <div class="campo"><label for="a">Ancho del sensor (mm)</label><input id="a" type="number" step="0.1" value="13.2"></div>
         <div class="campo"><label for="f">Focal (mm)</label><input id="f" type="number" step="0.01" value="8.8"></div>
         <div class="campo"><label for="nx">Imagen, lado ancho (px)</label><input id="nx" type="number" value="5472"></div>
@@ -30,9 +67,9 @@
       <fieldset style="margin-top:18px"><legend>Vuelo y zona</legend>
         <div class="campo"><label for="gsd">GSD (cm/px)</label><input id="gsd" type="number" step="0.1" value="2.5"></div>
         <div class="campo"><label for="p">Solape frontal (%)</label><input id="p" type="number" value="80"></div>
-        <div class="campo"><label for="q">Solape lateral (%)</label><input id="q" type="number" value="70"></div>
-        <div class="campo"><label for="lx">Largo de la zona (m)</label><input id="lx" type="number" value="400"></div>
-        <div class="campo"><label for="ly">Ancho de la zona (m)</label><input id="ly" type="number" value="300"></div>
+        <div class="campo"><label for="qq">Solape lateral (%)</label><input id="qq" type="number" value="70"></div>
+        <div class="campo rect oculto"><label for="lx">Largo de la zona (m)</label><input id="lx" type="number" value="400"></div>
+        <div class="campo rect oculto"><label for="ly">Ancho de la zona (m)</label><input id="ly" type="number" value="300"></div>
         <div class="campo"><label for="v">Velocidad deseada (m/s)</label><input id="v" type="number" step="0.5" value="8"></div>
         <div class="campo"><label for="bat">Minutos útiles por batería</label><input id="bat" type="number" value="20"></div>
       </fieldset>
@@ -41,38 +78,191 @@
       <table id="tabla"></table>
       <div class="alerta" id="al1">La altura supera los 120 m: en la UE no está permitido. Reduce el GSD o usa otra cámara.</div>
       <div class="alerta" id="al2">Durante la exposición el dron avanza más de 0,5 GSD: las fotos pueden salir movidas. Baja la velocidad o acorta la obturación.</div>
-      <div class="caja">Las pasadas van en el sentido largo de la zona, con el lado ancho de la foto perpendicular a ellas. El total incluye una foto más en cada extremo de pasada, y el tiempo un 35 % extra por giros, subida y bajada.</div>
+      <div class="alerta" id="al3">La zona es muy grande para dibujar todos los disparos: se muestran solo las pasadas.</div>
+      <div class="descargas" id="descargas"><button type="button" class="pri" id="kmlZona">Descargar la zona (KML)</button><button type="button" id="kmlRuta">Descargar las pasadas (KML)</button></div>
+      <div class="caja" id="nota">La altura es sobre el punto de despegue y supone un terreno llano: con desnivel, usa el seguimiento del terreno de tu app. El total incluye una foto más en cada extremo de pasada, y el tiempo un 35 % extra por giros, subida y bajada. Es una ayuda para planificar: la misión se crea en la app de tu dron, importando la zona en KML.</div>
     </div>
   </div>
+  <p class="ayuda" style="margin-top:22px">¿Primera vez? Lee la guía <a href="../guias/planificar-vuelo-dron/">Cómo planificar un vuelo fotogramétrico, en cualquier app</a>. Para practicar tienes una <a href="../cap8-datos/">zona de práctica con su modelo del terreno</a>.</p>
 <div class="caja" id="resena" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:40px"><span style="font-size:26px;line-height:1;color:var(--orange)">★</span><span style="flex:1;min-width:220px">¿Te está sirviendo <i>Del vuelo al plano</i>? Tu opinión sincera en Amazon ayuda a otros lectores a encontrarlo, y a mí a mejorarlo.</span><a class="btn pri" href="https://www.amazon.es/review/create-review/?asin=B0HVJFZL2J" target="_blank" rel="noopener">Escribir una reseña</a></div></div></main>
 <footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../guias/">Guías</a> · <a href="../autor/">Sobre el autor</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 const $ = (id) => document.getElementById(id), n = (id) => parseFloat($(id).value) || 0;
 const fmt = (x, d = 0) => x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+const CAM = { "1": [13.2, 8.8, 5472, 3648], "2": [17.3, 12.29, 5280, 3956] };
 $("preset").addEventListener("change", () => {
-  if ($("preset").value === "1") { $("a").value = 13.2; $("f").value = 8.8; $("nx").value = 5472; $("ny").value = 3648; }
+  const c = CAM[$("preset").value]; if (c) { ["a", "f", "nx", "ny"].forEach((k, i) => $(k).value = c[i]); }
   calc();
 });
 ["a", "f", "nx", "ny"].forEach((k) => $(k).addEventListener("input", () => { $("preset").value = "0"; }));
+
+/* ---------- mapa ---------- */
+let mapa = null, capaPasadas = null, poly = null, linea = null, verts = [], pts = [], dibujando = false, ultimo = null;
+const modo = () => document.querySelector("input[name=modo]:checked").value;
+function iniciaMapa() {
+  if (typeof L === "undefined") { const r = document.querySelector("input[value=rect]"); r.checked = true; r.dispatchEvent(new Event("change")); return; }
+  mapa = L.map("mapa", { zoomControl: true }).setView([41.947, -5.012], 16);
+  const pnoa = L.tileLayer("https://www.ign.es/wmts/pnoa-ma?request=GetTile&service=WMTS&VERSION=1.0.0&Layer=OI.OrthoimageCoverage&Style=default&Format=image/jpeg&TileMatrixSet=GoogleMapsCompatible&TileMatrix={z}&TileRow={y}&TileCol={x}", { maxZoom: 20, maxNativeZoom: 19, attribution: "PNOA cedido por © Instituto Geográfico Nacional" });
+  const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20, maxNativeZoom: 19, attribution: "Imagen © Esri, Maxar, Earthstar Geographics" });
+  const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
+  pnoa.addTo(mapa);
+  L.control.layers({ "Ortofoto PNOA (España)": pnoa, "Satélite (resto del mundo)": sat, "Mapa": osm }, null, { position: "topright" }).addTo(mapa);
+  L.control.scale({ imperial: false }).addTo(mapa);
+  capaPasadas = L.layerGroup().addTo(mapa);
+  // zona inicial: el rectángulo de 400 × 300 m del ejemplo resuelto
+  const c = mapa.getCenter(), dLat = 150 / 110540, dLon = 200 / (111320 * Math.cos(c.lat * Math.PI / 180));
+  pts = [L.latLng(c.lat - dLat, c.lng - dLon), L.latLng(c.lat - dLat, c.lng + dLon), L.latLng(c.lat + dLat, c.lng + dLon), L.latLng(c.lat + dLat, c.lng - dLon)];
+  cierraZona();
+  mapa.on("click", (e) => {
+    if (!dibujando) return;
+    pts.push(e.latlng);
+    if (linea) linea.setLatLngs(pts); else linea = L.polyline(pts, { color: "#E07B39", weight: 3, dashArray: "6 6" }).addTo(mapa);
+    verts.push(L.circleMarker(e.latlng, { radius: 5, color: "#E07B39", fillColor: "#fff", fillOpacity: 1, weight: 3 }).addTo(mapa));
+    $("terminar").disabled = pts.length < 3;
+    $("estado").textContent = pts.length < 3 ? `Marca al menos ${3 - pts.length} vértice${pts.length === 2 ? "" : "s"} más` : "Pulsa «Terminar» cuando acabes";
+  });
+}
+function limpia() {
+  if (poly) { mapa.removeLayer(poly); poly = null; }
+  if (linea) { mapa.removeLayer(linea); linea = null; }
+  verts.forEach((m) => mapa.removeLayer(m)); verts = [];
+  capaPasadas.clearLayers();
+}
+function cierraZona() {
+  limpia(); dibujando = false; $("mapa").classList.remove("dibujando");
+  $("terminar").disabled = true; $("estado").textContent = "";
+  poly = L.polygon(pts, { color: "#E07B39", weight: 2.5, fillOpacity: 0.08 }).addTo(mapa);
+  verts = pts.map((ll, i) => {
+    const m = L.marker(ll, { draggable: true, icon: L.divIcon({ className: "", html: '<div class="vert"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }) }).addTo(mapa);
+    m.on("drag", (e) => { pts[i] = e.target.getLatLng(); poly.setLatLngs(pts); programa(); });
+    return m;
+  });
+  autoRumbo(); calc();
+}
+$("dibujar").addEventListener("click", () => {
+  limpia(); pts = []; dibujando = true; $("mapa").classList.add("dibujando");
+  $("estado").textContent = "Marca los vértices de la zona sobre el mapa"; calc();
+});
+$("terminar").addEventListener("click", () => { if (pts.length >= 3) cierraZona(); });
+$("borrar").addEventListener("click", () => { limpia(); pts = []; dibujando = false; $("terminar").disabled = true; $("estado").textContent = "Zona borrada: pulsa «Dibujar zona»"; calc(); });
+$("busca").addEventListener("submit", async (e) => {
+  e.preventDefault(); const q = $("q").value.trim(); if (!q || !mapa) return;
+  $("estado").textContent = "Buscando…";
+  try {
+    const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=es&q=" + encodeURIComponent(q));
+    const j = await r.json();
+    if (j.length) { mapa.setView([+j[0].lat, +j[0].lon], 16); $("estado").textContent = j[0].display_name.split(",").slice(0, 2).join(","); }
+    else $("estado").textContent = "No se ha encontrado ese lugar";
+  } catch (err) { $("estado").textContent = "No se ha podido buscar ahora"; }
+});
+$("yo").addEventListener("click", () => {
+  if (!navigator.geolocation || !mapa) return;
+  navigator.geolocation.getCurrentPosition((p) => mapa.setView([p.coords.latitude, p.coords.longitude], 17), () => { $("estado").textContent = "No se ha podido obtener tu ubicación"; });
+});
+
+/* ---------- geometría local en metros ---------- */
+function proyeccion() {
+  const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length, lon0 = pts.reduce((s, p) => s + p.lng, 0) / pts.length;
+  const kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+  return { a: (p) => [(p.lng - lon0) * kx, (p.lat - lat0) * ky], b: (x, y) => L.latLng(lat0 + y / ky, lon0 + x / kx) };
+}
+function area(xy) { let s = 0; for (let i = 0; i < xy.length; i++) { const [x1, y1] = xy[i], [x2, y2] = xy[(i + 1) % xy.length]; s += x1 * y2 - x2 * y1; } return Math.abs(s) / 2; }
+function autoRumbo() {
+  if (pts.length < 3) return;
+  const P = proyeccion(), xy = pts.map(P.a); let best = 0, ang = 90;
+  for (let i = 0; i < xy.length; i++) { const [x1, y1] = xy[i], [x2, y2] = xy[(i + 1) % xy.length], l = Math.hypot(x2 - x1, y2 - y1);
+    if (l > best) { best = l; ang = (Math.atan2(x2 - x1, y2 - y1) * 180 / Math.PI + 360) % 180; } }
+  $("ang").value = Math.round(ang) % 180; $("angv").textContent = $("ang").value + "°";
+}
+$("auto").addEventListener("click", () => { autoRumbo(); calc(); });
+$("ang").addEventListener("input", () => { $("angv").textContent = $("ang").value + "°"; calc(); });
+let pend = null; function programa() { if (!pend) pend = requestAnimationFrame(() => { pend = null; calc(); }); }
+
+/* ---------- cálculo ---------- */
 function calc() {
   const gsd = n("gsd") / 100, H = gsd * n("f") * n("nx") / n("a");
-  const W = n("nx") * gsd, L = n("ny") * gsd, D = (1 - n("q") / 100) * W, B = (1 - n("p") / 100) * L;
-  const pas = Math.ceil(n("ly") / D) + 1, fpp = Math.ceil(n("lx") / B) + 1, tot = pas * (fpp + 2);
+  const W = n("nx") * gsd, Lh = n("ny") * gsd, D = (1 - n("qq") / 100) * W, B = (1 - n("p") / 100) * Lh;
   const vmax = B / n("int"), v = Math.min(n("v"), vmax), blur = v / n("obt") / gsd;
-  const rec = pas * n("lx") + (pas - 1) * D + pas * 2 * B, tmin = rec / v * 1.35 / 60, bats = Math.ceil(tmin / n("bat"));
-  const filas = [["Altura de vuelo", fmt(H, 0) + " m"], ["Huella de la foto", fmt(W, 1) + " × " + fmt(L, 1) + " m"],
-    ["Separación entre pasadas (D)", fmt(D, 1) + " m"], ["Distancia entre disparos (B)", fmt(B, 1) + " m"],
-    ["Pasadas", fmt(pas)], ["Fotos por pasada", fmt(fpp)], ["Fotos en total (con extremos)", fmt(tot)],
+  let pas = 0, tot = 0, rec = 0, fppTxt = "", sup = null, lineas = [];
+  if (modo() === "rect" || !mapa) {
+    pas = Math.ceil(n("ly") / D) + 1; const fpp = Math.ceil(n("lx") / B) + 1; tot = pas * (fpp + 2);
+    rec = pas * n("lx") + (pas - 1) * D + pas * 2 * B; fppTxt = fmt(fpp); sup = n("lx") * n("ly");
+  } else if (pts.length >= 3 && !dibujando && D > 0 && B > 0) {
+    const P = proyeccion(), xy = pts.map(P.a), be = n("ang") * Math.PI / 180, s = Math.sin(be), c = Math.cos(be);
+    const uw = xy.map(([x, y]) => [x * s + y * c, x * c - y * s]);
+    const ws = uw.map((p) => p[1]), wmin = Math.min(...ws), wmax = Math.max(...ws), h = wmax - wmin;
+    pas = Math.ceil(h / D) + 1; const w0 = wmin - ((pas - 1) * D - h) / 2; sup = area(xy);
+    let fmin = 1e9, fmax = 0, prev = null;
+    for (let i = 0; i < pas; i++) {
+      const w = Math.min(Math.max(w0 + i * D, wmin + 0.01), wmax - 0.01), us = [];
+      for (let k = 0; k < uw.length; k++) { const [u1, w1] = uw[k], [u2, w2] = uw[(k + 1) % uw.length];
+        if ((w1 <= w && w < w2) || (w2 <= w && w < w1)) us.push(u1 + (w - w1) * (u2 - u1) / (w2 - w1)); }
+      if (us.length < 2) continue;
+      const ua = Math.min(...us) - B, ub = Math.max(...us) + B, len = ub - ua, nf = Math.ceil((len - 2 * B) / B) + 1 + 2;
+      fmin = Math.min(fmin, nf - 2); fmax = Math.max(fmax, nf - 2); tot += nf; rec += len;
+      const wr = w0 + i * D, ida = i % 2 === 0, a0 = ida ? ua : ub, a1 = ida ? ub : ua;
+      if (prev) rec += Math.hypot(a0 - prev[0], wr - prev[1]);
+      prev = [a1, wr];
+      const back = (u, ww) => P.b(u * s + ww * c, u * c - ww * s);
+      const fotos = []; for (let j = 0; j < nf; j++) { const u = ua + (ub - ua) * j / Math.max(nf - 1, 1); fotos.push(back(ida ? u : ub - (u - ua), wr)); }
+      lineas.push({ a: back(a0, wr), b: back(a1, wr), fotos });
+    }
+    fppTxt = fmin === fmax ? fmt(fmin) : `${fmt(fmin)} a ${fmt(fmax)}`;
+    dibuja(lineas, tot);
+  }
+  if (mapa && (modo() === "rect" || pts.length < 3 || dibujando)) capaPasadas.clearLayers();
+  ultimo = lineas;
+  const tmin = v > 0 ? rec / v * 1.35 / 60 : 0, bats = Math.ceil(tmin / n("bat"));
+  const filas = [["Altura de vuelo", fmt(H, 0) + " m"], ["Huella de la foto", fmt(W, 1) + " × " + fmt(Lh, 1) + " m"],
+    ["Separación entre pasadas (D)", fmt(D, 1) + " m"], ["Distancia entre disparos (B)", fmt(B, 1) + " m"]];
+  if (sup !== null) filas.push(["Superficie", fmt(sup / 10000, 2) + " ha"]);
+  if (pas) filas.push(["Pasadas", fmt(pas)], ["Fotos por pasada", fppTxt], ["Fotos en total (con extremos)", fmt(tot)],
     ["Velocidad máxima por disparo", fmt(vmax, 1) + " m/s"], ["Velocidad de cálculo", fmt(v, 1) + " m/s"],
     ["Avance durante la exposición", fmt(blur, 2) + " GSD"], ["Recorrido", fmt(rec / 1000, 1) + " km"],
-    ["Tiempo de vuelo", fmt(tmin, 0) + " min"], ["Baterías (más una de repuesto)", fmt(bats)]];
+    ["Tiempo de vuelo", fmt(tmin, 0) + " min"], ["Baterías (más una de repuesto)", fmt(bats)]);
+  else filas.push(["Zona", "Dibuja la zona en el mapa"]);
   $("tabla").innerHTML = "<tr><th>Resultado</th><th style='text-align:right'>Valor</th></tr>" +
     filas.map(([k, x]) => `<tr><td>${k}</td><td class="v">${x}</td></tr>`).join("");
   $("al1").style.display = H > 120 ? "block" : "none";
-  $("al2").style.display = blur > 0.5 ? "block" : "none";
+  $("al2").style.display = pas && blur > 0.5 ? "block" : "none";
+  $("descargas").classList.toggle("oculto", modo() === "rect" || pts.length < 3 || dibujando);
 }
-document.querySelectorAll("input").forEach((i) => i.addEventListener("input", calc));
-calc();
+function dibuja(lineas, tot) {
+  capaPasadas.clearLayers();
+  const ruta = []; lineas.forEach((l) => { ruta.push(l.a, l.b); });
+  L.polyline(ruta, { color: "#5FE0D2", weight: 2, opacity: 0.95 }).addTo(capaPasadas);
+  const muchas = tot > 2500; $("al3").style.display = muchas ? "block" : "none";
+  if (!muchas) lineas.forEach((l) => l.fotos.forEach((f) => L.circleMarker(f, { radius: 2.2, color: "#fff", weight: 1, fillColor: "#13294B", fillOpacity: 1, interactive: false }).addTo(capaPasadas)));
+  if (lineas.length) L.circleMarker(lineas[0].a, { radius: 6, color: "#fff", weight: 2, fillColor: "#2EA043", fillOpacity: 1 }).bindTooltip("Inicio").addTo(capaPasadas);
+}
+
+/* ---------- KML ---------- */
+function baja(nombre, kml) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([kml], { type: "application/vnd.google-earth.kml+xml" }));
+  a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const co = (ll) => ll.lng.toFixed(7) + "," + ll.lat.toFixed(7) + ",0";
+const cab = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>';
+$("kmlZona").addEventListener("click", () => {
+  if (pts.length < 3) return; const anillo = pts.concat([pts[0]]).map(co).join(" ");
+  baja("zona-de-vuelo.kml", `${cab}<name>Zona de vuelo</name><Placemark><name>Zona de vuelo</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${anillo}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>`);
+});
+$("kmlRuta").addEventListener("click", () => {
+  if (!ultimo || !ultimo.length) return; const r = []; ultimo.forEach((l) => r.push(co(l.a), co(l.b)));
+  baja("pasadas.kml", `${cab}<name>Pasadas</name><Placemark><name>Pasadas (GSD ${n("gsd")} cm, ${n("p")}/${n("qq")} %)</name><LineString><tessellate>1</tessellate><coordinates>${r.join(" ")}</coordinates></LineString></Placemark></Document></kml>`);
+});
+
+/* ---------- modo ---------- */
+document.querySelectorAll("input[name=modo]").forEach((r) => r.addEventListener("change", () => {
+  const rect = modo() === "rect";
+  $("bloqueMapa").classList.toggle("oculto", rect);
+  document.querySelectorAll(".campo.rect").forEach((e) => e.classList.toggle("oculto", !rect));
+  if (!rect && mapa) setTimeout(() => mapa.invalidateSize(), 50);
+  calc();
+}));
+document.querySelectorAll(".calc input").forEach((i) => i.addEventListener("input", calc));
+iniciaMapa(); calc();
 </script>
 <script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/assets/aviso.js" defer></script>
