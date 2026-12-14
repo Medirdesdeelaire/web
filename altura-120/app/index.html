@@ -152,6 +152,23 @@ a.card.libro:hover { border-color: var(--cy); }
 .clsrow { display: flex; gap: 10px; padding: 12px 15px; border-top: 1px solid rgba(35,65,79,.5); font-size: 13.5px; line-height: 1.45; }
 .clsrow:first-child { border-top: 0; }
 .tram { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-top: 12px; overflow: hidden; }
+#a2prac { margin-top: 16px; }
+.a2bar { height: 8px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); overflow: hidden; margin-top: 12px; }
+.a2bar i { display: block; height: 100%; width: 0; background: var(--cy); transition: width .3s; }
+#a2prac.a2ok .a2bar i { background: var(--ok, #4CC38A); }
+.a2n { font-size: 13px; color: var(--mute); margin: 6px 0 4px; }
+#a2prac.a2ok .a2n { color: var(--ok, #4CC38A); font-weight: 600; }
+#a2prac details { border-top: 1px solid var(--line); }
+#a2prac summary { cursor: pointer; padding: 12px 0; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; list-style: none; }
+#a2prac summary::-webkit-details-marker { display: none; }
+#a2prac summary::after { content: "+"; color: var(--cy); font-size: 19px; margin-left: 6px; }
+#a2prac details[open] summary::after { content: "−"; }
+#a2prac summary em { margin-left: auto; font-style: normal; font-family: 'Barlow', sans-serif; font-size: 12.5px; font-weight: 500; color: var(--mute); }
+.a2it { display: flex; gap: 11px; align-items: flex-start; padding: 8px 0; font-size: 14.5px; line-height: 1.45; cursor: pointer; }
+.a2it input { flex: none; width: 19px; height: 19px; margin-top: 1px; accent-color: var(--cy); }
+.a2it input:checked + span { color: var(--mute); }
+#a2prac details > :last-child { margin-bottom: 10px; }
+.a2reset { background: none; border: 0; padding: 0; color: var(--cy); font: inherit; text-decoration: underline; cursor: pointer; }
 .tramhd { width: 100%; text-align: left; background: none; border: 0; color: var(--text); padding: 13px 14px; cursor: pointer;
   display: flex; align-items: center; gap: 11px; }
 .tramhd i { font-style: normal; flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line);
@@ -560,7 +577,7 @@ const TRAMITES = [
     t: "Examen A2",
     d: "Sede electrónica · Formación y exámenes",
     p: [
-      "Requisitos previos, en este orden: tener la prueba de superación A1/A3 y haber completado una autoformación práctica en condiciones de A3, que declaras tú mismo.",
+      "Requisitos previos, en este orden: tener la prueba de superación A1/A3 y haber completado una autoformación práctica en condiciones de A3, que declaras tú mismo. Debajo de esta lista de trámites tienes la autoformación práctica del A2 para ir marcándola.",
       "El examen es televigilado: te pedirá acceso a cámara, micrófono y pantalla. Conviene probar el equipo antes del día señalado.",
       "30 preguntas, 23 aciertos para aprobar. Da el certificado de competencia de piloto a distancia, válido 5 años.",
       "Dos convocatorias.",
@@ -2648,7 +2665,7 @@ const TEMARIO = {
         "La distancia mínima general es de 30 m horizontales respecto a personas no participantes. Se reduce si el UAS dispone de modo de baja velocidad y está activado, que limita la velocidad a 3 m/s.",
         "Ojo al matiz, porque es donde se cae mucha gente: con el modo de baja velocidad activado la distancia no es automáticamente 5 m, sino la que resulte de la regla 1:1, con un suelo de 5 m. Es decir, a 20 m de altura hay que mantener 20 m horizontales aunque el modo esté activado.",
         "La clase C2 debe reunir, entre otros requisitos: menos de 4 kg, propulsión eléctrica, altura de vuelo limitada a 120 m, modo de baja velocidad seleccionable, enlace de datos protegido frente a interferencias, método para finalizar el vuelo de forma segura o recuperar el enlace si se pierde, identificación a distancia, geoconsciencia, número de serie físico y único, luces de controlabilidad visibles de noche, diseño orientado a no dañar a las personas, y venderse con las instrucciones del fabricante.",
-        "Para presentarse hay que tener la prueba de superación de la formación en línea A1/A3 y haber completado una autoformación práctica en condiciones equivalentes a A3, que el propio piloto declara.",
+        "Para presentarse hay que tener la prueba de superación de la formación en línea A1/A3 y haber completado una autoformación práctica en condiciones equivalentes a A3, que el propio piloto declara al matricularse. En Operar tienes la lista de lo que hay que practicar, para ir marcándolo.",
         "El examen consta de 30 preguntas y exige 23 aciertos. Es televigilado, con cámara, micrófono y pantalla compartida. El certificado tiene una validez de 5 años.",
         "El temario añadido sobre el de A1/A3 es de tres materias: meteorología, rendimiento de vuelo del UAS y medidas técnicas y operacionales de mitigación del riesgo en tierra.",
       ],
@@ -4031,6 +4048,101 @@ function vClases() {
   <p class="note">Común a toda la categoría abierta: menos de 25 kg, vuelo en VLOS, 120 m de altura sobre el punto más cercano de la superficie, prohibido sobrevolar aglomeraciones, transportar mercancías peligrosas y soltar objetos.</p>`;
 }
 
+/* Autoformación práctica del A2: lista basada en la guía de AESA y el AMC2 UAS.OPEN.030(2)(b). Se guarda en el dispositivo. */
+const A2PRAC = [
+  ["Preparar la operación", [
+    "Comprobar que la zona sirve para tu dron y lo que lleva, y los requisitos técnicos de la zona geográfica",
+    "Delimitar el área de operación según las reglas de la categoría abierta y las características del dron",
+    "Consultar las limitaciones publicadas de la zona (ENAIRE Drones) y pedir autorización si hace falta",
+    "Definir el objetivo del vuelo",
+    "Localizar obstáculos y personas no participantes",
+    "Revisar la meteorología actual y la prevista",
+  ]],
+  ["Preparar el vuelo", [
+    "Estado y configuración del dron según el manual del fabricante",
+    "Piezas desmontables bien sujetas: hélices, tapas, batería",
+    "Software del dron y de la emisora actualizado",
+    "Calibrar brújula o IMU si el dron lo pide",
+    "Descartar lo que pueda comprometer el vuelo: interferencias, entorno",
+    "Estado de las baterías",
+    "Geoconsciencia activada y actualizada",
+    "Límite de altura configurado si hace falta",
+    "Modo de baja velocidad configurado, si el dron lo tiene",
+    "Comprobar el enlace entre emisora y dron",
+  ]],
+  ["Vuelo normal", [
+    "Despegue",
+    "Vuelo estacionario",
+    "Giros amplios y cerrados, coordinados",
+    "Vuelo recto a altura constante",
+    "Cambios de dirección, de altura y de velocidad",
+    "Seguir una trayectoria marcada",
+    "Volver hacia ti cuando pierdes la orientación del dron",
+    "Estimar distancia y altura con referencias del terreno",
+    "Mantenerte fuera de zonas prohibidas o restringidas",
+    "Vigilar en tiempo real el estado, la batería y la separación con obstáculos",
+    "Vuelta a casa (automática o manual) y aterrizaje",
+  ]],
+  ["Situaciones anormales", [
+    "Gestionar la trayectoria ante una situación anormal",
+    "Volar con el posicionamiento degradado (modo ATTI), si el dron permite desactivarlo",
+    "Simular que entra una persona en la zona y reaccionar con seguridad",
+    "Gestionar una salida de la zona de operación",
+    "Simular una aeronave tripulada cerca",
+    "Simular otro dron en la zona",
+    "Elegir la medida de seguridad adecuada: aterrizar, apartarte o volver a casa",
+    "Retomar el control manual cuando la automatización se vuelve peligrosa",
+    "Recuperarte tras una pérdida simulada del enlace con la emisora",
+  ]],
+  ["Después del vuelo", [
+    "Apagar y asegurar el dron",
+    "Inspección tras el vuelo, anotando el estado de sistemas, componentes y baterías",
+    "Repasar cómo ha ido la operación",
+    "Saber cuándo hay que notificar un suceso y cómo hacerlo",
+  ]],
+];
+const A2KEY = "altura120_a2prac";
+function a2Marcas() { try { return JSON.parse(localStorage.getItem(A2KEY) || "[]"); } catch (e) { return []; } }
+function a2Total() { return A2PRAC.reduce((n, g) => n + g[1].length, 0); }
+function a2Cuenta() {
+  const m = a2Marcas(), tot = a2Total(), hechas = m.length;
+  const caja = document.getElementById("a2prac"); if (!caja) return;
+  caja.querySelector(".a2bar i").style.width = (100 * hechas / tot) + "%";
+  caja.querySelector(".a2n").textContent = hechas === tot ? "✓ Lista completa: ya puedes declararla al matricularte" : `${hechas} de ${tot} practicados`;
+  caja.classList.toggle("a2ok", hechas === tot);
+  caja.querySelectorAll("details").forEach((d, gi) => {
+    const n = A2PRAC[gi][1].filter((_, ii) => m.includes(gi + "." + ii)).length;
+    d.querySelector("summary em").textContent = `${n}/${A2PRAC[gi][1].length}`;
+  });
+}
+function cardA2() {
+  const m = a2Marcas();
+  return `<div class="card" id="a2prac">
+    <h3>Autoformación práctica del A2</h3>
+    <p class="note" style="margin-top:6px">Antes de matricularte del examen A2 tienes que practicar con tu dron y declarar que lo has hecho. Nadie te evalúa ni te pide pruebas, pero es tu oportunidad de conocer el modo de baja velocidad, el viento y la vuelta a casa antes de volar cerca de gente.</p>
+    <div class="dist"><b style="color:var(--cy)">Dónde</b><span>En condiciones de A3: sin personas no participantes y a más de 150 m de zonas residenciales, comerciales, industriales o recreativas.</span></div>
+    <div class="dist"><b style="color:var(--cy)">Con qué</b><span>Con el dron que vas a usar en A2, o uno de mando y peso parecidos. Si tiene modo manual y automático, practica los dos. No desactives funciones de seguridad para practicar.</span></div>
+    <div class="dist"><b style="color:var(--cy)">Cuánto</b><span>No hay un mínimo de horas: tantos vuelos como necesites para hacerlo todo con soltura. Marca cada punto cuando lo domines.</span></div>
+    <div class="a2bar"><i></i></div><p class="a2n"></p>
+    ${A2PRAC.map((g, gi) => `<details><summary>${esc(g[0])}<em></em></summary>
+      ${g[1].map((t, ii) => `<label class="a2it"><input type="checkbox" data-a2="${gi}.${ii}" ${m.includes(gi + "." + ii) ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}
+    </details>`).join("")}
+    <h3 style="margin-top:18px">Cómo se declara</h3>
+    <div class="dist"><b style="color:var(--am)">1 · Ten el A1/A3</b><span>Necesitas la prueba de superación y tu número de piloto (ESP-RP-…). No lo confundas con el número de operador.</span></div>
+    <div class="dist"><b style="color:var(--am)">2 · Matricúlate del examen A2</b><span>En la sede electrónica de AESA. Al matricularte declaras que has completado la autoformación práctica.</span></div>
+    <div class="dist"><b style="color:var(--am)">3 · No se adjunta nada</b><span>No hay que enviar registros ni vídeos. Esta lista te sirve de constancia propia.</span></div>
+    <div class="dist"><b style="color:var(--am)">4 · Examen</b><span>30 preguntas en 30 minutos, 75 % de aciertos, televigilado y con dos intentos. Si ya tienes el certificado teórico STS, el A2 se pide sin examen.</span></div>
+    <p class="note" style="margin-top:10px">Lista basada en la guía de competencias de AESA para la autoformación del A2 (AMC2 UAS.OPEN.030(2)(b)). Las marcas se guardan solo en este dispositivo. <button class="a2reset" type="button" data-a="a2reset">Borrar marcas</button></p>
+  </div>`;
+}
+document.addEventListener("change", (ev) => {
+  const c = ev.target.closest("[data-a2]"); if (!c) return;
+  let m = a2Marcas().filter((x) => x !== c.dataset.a2);
+  if (c.checked) m.push(c.dataset.a2);
+  try { localStorage.setItem(A2KEY, JSON.stringify(m)); } catch (e) {}
+  a2Cuenta();
+});
+
 function vTramites() {
   return `
   <div class="card" style="margin-top:16px">
@@ -4071,6 +4183,7 @@ function vTramites() {
         ${t.u ? `<a class="tramlink" href="${esc(t.u[1])}" target="_blank" rel="noopener noreferrer">${esc(t.u[0])} ↗</a>` : ""}
       </div>` : ""}
     </div>`).join("")}
+  ${cardA2()}
   <p class="note">Las direcciones de los trámites de AESA cambian cada cierto tiempo. Si un enlace falla, entra en la sede electrónica y busca el trámite por su nombre en el catálogo correspondiente.</p>
   <p class="note">Una aclaración al rellenar los formularios: muchos trámites aparecen duplicados con la coletilla «Actividades NO EASA». Esa versión es solo para operaciones de Estado: policía, aduanas, búsqueda y salvamento, extinción de incendios, guardacostas o defensa. Si tu operación es civil, aunque sea profesional, va por la versión normal. Elegir mal la versión obliga a repetir el trámite entero.</p>`;
 }
@@ -4120,6 +4233,7 @@ function pintar() {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${txt}
     </button>`
   ).join("");
+  if (S.tab === "tramites") a2Cuenta();
   window.scrollTo(0, 0);
 }
 
@@ -4160,6 +4274,10 @@ document.addEventListener("click", (ev) => {
     tema = tema === "claro" ? "oscuro" : "claro";
     guardar();
     aplicarTema();
+  } else if (a === "a2reset") {
+    try { localStorage.removeItem(A2KEY); } catch (e) {}
+    document.querySelectorAll("[data-a2]").forEach((c) => { c.checked = false; });
+    a2Cuenta();
   } else if (a === "tram") {
     abiertoT = abiertoT === +v ? -1 : +v;
     pintar();
