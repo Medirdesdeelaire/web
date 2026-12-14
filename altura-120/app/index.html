@@ -4220,7 +4220,7 @@ function aplicarTema() {
   if (b) b.textContent = tema === "claro" ? "☾" : "☀";
 }
 
-function pintar() {
+function pintar(quieto) {
   aplicarTema();
   const pend = pendientesDe(S.track).length;
   document.getElementById("seg").innerHTML = Object.keys(TRACKS)
@@ -4234,7 +4234,14 @@ function pintar() {
     </button>`
   ).join("");
   if (S.tab === "tramites") a2Cuenta();
-  window.scrollTo(0, 0);
+  if (!quieto) window.scrollTo(0, 0);
+}
+/* Al abrir o cerrar un desplegable, la pantalla no salta arriba: el botón tocado se queda donde estaba */
+function pintarAqui(btn) {
+  const sel = `[data-a="${btn.dataset.a}"][data-v="${btn.dataset.v}"]`, y0 = btn.getBoundingClientRect().top;
+  pintar(true);
+  const n = document.querySelector(sel);
+  if (n) window.scrollBy({ top: n.getBoundingClientRect().top - y0, behavior: "instant" });
 }
 
 function MDA_OK() { return !window.MDA || window.MDA.desbloqueado(); }
@@ -4280,10 +4287,10 @@ document.addEventListener("click", (ev) => {
     a2Cuenta();
   } else if (a === "tram") {
     abiertoT = abiertoT === +v ? -1 : +v;
-    pintar();
+    pintarAqui(b);
   } else if (a === "acc") {
     abierto = abierto === +v ? -1 : +v;
-    pintar();
+    pintarAqui(b);
   } else if (a === "practica") {
     arrancar("practica");
   } else if (a === "examen") {
