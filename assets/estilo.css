@@ -300,3 +300,5 @@ body{color:#1B1E23}
 @media (max-width:560px){.g-grid{grid-template-columns:1fr}}
 .g-mas{margin-top:22px;font-family:var(--sans);font-size:15px}
 .g-mas a{font-weight:600}
+.g-guias{margin-top:22px;font-family:var(--sans);font-size:14.5px;line-height:1.9}
+.g-guias b{color:var(--navy);margin-right:4px}
