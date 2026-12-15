@@ -121,6 +121,14 @@ body h1, body h2, body h3, body .cond {
 .note a { color: var(--cy); }
 a.card.libro { display: flex; gap: 16px; align-items: center; margin-top: 22px; text-decoration: none; color: inherit; }
 a.card.libro:hover { border-color: var(--cy); }
+.card.web { margin-top: 12px; padding-bottom: 6px; }
+.card.web .libk { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--cy); font-weight: 600; }
+.card.web h3 { margin: 2px 0 6px; }
+.card.web a { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
+.card.web a b { font-weight: 600; font-size: 15px; }
+.card.web a span { grid-column: 1; font-size: 13.5px; color: var(--mute); line-height: 1.4; }
+.card.web a i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; color: var(--cy); }
+.card.web a:hover b { color: var(--cy); }
 .libro img { flex: none; width: 76px; height: auto; border-radius: 3px; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
 .libro .libk { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--cy); font-weight: 600; }
 .libro h3 { margin: 2px 0 4px; }
@@ -3795,7 +3803,13 @@ function vInicio() {
     <p>Todo el temario explicado desde cero, con figuras, casos resueltos y un código QR a su test en cada capítulo.</p>
     <span class="libf">Tapa blanda a todo color y Kindle · <b>Ver en Amazon →</b></span></div>
   </a>
-  <p class="note" style="margin-top:10px">¿Quieres trabajar con tu dron? El libro <a href="https://www.amazon.es/dp/B0HVJFZL2J" target="_blank" rel="noopener"><b>Del vuelo al plano</b></a> te lleva del título de piloto al primer trabajo cobrado: fotogrametría, RTK, planos y presupuestos.</p>
+  <div class="card web">
+    <span class="libk">medirdesdeelaire.com</span>
+    <h3>¿Quieres aprender más? Visita la web</h3>
+    <a href="../../guias/" target="_blank" rel="noopener"><b>Guías</b><span>Normativa, dónde volar, registro y radiofonista</span><i>→</i></a>
+    <a href="../../guias/fotogrametria-con-dron/" target="_blank" rel="noopener"><b>Fotogrametría con dron</b><span>Calculadora de GSD y vuelos reales para practicar</span><i>→</i></a>
+    <a href="../../del-vuelo-al-plano/" target="_blank" rel="noopener"><b>Del vuelo al plano</b><span>El libro para trabajar con dron: fotogrametría, RTK y planos</span><i>→</i></a>
+  </div>
   <p class="note">Altura 120 · Hecho por Dani Tena</p>`;
 }
 
@@ -4244,6 +4258,7 @@ function pintarAqui(btn) {
   if (n) window.scrollBy({ top: n.getBoundingClientRect().top - y0, behavior: "instant" });
 }
 
+function MDA_AULA() { try { return !!(window.MDA && MDA.enAula && MDA.enAula()); } catch (e) { return false; } }
 function MDA_OK() { return !window.MDA || window.MDA.desbloqueado(); }
 function velado() {
   return `<div class="card"><h3>Diagnóstico por materia</h3>
