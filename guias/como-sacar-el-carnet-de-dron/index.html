@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../../assets/estilo.css">
 </head>
 <body>
-<header class="top claro"><div class="wrap"><a class="brand" href="../../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../../piloto/">Piloto de dron</a><a href="../../piloto/recursos/">Recursos</a><a href="../../altura-120/">Altura 120</a><a href="../../practico-sts-01/">Práctico STS</a><a href="../../guias/">Guías</a><a href="../../#avisos">Avisos</a></nav></div></header>
+<header class="top claro"><div class="wrap"><a class="brand" href="../../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../../piloto/">Piloto de dron</a><a href="../../piloto/recursos/">Recursos</a><a href="../../altura-120/">Altura 120</a><a href="../../practico-sts-01/">Jornada STS</a><a href="../../guias/">Guías</a><a href="../../#avisos">Avisos</a></nav></div></header>
 <style>
 .guia .meta{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;color:var(--grey);margin:4px 0 26px}
 .guia .meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%}
@@ -81,6 +81,27 @@
 .guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
 .guia details p{margin:10px 0 0}
 @media (max-width:760px){.linea{grid-template-columns:1fr 1fr;row-gap:14px}.linea::before{display:none}.camino{grid-template-columns:1fr 1fr}.cert,.ctas,.selector .fila{grid-template-columns:1fr}}
+.dsel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0 14px}
+.dchips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dchips label{cursor:pointer;margin:0}
+.dchips input{position:absolute;opacity:0;pointer-events:none}
+.dchips span{display:block;height:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-family:var(--sans);font-size:13px;line-height:1.35;color:#5B6B7A;transition:border-color .15s,background .15s}
+.dchips span b{display:block;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.dchips input:checked+span{border-color:var(--teal,#2E8B84);background:#EEF7F6;box-shadow:inset 0 0 0 1px var(--teal,#2E8B84)}
+.dchips input:focus-visible+span{outline:2px solid var(--teal,#2E8B84);outline-offset:2px}
+.dres{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.dsub{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal,#2E8B84);margin:0 0 10px}
+.pagina .dfilas{list-style:none;margin:0;padding:0}.pagina .dfilas li{margin:0}
+.dfilas li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #EEF1F4;font-family:var(--sans);font-size:14.5px;line-height:1.45;color:#44535F}
+.dfilas li:last-child{border-bottom:0}
+.dfilas li i{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;margin-top:1px}
+.dfilas li.si i{background:#E3F3F0;color:#1F7A70}.dfilas li.ojo i{background:#FBEEDD;color:#B4661E}.dfilas li.no i{background:#F6E7E7;color:#A44A4A}
+.dfilas li b{display:block;color:var(--ink);font-weight:600}
+.dcert{margin-top:12px;padding:12px 14px;border-radius:10px;background:#F4F7FA;font-family:var(--sans);font-size:14.5px;line-height:1.5;color:#44535F}
+.dcert b{display:block;color:var(--navy);font-size:15.5px}
+.dsiempre{border-left:3px solid var(--teal,#2E8B84);background:#F4F9F8;border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 14px;font-family:var(--sans);font-size:14.5px;line-height:1.5;color:#44535F}
+.dsiempre>b{color:var(--navy);font-size:15.5px}.pagina .dsiempre ul{margin:8px 0 0 18px;padding:0}.dsiempre li{margin:4px 0}.dsiempre strong{color:var(--ink)}
+@media (max-width:640px){.dchips{grid-template-columns:1fr 1fr}.dsel{padding:16px}}
 </style><main class="pagina guia"><div class="wrap">
   <p class="migas"><a href="../../">Medir desde el aire</a> · <a href="../">Guías</a> · Carnet de dron</p>
   <h1>Cómo sacarse el carnet de dron en 2027</h1>
@@ -91,7 +112,8 @@
     <li><b>Regístrate como operador</b> en la sede de AESA si tu dron pesa 250 g o más, o si lleva cámara.</li>
     <li><b>Saca el A1/A3</b>: curso y examen en línea de AESA, gratis. Es la base de todo lo demás.</li>
     <li><b>Si vas a volar cerca de personas</b> con un dron C2, añade el <b>A2</b>: autoprácticas y un examen televigilado, también gratis.</li>
-    <li><b>Para trabajos en ciudad o fuera de la vista</b>, el <b>STS</b>: examen teórico gratis y una formación práctica con una entidad reconocida.</li>
+    <li><b>Para lo que no permite la categoría abierta</b>, como volar fuera de la vista o con un dron grande cerca de gente, el <b>STS</b>: examen teórico gratis y una formación práctica con una entidad reconocida.</li>
+    <li><b>Si vuelas en zona urbana</b>, con cualquier dron con cámara, comunícalo al Ministerio del Interior con 5 días naturales de antelación.</li>
   </ol></div>
 
   <h2>El camino completo, de un vistazo</h2>
@@ -105,32 +127,60 @@
   </div>
   <p class="leyenda">El A2 no es obligatorio para el STS, pero quien lo tiene hace un examen más corto. Después de la práctica, el operador presenta la declaración del escenario en AESA. Todo el detalle, en la guía <a href="../que-es-el-sts-01/">Qué es el STS-01</a>.</p>
 
-  <h2>¿Qué carnet necesitas tú?</h2>
-  <p>Depende de dos cosas: la clase de tu dron (la etiqueta C0 a C6 que trae de fábrica) y dónde vas a volar. Elige y te lo decimos:</p>
-  <div class="selector"><div class="fila">
-    <div><label for="s-dron">Tu dron</label><select id="s-dron">
-      <option value="c0">Menos de 250 g o clase C0</option><option value="c1">Clase C1 (menos de 900 g)</option>
-      <option value="c2">Clase C2 (menos de 4 kg)</option><option value="c3">Clase C3, C4 o sin etiqueta de 250 g o más</option></select></div>
-    <div><label for="s-zona">Dónde vas a volar</label><select id="s-zona">
-      <option value="lejos">En el campo, lejos de la gente</option><option value="cerca">Cerca de personas que no participan</option>
-      <option value="sts">Trabajos en ciudad o fuera de la vista</option></select></div>
-  </div><div class="resultado" id="s-res" aria-live="polite"></div></div>
+  <h2>¿Dónde puedes volar con tu dron, y con qué carnet?</h2>
+  <p>Lo decide la clase de tu dron: la etiqueta C0, C1, C2… que trae de fábrica, o su peso si no la tiene. Elige el tuyo:</p>
+  <div class="dsel">
+    <div class="dchips" role="radiogroup" aria-label="Tu dron">
+      <label><input type="radio" name="dron" value="c0" checked><span><b>Menos de 250 g</b>C0, sin etiqueta o casero</span></label>
+      <label><input type="radio" name="dron" value="c1"><span><b>Clase C1</b>Menos de 900 g</span></label>
+      <label><input type="radio" name="dron" value="c2"><span><b>Clase C2</b>Menos de 4 kg</span></label>
+      <label><input type="radio" name="dron" value="c3"><span><b>Clase C3 o C4</b>Menos de 25 kg</span></label>
+      <label><input type="radio" name="dron" value="sin"><span><b>Sin etiqueta, 250 g o más</b>Anterior a 2024 o casero</span></label>
+      <label><input type="radio" name="dron" value="c5"><span><b>Clase C5 o C6</b>Para escenarios STS</span></label>
+    </div>
+    <div class="dres" id="d-res" aria-live="polite"></div>
+  </div>
+  <div class="dsiempre">
+    <b>Con cualquier dron que lleve cámara, también los de menos de 250 g</b>
+    <ul>
+      <li>Registro de operador en AESA, y tu número de operador en el dron.</li>
+      <li><strong>En zona urbana, comunicación al Ministerio del Interior con al menos 5 días naturales de antelación.</strong> En el País Vasco, al Departamento de Seguridad del Gobierno Vasco.</li>
+      <li>En zona urbana no se sobrevuelan edificios ni viviendas, ni sus patios o zonas de recreo.</li>
+      <li>Nunca sobre aglomeraciones, como mucho a 120 m de altura y siempre a la vista. Antes de volar, consulta ENAIRE Drones.</li>
+    </ul>
+  </div>
   <script>
 (function(){
- var d=document.getElementById("s-dron"), z=document.getElementById("s-zona"), r=document.getElementById("s-res");
- var T={
-  ninguno:["Sin examen","Basta con leer el manual del fabricante. Si el dron lleva cámara, sí tienes que registrarte como operador en AESA."],
-  a1a3:["Certificado A1/A3","Curso y examen en línea de AESA, gratis. Más el registro de operador."],
-  a2:["Certificado A2","Necesitas antes el A1/A3. Después, autoformación práctica con tu dron y examen televigilado de AESA, gratis. El seguro es obligatorio."],
-  no:["No se puede en la categoría abierta","Un dron de esa clase no puede volar cerca de personas en la categoría abierta. Tendrías que pasar a la categoría específica: un escenario estándar o una autorización de AESA."],
-  sts:["Certificado STS y práctica del escenario","Examen teórico de AESA gratis y formación práctica con una entidad reconocida. Además, el operador presenta la declaración del escenario y necesita un dron de clase C5 (STS-01) o C6 (STS-02) y seguro."]
+ var r=document.getElementById("d-res");
+ var SI="si", OJO="ojo", NO="no";
+ var L=["Lejos de la gente, en el campo","Cerca de personas que no participan","Sobre una persona suelta","En zona urbana: ciudad, pueblo, playa o parque"];
+ var D={
+  c0:{sub:"Subcategoría A1 (y A3)",cert:["Sin examen","Basta con conocer el manual del fabricante. Aun así, el A1/A3 es gratis y muy recomendable."],
+      f:[[SI,""],[SI,""],[SI,"Sí, de paso"],[SI,"Sí, en A1"]]},
+  c1:{sub:"Subcategoría A1 (y A3)",cert:["Certificado A1/A3","Curso y examen en línea de AESA, gratis."],
+      f:[[SI,""],[SI,""],[OJO,"No a propósito; si ocurre, pasa lo más rápido posible"],[SI,"Sí, en A1. Si pesa 250 g o más, a 5 m en horizontal de los edificios"]]},
+  c2:{sub:"Subcategoría A2 (y A3)",cert:["Certificado A2 para volar cerca de gente","Para el campo basta el A1/A3. Para acercarte a personas o volar en ciudad, el A2: autoformación práctica con tu dron y examen televigilado de AESA, gratis."],
+      f:[[SI,"Con el A1/A3"],[OJO,"Con el A2: a 30 m en horizontal, o a 5 m con el modo de baja velocidad"],[NO,""],[OJO,"Con el A2: a 30 m de personas y de edificios, o a 5 m con baja velocidad"]]},
+  c3:{sub:"Solo subcategoría A3",cert:["Certificado A1/A3","Curso y examen en línea de AESA, gratis."],
+      f:[[SI,"A 150 m de zonas residenciales, comerciales, industriales o recreativas"],[NO,""],[NO,""],[NO,"No en la categoría abierta: haría falta la específica"]]},
+  sin:{sub:"Solo subcategoría A3",cert:["Certificado A1/A3","Aunque pese como un C1, sin etiqueta solo vuela lejos de la gente."],
+      f:[[SI,"A 150 m de zonas residenciales, comerciales, industriales o recreativas"],[NO,""],[NO,""],[NO,"No en la categoría abierta: haría falta la específica"]]},
+  c5:{sub:"Categoría específica: STS-01 (C5) o STS-02 (C6)",cert:["Certificado STS y práctica del escenario","Examen teórico de AESA, gratis, y formación práctica con una entidad reconocida. El operador presenta la declaración del escenario."],
+      f:[[SI,""],[NO,"Las personas ajenas quedan fuera de la zona terrestre controlada"],[NO,""],[OJO,"Sí con el STS-01, dentro de una zona terrestre controlada"]]}
  };
- var M={c0:{lejos:"ninguno",cerca:"ninguno"},c1:{lejos:"a1a3",cerca:"a1a3"},c2:{lejos:"a1a3",cerca:"a2"},c3:{lejos:"a1a3",cerca:"no"}};
- function ver(){var k=z.value==="sts"?"sts":M[d.value][z.value];r.innerHTML="<b>"+T[k][0]+"</b>"+T[k][1];}
- d.onchange=z.onchange=ver; ver();
+ var ICO={si:"✓",ojo:"!",no:"✕"}, TXT={si:"Sí",ojo:"Con condiciones",no:"No"};
+ function ver(){
+  var k=(document.querySelector('input[name=dron]:checked')||{}).value||"c0", d=D[k];
+  var h='<p class="dsub">'+d.sub+'</p><ul class="dfilas">';
+  for(var i=0;i<4;i++){var e=d.f[i][0]; h+='<li class="'+e+'"><i aria-hidden="true">'+ICO[e]+'</i><span><b>'+L[i]+'</b>'+(d.f[i][1]||TXT[e])+'</span></li>';}
+  h+='<li class="no"><i aria-hidden="true">✕</i><span><b>Sobre una aglomeración</b>Nunca, con ningún dron</span></li></ul>';
+  h+='<div class="dcert"><b>'+d.cert[0]+'</b>'+d.cert[1]+'</div>';
+  r.innerHTML=h;
+ }
+ document.querySelectorAll('input[name=dron]').forEach(function(x){x.addEventListener("change",ver);}); ver();
 })();
 </script>
-  <p class="leyenda">«Lejos de la gente» quiere decir, en la subcategoría A3, a 150 m de zonas residenciales, comerciales o industriales. ¿Dudas entre el A1/A3 y el A2? Lee <a href="../a1-a3-o-a2/">A1/A3 o A2: qué certificado necesitas</a>.</p>
+  <p class="leyenda">Zona urbana es todo núcleo de población edificado, las zonas residenciales, comerciales o industriales, y las recreativas como playas y parques urbanos. ¿Dudas entre el A1/A3 y el A2? Lee <a href="../a1-a3-o-a2/">A1/A3 o A2: qué certificado necesitas</a>.</p>
 
   <h2>Los tres certificados, comparados</h2>
   <div class="cert">
@@ -161,7 +211,7 @@
 
   <h2>Cuánto cuesta sacarse el carnet de dron</h2>
   <p>La buena noticia: <b>todos los exámenes de AESA son gratis</b>. Solo la práctica del STS tiene coste obligatorio.</p>
-  <div class="tabla"><table><tr><th>Paso</th><th>Si lo haces por tu cuenta</th><th>Con un curso (precios anunciados en diciembre de 2026)</th></tr><tr><td>Registro de operador</td><td>En la sede de AESA</td><td>Lo haces tú igualmente</td></tr><tr><td>A1/A3</td><td><b>Gratis</b> en AESA</td><td>Gratis en AESA, o de regalo en los cursos</td></tr><tr><td>A2</td><td><b>Gratis</b>: examen de AESA y autoprácticas con tu dron</td><td>Cursos en línea desde unos 100 €</td></tr><tr><td>STS</td><td>Teoría <b>gratis</b>; pagas solo la práctica (en Orio, 250 €)</td><td>Teoría y una jornada de prácticas por unos 400 a 500 €</td></tr></table></div>
+  <div class="tabla"><table><tr><th>Paso</th><th>Si lo haces por tu cuenta</th><th>Con un curso (precios anunciados en diciembre de 2026)</th></tr><tr><td>Registro de operador</td><td>En la sede de AESA</td><td>Lo haces tú igualmente</td></tr><tr><td>A1/A3</td><td><b>Gratis</b> en AESA</td><td>Gratis en AESA, o de regalo en los cursos</td></tr><tr><td>A2</td><td><b>Gratis</b>: examen de AESA y autoprácticas con tu dron</td><td>Cursos en línea desde unos 100 €</td></tr><tr><td>STS</td><td>Teoría <b>gratis</b>; pagas solo la jornada teórico-práctica con examen (en Orio, 250 €)</td><td>Teoría y una jornada de prácticas por unos 400 a 500 €</td></tr></table></div>
   <p class="leyenda">Los precios de los cursos cambian y cada escuela incluye cosas distintas. Pide siempre el detalle por escrito: horas de vuelo, si ponen el dron y si te ayudan con los trámites.</p>
   <div class="caja" style="border-left-color:var(--orange)"><b>Antes de pagar un curso, ten en cuenta</b> que el curso y el examen del A1/A3, los exámenes del A2 y del STS, la autoformación del A2 y la revalidación son gratuitos. Si un curso te los incluye «de regalo», no te está regalando nada: lo único que de verdad se paga es la práctica del STS.</div>
 
@@ -172,7 +222,7 @@
   <div class="ctas">
     <a href="../../piloto/"><img src="../../assets/piloto-portada.jpg" alt="" width="50" height="72"><b>Piloto de dron</b>Toda la teoría del A1/A3, el A2 y el STS, el práctico y los trámites, en un solo libro.<span class="ir">Ver el libro →</span></a>
     <a href="../../altura-120/"><img src="../../assets/altura120-icono.png" alt="" width="72" height="72"><b>Altura 120</b>La app del libro para estudiar: casi 500 preguntas, simulacros cronometrados y repaso.<span class="ir">Abrir la app →</span></a>
-    <a href="../../practico-sts-01/"><img src="../../assets/autor.jpg" alt="" width="72" height="72" style="object-fit:cover;width:72px"><b>Práctico STS-01 en Orio</b><span style="color:var(--teal);font-weight:600">Solo si de verdad lo necesitas.</span>Formación y examen en una mañana. Próxima convocatoria: sábado 30 de enero de 2027.<span class="ir">Ver detalles →</span></a>
+    <a href="../../practico-sts-01/"><img src="../../assets/autor.jpg" alt="" width="72" height="72" style="object-fit:cover;width:72px"><b>Jornada STS-01 en Orio</b><span style="color:var(--teal);font-weight:600">Solo si de verdad lo necesitas.</span>Jornada teórico-práctica con examen, en una mañana. Próxima convocatoria: sábado 30 de enero de 2027.<span class="ir">Ver detalles →</span></a>
   </div>
   <p class="leyenda">Antes de apuntarte a un práctico del STS, aquí o en cualquier sitio, comprueba si lo necesitas: muchos trabajos caben en la categoría abierta con el A1/A3 o el A2. Lo explica <a href="../necesito-el-sts/">STS: si no lo necesitas, no lo pagues</a>.</p>
 
