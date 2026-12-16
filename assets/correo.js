@@ -68,7 +68,7 @@
       '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
       '<h2 id="mda-t2">Apúntate a la jornada del STS-01</h2>' +
       (op.aviso ? '<p class="mda-ok">' + op.aviso + "</p>" : "") +
-      "<p>Jornada teórico-práctica con examen, en una mañana, en Orio (Gipuzkoa). Se paga el día del examen. Rellena tus datos y te escribiré para confirmar la plaza.</p>" +
+      "<p>Jornada teórico-práctica con examen y título el mismo día, en Orio (Gipuzkoa). Se paga el día del examen. Rellena tus datos y te escribiré para confirmar la plaza.</p>" +
       '<div class="mda-fila"><label class="mda-et" for="mda-nombre">Nombre y apellidos</label><input id="mda-nombre" name="nombre" autocomplete="name" required></div>' +
       '<div class="mda-fila"><label class="mda-et" for="mda-correo">Correo electrónico</label><input id="mda-correo" type="email" name="correo" autocomplete="email" required value="' + esc(op.correo || "") + '"></div>' +
       '<div class="mda-dos"><div class="mda-fila"><label class="mda-et" for="mda-tel">Teléfono <i>(opcional)</i></label><input id="mda-tel" type="tel" name="telefono" autocomplete="tel"></div>' +
@@ -138,7 +138,7 @@
       "<p>" + (op.texto || "Solo te pedimos tu correo. Te avisaremos de novedades de normativa y de los libros de la serie. Nada más.") + "</p>" +
       '<input type="email" name="EMAIL" autocomplete="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" required>' +
       '<label><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir los avisos de Medir desde el aire y he leído la <a href="' + PRIVACIDAD + '" target="_blank" rel="noopener">política de privacidad</a>.</span></label>' +
-      '<label class="mda-sts"><input type="checkbox" class="mda-quiere"><span>Vivo en España y me gustaría hacer el <b>examen práctico del STS-01</b>. <i>Opcional.</i><br><small style="color:#8FA6BA">Próxima convocatoria: ' + PROXIMA + ' en Orio (Gipuzkoa) · jornada teórico-práctica con examen, en una mañana · 250 € con el certificado (200 € con cualquiera de los libros) · <a href="https://medirdesdeelaire.com/practico-sts-01/" target="_blank" rel="noopener">Detalles</a></small></span></label>' +
+      '<label class="mda-sts"><input type="checkbox" class="mda-quiere"><span>Vivo en España y me gustaría hacer el <b>examen práctico del STS-01</b>. <i>Opcional.</i><br><small style="color:#8FA6BA">Próxima convocatoria: ' + PROXIMA + ' en Orio (Gipuzkoa) · jornada teórico-práctica con examen y título el mismo día · 250 € con el certificado (200 € con cualquiera de los libros) · <a href="https://medirdesdeelaire.com/practico-sts-01/" target="_blank" rel="noopener">Detalles</a></small></span></label>' +
       '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
       '<input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">' +
       '<p class="mda-err"></p>' +
