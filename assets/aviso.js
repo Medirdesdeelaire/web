@@ -5,7 +5,7 @@
   var PROMOS = [
     { id: "piloto-2026-12", libro: "Piloto de dron", portada: "/assets/piloto-portada.jpg",
       url: "https://www.amazon.es/dp/B0HVKPKWBM",
-      desde: "2026-12-20T08:00:00Z", hasta: "2026-12-23T08:00:00Z", app: true },
+      desde: "2026-12-20T08:00:00Z", hasta: "2026-12-22T08:00:00Z", app: true },
     { id: "vuelo-2026-12", libro: "Del vuelo al plano", portada: "/assets/portada.jpg",
       url: "https://www.amazon.es/dp/B0HVJFZL2J",
       desde: "2026-12-16T08:00:00Z", hasta: "2026-12-19T08:00:00Z", app: false }
