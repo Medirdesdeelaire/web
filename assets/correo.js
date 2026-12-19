@@ -66,9 +66,9 @@
     velo.innerHTML =
       '<form class="mda-caja mda-ins" role="dialog" aria-modal="true" aria-labelledby="mda-t2" novalidate>' +
       '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
-      '<h2 id="mda-t2">Solicita información de la jornada del STS-01</h2>' +
+      '<h2 id="mda-t2">Solicita información de la jornada del STS&#8209;01</h2>' +
       (op.aviso ? '<p class="mda-ok">' + op.aviso + "</p>" : "") +
-      "<p>Jornada teórico-práctica con examen y título el mismo día, en Orio (Gipuzkoa). Rellena tus datos y te escribiré con los detalles y las condiciones.</p>" +
+      "<p>Jornada teórico-práctica con examen y título el mismo día, en Orio (Gipuzkoa). Para presentarte necesitas tener aprobado el examen teórico del STS de AESA. Rellena tus datos y te pediré el certificado; con él te envío las condiciones.</p>" +
       '<div class="mda-fila"><label class="mda-et" for="mda-nombre">Nombre y apellidos</label><input id="mda-nombre" name="nombre" autocomplete="name" required></div>' +
       '<div class="mda-fila"><label class="mda-et" for="mda-correo">Correo electrónico</label><input id="mda-correo" type="email" name="correo" autocomplete="email" required value="' + esc(op.correo || "") + '"></div>' +
       '<div class="mda-dos"><div class="mda-fila"><label class="mda-et" for="mda-tel">Teléfono <i>(opcional)</i></label><input id="mda-tel" type="tel" name="telefono" autocomplete="tel"></div>' +
@@ -81,10 +81,11 @@
       '<label><input type="radio" name="libro" value="no" checked><span>No</span></label></div></fieldset>' +
       '<div class="mda-fila"><label class="mda-et" for="mda-notas">Algo que deba saber <i>(opcional)</i></label><textarea id="mda-notas" name="notas" rows="2" placeholder="Por ejemplo, si vienes con otra persona"></textarea></div>' +
       '<input type="text" name="web" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
+      '<label><input type="checkbox" name="teorico"><span>Tengo aprobado el <b>examen teórico del STS</b> y enviaré el certificado cuando me lo pidas.</span></label>' +
       '<label><input type="checkbox" name="acepto"><span>He leído la <a href="' + PRIVACIDAD + '#sts" target="_blank" rel="noopener">política de privacidad</a>. Los datos solo se usan para organizar el práctico.</span></label>' +
       '<p class="mda-err"></p>' +
       '<button type="submit" class="mda-btn">Solicitar información</button>' +
-      '<p class="mda-nota">Enviar la solicitud no te compromete a nada: te escribo con los detalles y, si te encaja, te reservo plaza.</p>' +
+      '<p class="mda-nota">Enviar la solicitud no te compromete a nada. Primero te pediré el certificado del teórico; sin él no se tramita la solicitud.</p>' +
       "</form>";
     document.body.appendChild(velo);
     var f = velo.querySelector("form"), err = velo.querySelector(".mda-err");
@@ -97,6 +98,7 @@
       var nombre = f.nombre.value.trim(), correo = f.correo.value.trim();
       var fallo = !nombre ? "Escribe tu nombre." :
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) ? "Escribe un correo válido." :
+        !f.teorico.checked ? "Para solicitar información hay que tener aprobado el examen teórico del STS." :
         !f.acepto.checked ? "Marca la casilla de la política de privacidad para continuar." : "";
       if (fallo) { err.textContent = fallo; err.style.display = "block"; return; }
       err.style.display = "none";
@@ -112,7 +114,7 @@
       fetch(INSCRIPCION, { method: "POST", body: datos, mode: "no-cors" }).then(function () {
         f.innerHTML = '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
           '<div class="mda-hecho">✓</div><h2 id="mda-t2">¡Solicitud enviada!</h2>' +
-          "<p>Gracias, " + esc(nombre.split(" ")[0]) + ". " + (otra ? "Te escribiré cuando haya una nueva convocatoria." : "Te escribiré a <b>" + esc(correo) + "</b> con los detalles de la jornada del " + PROXIMA + ".") + "</p>" +
+          "<p>Gracias, " + esc(nombre.split(" ")[0]) + ". " + (otra ? "Te escribiré cuando haya una nueva convocatoria." : "Te escribiré a <b>" + esc(correo) + "</b> para pedirte el certificado del examen teórico del STS. Con él te envío las condiciones de la jornada del " + PROXIMA + ".") + "</p>" +
           '<p class="mda-nota">Si en unos días no ves mi respuesta, mira en la carpeta de correo no deseado.</p>' +
           '<button type="button" class="mda-btn mda-btn2">Cerrar</button>';
         f.querySelector(".mda-x").onclick = fin; f.querySelector(".mda-btn2").onclick = fin;
