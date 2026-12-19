@@ -319,3 +319,18 @@ body{color:#1B1E23}
 .g-card.ancho .txt{display:flex;flex-direction:column}
 @media (max-width:700px){.g-card.ancho{grid-template-columns:1fr;gap:14px}}
 .canal{font-family:var(--sans);font-size:14.5px;font-weight:600;margin:-14px 0 28px}
+
+/* portadas de tarjetas (guías y portada) */
+.cover{display:block;position:relative;aspect-ratio:16/7;background:#13294B center/cover no-repeat;overflow:hidden}
+.cover.ico{display:flex;align-items:center;justify-content:center;background-image:url(/assets/curvas.svg),var(--g);background-size:cover,cover}
+.cover.ico:after{content:"";position:absolute;right:16px;top:14px;width:9px;height:9px;border-radius:50%;background:#E07A3F}
+.cover .ic{width:58px;height:58px;color:#fff;padding:18px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.10);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.t-empezar{--g:linear-gradient(135deg,#E9935F,#B9552A)}
+.t-carnet{--g:linear-gradient(135deg,#1F3F6E,#0B1B30)}
+.t-normativa{--g:linear-gradient(135deg,#24A097,#145E5A)}
+.t-foto{--g:linear-gradient(135deg,#3B6E9C,#13294B)}
+.t-termo{--g:linear-gradient(135deg,#E9935F,#8E2B2B)}
+.t-negocio{--g:linear-gradient(135deg,#4A5A70,#13294B)}
+.g-card.con-cover{padding-top:0;overflow:hidden}
+.g-card.con-cover .cover{margin:0 -22px 18px}
+.g-card.con-cover:hover .cover{filter:saturate(1.08)}
