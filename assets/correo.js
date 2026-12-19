@@ -66,9 +66,9 @@
     velo.innerHTML =
       '<form class="mda-caja mda-ins" role="dialog" aria-modal="true" aria-labelledby="mda-t2" novalidate>' +
       '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
-      '<h2 id="mda-t2">Apúntate a la jornada del STS-01</h2>' +
+      '<h2 id="mda-t2">Solicita información de la jornada del STS-01</h2>' +
       (op.aviso ? '<p class="mda-ok">' + op.aviso + "</p>" : "") +
-      "<p>Jornada teórico-práctica con examen y título el mismo día, en Orio (Gipuzkoa). Se paga el día del examen. Rellena tus datos y te escribiré para confirmar la plaza.</p>" +
+      "<p>Jornada teórico-práctica con examen y título el mismo día, en Orio (Gipuzkoa). Rellena tus datos y te escribiré con los detalles y las condiciones.</p>" +
       '<div class="mda-fila"><label class="mda-et" for="mda-nombre">Nombre y apellidos</label><input id="mda-nombre" name="nombre" autocomplete="name" required></div>' +
       '<div class="mda-fila"><label class="mda-et" for="mda-correo">Correo electrónico</label><input id="mda-correo" type="email" name="correo" autocomplete="email" required value="' + esc(op.correo || "") + '"></div>' +
       '<div class="mda-dos"><div class="mda-fila"><label class="mda-et" for="mda-tel">Teléfono <i>(opcional)</i></label><input id="mda-tel" type="tel" name="telefono" autocomplete="tel"></div>' +
@@ -77,14 +77,14 @@
       '<option value="' + PROXIMA_ISO + '">' + mayus(PROXIMA) + "</option>" +
       '<option value="otra">No puedo ese día: avísame de la siguiente</option></select></div>' +
       '<fieldset class="mda-fila"><legend class="mda-et">¿Tienes alguno de los libros de la serie?</legend>' +
-      '<div class="mda-opc"><label><input type="radio" name="libro" value="si"><span>Sí · <b>200 €</b></span></label>' +
-      '<label><input type="radio" name="libro" value="no" checked><span>No · <b>250 €</b></span></label></div></fieldset>' +
+      '<div class="mda-opc"><label><input type="radio" name="libro" value="si"><span>Sí</span></label>' +
+      '<label><input type="radio" name="libro" value="no" checked><span>No</span></label></div></fieldset>' +
       '<div class="mda-fila"><label class="mda-et" for="mda-notas">Algo que deba saber <i>(opcional)</i></label><textarea id="mda-notas" name="notas" rows="2" placeholder="Por ejemplo, si vienes con otra persona"></textarea></div>' +
       '<input type="text" name="web" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
       '<label><input type="checkbox" name="acepto"><span>He leído la <a href="' + PRIVACIDAD + '#sts" target="_blank" rel="noopener">política de privacidad</a>. Los datos solo se usan para organizar el práctico.</span></label>' +
       '<p class="mda-err"></p>' +
-      '<button type="submit" class="mda-btn">Apuntarme</button>' +
-      '<p class="mda-nota">Apuntarte no te compromete a nada: la plaza queda reservada cuando te la confirme. Si es con libro, lo enseñas el día del examen.</p>' +
+      '<button type="submit" class="mda-btn">Solicitar información</button>' +
+      '<p class="mda-nota">Enviar la solicitud no te compromete a nada: te escribo con los detalles y, si te encaja, te reservo plaza.</p>' +
       "</form>";
     document.body.appendChild(velo);
     var f = velo.querySelector("form"), err = velo.querySelector(".mda-err");
@@ -111,13 +111,13 @@
       var b = f.querySelector(".mda-btn"); b.disabled = true; b.textContent = "Enviando…";
       fetch(INSCRIPCION, { method: "POST", body: datos, mode: "no-cors" }).then(function () {
         f.innerHTML = '<button type="button" class="mda-x" aria-label="Cerrar">×</button>' +
-          '<div class="mda-hecho">✓</div><h2 id="mda-t2">¡Apuntado!</h2>' +
-          "<p>Gracias, " + esc(nombre.split(" ")[0]) + ". " + (otra ? "Te escribiré cuando haya una nueva convocatoria." : "Te escribiré a <b>" + esc(correo) + "</b> para confirmar tu plaza del " + PROXIMA + ".") + "</p>" +
+          '<div class="mda-hecho">✓</div><h2 id="mda-t2">¡Solicitud enviada!</h2>' +
+          "<p>Gracias, " + esc(nombre.split(" ")[0]) + ". " + (otra ? "Te escribiré cuando haya una nueva convocatoria." : "Te escribiré a <b>" + esc(correo) + "</b> con los detalles de la jornada del " + PROXIMA + ".") + "</p>" +
           '<p class="mda-nota">Si en unos días no ves mi respuesta, mira en la carpeta de correo no deseado.</p>' +
           '<button type="button" class="mda-btn mda-btn2">Cerrar</button>';
         f.querySelector(".mda-x").onclick = fin; f.querySelector(".mda-btn2").onclick = fin;
       }).catch(function () {
-        b.disabled = false; b.textContent = "Apuntarme";
+        b.disabled = false; b.textContent = "Solicitar información";
         err.textContent = "No hay conexión. Inténtalo de nuevo cuando tengas internet."; err.style.display = "block";
       });
     });
@@ -138,7 +138,7 @@
       "<p>" + (op.texto || "Solo te pedimos tu correo. Te avisaremos de novedades de normativa y de los libros de la serie. Nada más.") + "</p>" +
       '<input type="email" name="EMAIL" autocomplete="email" placeholder="Tu correo electrónico" aria-label="Correo electrónico" required>' +
       '<label><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir los avisos de Medir desde el aire y he leído la <a href="' + PRIVACIDAD + '" target="_blank" rel="noopener">política de privacidad</a>.</span></label>' +
-      '<label class="mda-sts"><input type="checkbox" class="mda-quiere"><span>Vivo en España y me gustaría hacer el <b>examen práctico del STS-01</b>. <i>Opcional.</i><br><small style="color:#8FA6BA">Próxima convocatoria: ' + PROXIMA + ' en Orio (Gipuzkoa) · jornada teórico-práctica con examen y título el mismo día · 250 € con el certificado (200 € con cualquiera de los libros) · <a href="https://medirdesdeelaire.com/practico-sts-01/" target="_blank" rel="noopener">Detalles</a></small></span></label>' +
+      '<label class="mda-sts"><input type="checkbox" class="mda-quiere"><span>Vivo en España y me gustaría hacer el <b>examen práctico del STS-01</b>. <i>Opcional.</i><br><small style="color:#8FA6BA">Próxima convocatoria: ' + PROXIMA + ' en Orio (Gipuzkoa) · jornada teórico-práctica con examen y título el mismo día · con condiciones especiales para los lectores de la serie · <a href="https://medirdesdeelaire.com/practico-sts-01/" target="_blank" rel="noopener">Detalles</a></small></span></label>' +
       '<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
       '<input type="hidden" name="locale" value="es"><input type="hidden" name="html_type" value="simple">' +
       '<p class="mda-err"></p>' +
