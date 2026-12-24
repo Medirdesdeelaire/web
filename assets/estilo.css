@@ -103,6 +103,7 @@ form.alta button{justify-self:start;cursor:pointer;border:0}
 footer{background:var(--navy-d);color:#9FB6C8;font-family:var(--sans);font-size:13.5px;padding:34px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:#CFE6E3}
+footer .afil{margin-top:14px;font-size:12px;color:#7F97AB;display:block}
 
 /* páginas interiores */
 .pagina{padding:64px 0 96px}
