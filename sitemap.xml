@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://medirdesdeelaire.com/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/cap1-equipos/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/cap1-test/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/cap10-datos/</loc><lastmod>2026-12-11</lastmod></url>
@@ -60,7 +60,7 @@
   <url><loc>https://medirdesdeelaire.com/paises/reino-unido/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/plantillas/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/privacidad.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://medirdesdeelaire.com/recursos/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/recursos/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/software/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/piloto/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/piloto/cap02-test/</loc><lastmod>2026-12-10</lastmod></url>
@@ -147,4 +147,19 @@
   <url><loc>https://medirdesdeelaire.com/guias/que-es-la-termografia/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/guias/primer-modelo-3d-con-dron/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://medirdesdeelaire.com/guias/dron-en-estacion-automatica/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/termografia/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/termovisor/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap1-hoja-campo/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap1-galeria/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap2-emisividades/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap3-camaras/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap4-hoja-campo/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap4-plantilla/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap5-datos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap6-datos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap7-datos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap9-datos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap11-datos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap13-datos/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://medirdesdeelaire.com/t3-cap14-web/</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
