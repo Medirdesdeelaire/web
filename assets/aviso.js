@@ -4,10 +4,10 @@
 (function () {
   var PROMOS = [
     { id: "piloto-2026-12-navidad", libro: "Piloto de dron", portada: "/assets/piloto-portada.jpg",
-      url: "https://www.amazon.es/dp/B0HVKPKWBM",
+      url: "https://www.amazon.es/dp/B0HVKPKWBM?tag=medirdesdeela-21",
       desde: "2026-12-25T08:00:00Z", hasta: "2026-12-27T08:00:00Z", app: true },
     { id: "vuelo-2026-12", libro: "Del vuelo al plano", portada: "/assets/portada.jpg",
-      url: "https://www.amazon.es/dp/B0HVJFZL2J",
+      url: "https://www.amazon.es/dp/B0HVJFZL2J?tag=medirdesdeela-21",
       desde: "2026-12-16T08:00:00Z", hasta: "2026-12-19T08:00:00Z", app: false }
   ];
   try { if (/[?&]aula=120(&|$)/.test(location.search) || localStorage.getItem("mda_aula") === "1") return; } catch (e) {}
@@ -49,7 +49,7 @@
     d.className = "mda-av"; d.setAttribute("aria-label", "Promoción");
     d.innerHTML = '<img src="' + p.portada + '" alt="">' +
       '<div class="t"><span class="k">Gratis en Kindle · ' + cuando + zona + '</span><b><i>' + p.libro + '</i></b>, de la serie Medir desde el aire.</div>' +
-      '<a class="b" href="' + p.url + '" target="_blank" rel="noopener">Descargar gratis</a>' +
+      '<a class="b" href="' + p.url + '" target="_blank" rel="noopener sponsored">Descargar gratis</a>' +
       '<button type="button" aria-label="Cerrar">×</button>';
     document.body.appendChild(d);
     setTimeout(function () { d.classList.add("vis"); }, 1200);
