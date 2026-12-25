@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternativas a FLIR Tools: qué usar ahora que está descatalogado</title>
+<meta name="description" content="FLIR ha descatalogado FLIR Tools y FLIR Tools+. Qué pasa si ya lo tienes, qué propone FLIR en su lugar y qué otras opciones hay para analizar fotos de FLIR, también junto a las de un dron DJI.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/guias/alternativa-flir-tools/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Alternativas a FLIR Tools, ahora que está descatalogado"><meta property="og:description" content="FLIR ha descatalogado FLIR Tools y FLIR Tools+. Qué pasa si ya lo tienes, qué propone FLIR en su lugar y qué otras opciones hay para analizar fotos de FLIR, también junto a las de un dron DJI.">
+<meta property="og:url" content="https://medirdesdeelaire.com/guias/alternativa-flir-tools/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/t3/tv-fachada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://medirdesdeelaire.com/guias/alternativa-flir-tools/#articulo", "headline": "Alternativas a FLIR Tools, ahora que está descatalogado", "description": "FLIR ha descatalogado FLIR Tools y FLIR Tools+. Qué pasa si ya lo tienes, qué propone FLIR en su lugar y qué otras opciones hay para analizar fotos de FLIR, también junto a las de un dron DJI.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "es", "mainEntityOfPage": "https://medirdesdeelaire.com/guias/alternativa-flir-tools/", "image": "https://medirdesdeelaire.com/assets/t3/tv-fachada.jpg", "author": {"@type": "Person", "name": "Dani Tena", "url": "https://medirdesdeelaire.com/autor/"}, "publisher": {"@type": "Organization", "name": "Medir desde el aire", "url": "https://medirdesdeelaire.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿FLIR Tools sigue funcionando?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. FLIR lo ha descatalogado, pero indica que quien ya lo tiene puede seguir usándolo. Lo que no hay que esperar son novedades."}}, {"@type": "Question", "name": "¿Qué recomienda FLIR en lugar de FLIR Tools?", "acceptedAnswer": {"@type": "Answer", "text": "FLIR Thermal Studio Suite, que funciona por suscripción anual con varios planes."}}, {"@type": "Question", "name": "¿Hay alguna alternativa sin suscripción?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Termovisor se consigue con un pago único, con el libro Termografía aérea y terrestre o con su manual, y se puede probar 14 días completo. Para mirar una foto suelta, hay un visor básico en el navegador."}}, {"@type": "Question", "name": "¿Termovisor abre las fotos de mi cámara FLIR?", "acceptedAnswer": {"@type": "Answer", "text": "Abre los JPG radiométricos de FLIR, que son los que guardan la medida de cada píxel. Si tu cámara solo guarda una imagen sin datos radiométricos, ningún programa puede recuperar la temperatura. Lo puedes comprobar con tus fotos en el visor web o durante la prueba."}}, {"@type": "Question", "name": "¿Puedo analizar en el mismo programa las fotos de FLIR y las de un dron DJI?", "acceptedAnswer": {"@type": "Answer", "text": "Con FLIR Tools o Thermal Studio, no sin convertirlas. Termovisor abre las dos marcas juntas y además hace el mapa térmico del vuelo."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://medirdesdeelaire.com/guias/"}, {"@type": "ListItem", "position": 3, "name": "Alternativas a FLIR Tools", "item": "https://medirdesdeelaire.com/guias/alternativa-flir-tools/"}]}]}</script>
+<link rel="icon" href="../../assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<style>
+.guia .meta{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;color:var(--grey);margin:4px 0 26px}
+.guia .meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.guia .meta a{color:var(--navy);font-weight:600}
+.rapida{background:var(--navy);color:#E6EEF5;border-radius:10px;padding:26px 28px;margin:26px 0 8px}
+.rapida h2{color:#fff;font-size:21px;margin:0 0 14px}
+.rapida ol{margin:0 0 0 20px} .rapida li{margin:8px 0;font-size:16.5px} .rapida b{color:#fff}
+.fig{margin:22px 0}.fig img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 34px rgba(11,27,48,.18)}
+.fig figcaption{font-family:var(--sans);font-size:13px;color:var(--grey);margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.ideas div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:8px;padding:14px;font-family:var(--sans);font-size:14px;line-height:1.45}
+.ideas b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:4px}
+.ideas.usos{grid-template-columns:repeat(3,1fr)}.ideas.usos div{border-top-color:var(--teal)}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.ctas a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.45}
+.ctas a:hover{text-decoration:none;border-color:var(--teal);box-shadow:0 6px 18px rgba(19,41,75,.08)}
+.ctas .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.ctas b{color:var(--navy);font-size:16.5px}
+.ctas span.ir{color:var(--teal);font-weight:600;margin-top:auto}
+.guia .videos{grid-template-columns:1fr;margin-top:6px}
+.guia details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}
+.guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
+.guia details p{margin:10px 0 0}
+@media (max-width:860px){.ideas{grid-template-columns:1fr 1fr}.ideas.usos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ideas,.ideas.usos,.ctas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top claro"><div class="wrap"><a class="brand" href="../../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../../piloto/">Piloto de dron</a><a href="../../termografia/">Termografía</a><a href="../../altura-120/">Altura 120</a><a href="../../practico-sts-01/">Examen práctico STS-01</a><a href="../../guias/">Guías</a><a href="../../recursos/">Recursos</a><a href="../../#avisos">Avisos</a></nav></div></header>
+<main class="pagina guia"><div class="wrap">
+  <p class="migas"><a href="../../">Medir desde el aire</a> · <a href="../">Guías</a> · Termografía</p>
+  <h1>Alternativas a FLIR Tools, ahora que está descatalogado</h1>
+  <p class="lead">Durante años, FLIR Tools fue el programa de cabecera de cualquiera con una cámara FLIR: abrir la foto, poner un punto, cambiar la emisividad y sacar un informe. FLIR lo ha descatalogado. Si te toca cambiar de ordenador, o empiezas ahora, estas son las opciones.</p>
+  <div class="meta"><img src="../../assets/autor.jpg" alt="" width="40" height="40"><span>Por <a href="../../autor/">Dani Tena</a>, ingeniero en geodesia y cartografía y termógrafo de nivel 1 · Diciembre de 2026</span></div>
+  <div class="rapida"><h2>En pocas palabras</h2><ol><li><b>FLIR ha descatalogado FLIR Tools y FLIR Tools+</b> de escritorio. Quien ya los tiene puede seguir usándolos.</li><li><b>El sustituto que propone FLIR es Thermal Studio,</b> que funciona por suscripción anual.</li><li><b>Si además vuelas un dron DJI,</b> ni FLIR Tools ni Thermal Studio abren sus R-JPEG sin convertirlas.</li><li><b>Termovisor</b> abre las fotos de FLIR y de DJI, en español y con informes, con un pago único: viene con el libro o con su manual.</li></ol></div>
+
+  <figure class="fig"><img src="../../assets/t3/tv-fachada.jpg" alt="Foto radiométrica de una cámara FLIR T440 abierta en Termovisor, con zonas y línea sobre una fachada" width="1280" height="840" loading="lazy"><figcaption>Una foto de una FLIR T440 abierta en Termovisor, con sus zonas, su línea y los ajustes de la medida.</figcaption></figure>
+  <h2>Qué ha pasado con FLIR Tools</h2>
+  <p>En la <a href="https://www.flir.com/products/flir-tools/" rel="noopener">página oficial de FLIR Tools</a>, FLIR indica que el producto está descatalogado y que ha decidido retirar FLIR Tools y Tools+ de escritorio. Los clientes que ya lo tienen pueden seguir usándolo, y como sustituto recomienda <a href="https://www.flir.com/en-au/products/flir-thermal-studio-suite/" rel="noopener">FLIR Thermal Studio Suite</a>.</p>
+  <p>En la práctica, quien lo tiene instalado puede seguir trabajando, pero no debe esperar novedades. Y quien empieza, o cambia de ordenador, tiene que elegir otra cosa.</p>
+  <h2>Las opciones</h2>
+  <div class="tabla"><table><tr><th>Opción</th><th>Fotos FLIR</th><th>Fotos DJI</th><th>Cómo se paga</th><th>Lo mejor</th></tr><tr><td>Seguir con FLIR Tools</td><td>Sí</td><td>No</td><td>Ya pagado</td><td>Lo conoces; está descatalogado</td></tr><tr><td><a href="https://www.flir.com/en-au/products/flir-thermal-studio-suite/" rel="noopener">FLIR Thermal Studio</a></td><td>Sí</td><td>No, sin convertir</td><td>Suscripción anual; FLIR anuncia planes desde gratuitos hasta de pago</td><td>El sustituto oficial de FLIR</td></tr><tr><td><a href="../../termovisor/"><b>Termovisor</b></a></td><td><b>Sí</b></td><td><b>Sí</b></td><td><b>Pago único, con el libro o el manual; 14 días de prueba</b></td><td><b>En español, informes con criterio de valoración y mapa térmico del dron</b></td></tr><tr><td><a href="../../visor-termico/">Visor térmico en el navegador</a></td><td>Sí</td><td>No (TIFF sí)</td><td>Sin coste</td><td>Mirar una foto en cualquier ordenador, sin instalar nada</td></tr><tr><td>ThermoVisionX</td><td>Sí</td><td>Sí</td><td>Suscripción de 69 a 269 USD al año</td><td>Para Mac</td></tr></table></div>
+  <p class="nota" style="font-family:var(--sans);font-size:13.5px;color:var(--grey)">Datos de las webs de cada fabricante en diciembre de 2026. Los precios y planes cambian: compruébalos antes de decidir.</p>
+  <h2>Lo que tiene que hacer un sustituto</h2>
+  <p>Una foto radiométrica de FLIR guarda los datos en bruto del sensor y los parámetros de la cámara. Lo que hacía bien FLIR Tools, y lo que hay que pedirle a cualquier alternativa, es <b>recalcular la temperatura</b> desde esos datos cuando cambias:</p>
+  <div class="ideas"><div><b>Emisividad</b>La del material que mides, no la que tenía la cámara al disparar.</div>
+    <div><b>Temperatura reflejada</b>Lo que el objeto refleja de su entorno; pesa mucho en metales y vidrio.</div>
+    <div><b>Distancia, aire y humedad</b>La absorción de la atmósfera entre la cámara y el objeto.</div>
+    <div><b>Informe</b>Las fotos, las medidas y una valoración que el cliente entienda.</div></div>
+  <p>Termovisor hace ese cálculo con los datos en bruto de cada foto y lo hemos comparado con las herramientas de referencia sobre fotos reales de una FLIR T440: da los mismos valores.</p>
+  <figure class="fig"><img src="../../assets/t3/tv-conexion.jpg" alt="Termovisor midiendo una conexión eléctrica caliente en una foto FLIR" width="1280" height="840" loading="lazy"><figcaption>Una conexión eléctrica en una foto FLIR: la zona caliente frente a la fase de al lado.</figcaption></figure>
+  <h2>Pasar de FLIR Tools a Termovisor</h2>
+  <ol><li><b>Copia los JPG originales</b> de la cámara, no las imágenes exportadas: solo los originales llevan los datos radiométricos.</li>
+    <li><b>Descarga Termovisor</b> desde <a href="../../termovisor/#descarga">su página</a>. Funciona completo 14 días sin clave.</li>
+    <li><b>Abre la carpeta</b> con <i>Archivo › Abrir carpeta</i> y revisa los ajustes de cada foto.</li>
+    <li><b>Mide</b> con punto, zona o línea; las medidas se recalculan al cambiar los parámetros.</li>
+    <li><b>Genera el informe</b> con el modelo del trabajo: envolvente, humedades, eléctrico, máquinas, fotovoltaica, terreno, ganado o general.</li></ol>
+  <figure class="fig" style="max-width:420px;margin-left:auto;margin-right:auto"><img src="../../assets/t3/tv-informe.jpg" alt="Página de un informe termográfico generado con Termovisor" width="700" height="990" loading="lazy"><figcaption>Una página del informe en PDF que genera Termovisor.</figcaption></figure>
+
+  <div class="ctas"><a href="../../termovisor/"><span class="k">El programa</span><b>Termovisor para Windows</b>Fotos de FLIR y de drones DJI, mapa térmico e informes, en español. Pruébalo 14 días completo, con tus fotos.<span class="ir">Probar Termovisor →</span></a><a href="../../termografia/"><span class="k">Medir desde el aire · 3</span><b>Termografía aérea y terrestre</b>El libro: de la cámara de mano al dron, con seis prácticas reales. Incluye la clave de Termovisor.<span class="ir">Conocer el libro →</span></a></div>
+  <h2>Preguntas frecuentes</h2>
+<details><summary>¿FLIR Tools sigue funcionando?</summary><p>Sí. FLIR lo ha descatalogado, pero indica que quien ya lo tiene puede seguir usándolo. Lo que no hay que esperar son novedades.</p></details><details><summary>¿Qué recomienda FLIR en lugar de FLIR Tools?</summary><p>FLIR Thermal Studio Suite, que funciona por suscripción anual con varios planes.</p></details><details><summary>¿Hay alguna alternativa sin suscripción?</summary><p>Sí. Termovisor se consigue con un pago único, con el libro Termografía aérea y terrestre o con su manual, y se puede probar 14 días completo. Para mirar una foto suelta, hay un visor básico en el navegador.</p></details><details><summary>¿Termovisor abre las fotos de mi cámara FLIR?</summary><p>Abre los JPG radiométricos de FLIR, que son los que guardan la medida de cada píxel. Si tu cámara solo guarda una imagen sin datos radiométricos, ningún programa puede recuperar la temperatura. Lo puedes comprobar con tus fotos en el visor web o durante la prueba.</p></details><details><summary>¿Puedo analizar en el mismo programa las fotos de FLIR y las de un dron DJI?</summary><p>Con FLIR Tools o Thermal Studio, no sin convertirlas. Termovisor abre las dos marcas juntas y además hace el mapa térmico del vuelo.</p></details>
+  <h2>Más guías de termografía</h2><ul><li><a href="../programa-termografia-flir-dji/">Un programa de termografía para FLIR y DJI</a></li><li><a href="../abrir-fotos-termicas-dji/">Cómo abrir las fotos térmicas de un dron DJI</a></li><li><a href="../informe-termografico/">Cómo hacer un informe termográfico</a></li><li><a href="../que-es-la-termografia/">Qué es la termografía infrarroja</a></li><li><a href="../../visor-termico/">Visor básico de imágenes térmicas en el navegador</a></li><li><a href="../../t3-cap2-emisividades/">Tabla de emisividades</a></li><li><a href="../">Todas las guías</a></li></ul>
+</div></main>
+<div class="compra"><div class="wrap"><span><b>Termografía aérea y terrestre</b> · incluye el programa Termovisor</span><a class="btn pri" href="https://www.amazon.es/dp/B0HXQQ7XMK?tag=medirdesdeela-21" rel="noopener sponsored">Comprar en Amazon</a></div></div>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../../autor/">Sobre el autor</a> · <a href="../../privacidad.html">Privacidad</a></span></div><div class="wrap afil">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/aviso.js" defer></script>
+</body>
+</html>
