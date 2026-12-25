@@ -1,4 +1,4 @@
-/* Termovisor Web · interfaz del visor. */
+/* Visor térmico básico de Medir desde el aire · interfaz. */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s);
@@ -151,7 +151,7 @@
       x.fillStyle = "#E6EEF5"; x.font = "15px IBM Plex Mono, monospace"; x.textAlign = "center";
       x.fillText(fmt(st.hi), W + 39, ey - 10); x.fillText(fmt(st.lo), W + 39, ey + eh + 22);
       x.textAlign = "left"; x.font = "14px IBM Plex Sans, sans-serif"; x.fillStyle = "#8FD3C9";
-      x.fillText("Termovisor Web · medirdesdeelaire.com", 12, st.h * k + 26);
+      x.fillText("Visor térmico · medirdesdeelaire.com · El programa completo: Termovisor", 12, st.h * k + 26);
       const a = document.createElement("a"); a.download = st.nombre.replace(/\.[^.]+$/, "") + "_termovisor.png"; a.href = c.toDataURL("image/png"); a.click();
     };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
