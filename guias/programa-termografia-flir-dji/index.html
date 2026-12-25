@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa de termografía para FLIR y DJI: cámara y dron en uno</title>
+<meta name="description" content="Por qué FLIR Tools no abre las fotos térmicas de un dron DJI y DJI Thermal Analysis Tool no abre las de FLIR, qué programas leen las dos y cómo analizarlas juntas con Termovisor, en español.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/guias/programa-termografia-flir-dji/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Un programa de termografía para las fotos de FLIR y de DJI"><meta property="og:description" content="Por qué FLIR Tools no abre las fotos térmicas de un dron DJI y DJI Thermal Analysis Tool no abre las de FLIR, qué programas leen las dos y cómo analizarlas juntas con Termovisor, en español.">
+<meta property="og:url" content="https://medirdesdeelaire.com/guias/programa-termografia-flir-dji/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/t3/tv-fachada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://medirdesdeelaire.com/guias/programa-termografia-flir-dji/#articulo", "headline": "Un programa de termografía para las fotos de FLIR y de DJI", "description": "Por qué FLIR Tools no abre las fotos térmicas de un dron DJI y DJI Thermal Analysis Tool no abre las de FLIR, qué programas leen las dos y cómo analizarlas juntas con Termovisor, en español.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "es", "mainEntityOfPage": "https://medirdesdeelaire.com/guias/programa-termografia-flir-dji/", "image": "https://medirdesdeelaire.com/assets/t3/tv-fachada.jpg", "author": {"@type": "Person", "name": "Dani Tena", "url": "https://medirdesdeelaire.com/autor/"}, "publisher": {"@type": "Organization", "name": "Medir desde el aire", "url": "https://medirdesdeelaire.com/"}, "about": [{"@type": "SoftwareApplication", "name": "Termovisor", "url": "https://medirdesdeelaire.com/termovisor/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Por qué FLIR Tools no abre las fotos térmicas de mi dron DJI?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cada marca guarda la temperatura a su manera dentro del JPG. FLIR usa su propio formato radiométrico y DJI usa el R-JPEG, que se lee con el DJI Thermal SDK. FLIR Tools y FLIR Thermal Studio no leen las R-JPEG de DJI sin convertirlas antes."}}, {"@type": "Question", "name": "¿Hay un programa gratis para las fotos térmicas de DJI?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: DJI Thermal Analysis Tool 3, de DJI. Mide y exporta, pero solo abre fotos de drones DJI, no las de una cámara de mano FLIR."}}, {"@type": "Question", "name": "¿Qué programa abre a la vez las fotos de FLIR y de DJI?", "acceptedAnswer": {"@type": "Answer", "text": "Pocos. En diciembre de 2026 lo hacen, por ejemplo, ThermoVisionX (solo para Mac, por suscripción), CRITIR (de la empresa japonesa ASOLAB) y Termovisor, el programa para Windows que acompaña al libro Termografía aérea y terrestre."}}, {"@type": "Question", "name": "¿Termovisor funciona en Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Por ahora no: es para Windows 10 y 11 de 64 bits."}}, {"@type": "Question", "name": "¿Se puede hacer un mapa térmico con las fotos del dron?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Termovisor coloca las fotos cenitales de un vuelo DJI, las equilibra y genera un mapa térmico georreferenciado que se exporta en GeoTIFF con la temperatura de cada píxel."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://medirdesdeelaire.com/guias/"}, {"@type": "ListItem", "position": 3, "name": "Programa de termografía para FLIR y DJI", "item": "https://medirdesdeelaire.com/guias/programa-termografia-flir-dji/"}]}]}</script>
+<link rel="icon" href="../../assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<style>
+.guia .meta{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;color:var(--grey);margin:4px 0 26px}
+.guia .meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.guia .meta a{color:var(--navy);font-weight:600}
+.rapida{background:var(--navy);color:#E6EEF5;border-radius:10px;padding:26px 28px;margin:26px 0 8px}
+.rapida h2{color:#fff;font-size:21px;margin:0 0 14px}
+.rapida ol{margin:0 0 0 20px} .rapida li{margin:8px 0;font-size:16.5px} .rapida b{color:#fff}
+.fig{margin:22px 0}.fig img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 34px rgba(11,27,48,.18)}
+.fig figcaption{font-family:var(--sans);font-size:13px;color:var(--grey);margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.ideas div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:8px;padding:14px;font-family:var(--sans);font-size:14px;line-height:1.45}
+.ideas b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:4px}
+.ideas.usos{grid-template-columns:repeat(3,1fr)}.ideas.usos div{border-top-color:var(--teal)}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.ctas a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.45}
+.ctas a:hover{text-decoration:none;border-color:var(--teal);box-shadow:0 6px 18px rgba(19,41,75,.08)}
+.ctas .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.ctas b{color:var(--navy);font-size:16.5px}
+.ctas span.ir{color:var(--teal);font-weight:600;margin-top:auto}
+.guia .videos{grid-template-columns:1fr;margin-top:6px}
+.guia details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}
+.guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
+.guia details p{margin:10px 0 0}
+@media (max-width:860px){.ideas{grid-template-columns:1fr 1fr}.ideas.usos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ideas,.ideas.usos,.ctas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top claro"><div class="wrap"><a class="brand" href="../../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../../piloto/">Piloto de dron</a><a href="../../termografia/">Termografía</a><a href="../../altura-120/">Altura 120</a><a href="../../practico-sts-01/">Examen práctico STS-01</a><a href="../../guias/">Guías</a><a href="../../recursos/">Recursos</a><a href="../../#avisos">Avisos</a></nav></div></header>
+<main class="pagina guia"><div class="wrap">
+  <p class="migas"><a href="../../">Medir desde el aire</a> · <a href="../">Guías</a> · Termografía</p>
+  <h1>Un programa de termografía para las fotos de FLIR y de DJI</h1>
+  <p class="lead">Quien trabaja con una cámara térmica de mano y con un dron se encuentra pronto con el mismo muro: las fotos de FLIR se abren en un programa, las del dron DJI en otro, y ninguno lee las del otro. Aquí tienes por qué pasa, qué opciones hay y cómo lo resolvemos en el libro.</p>
+  <div class="meta"><img src="../../assets/autor.jpg" alt="" width="40" height="40"><span>Por <a href="../../autor/">Dani Tena</a>, ingeniero en geodesia y cartografía y termógrafo de nivel 1 · Diciembre de 2026</span></div>
+  <div class="rapida"><h2>En pocas palabras</h2><ol>
+    <li><b>Cada marca guarda la temperatura a su manera.</b> FLIR, con su JPG radiométrico; DJI, con el R-JPEG.</li>
+    <li><b>Sus programas no se entienden.</b> FLIR Tools y Thermal Studio no abren las R-JPEG de DJI sin convertirlas, y DJI Thermal Analysis Tool no abre las de FLIR.</li>
+    <li><b>Hay pocos programas que lean las dos,</b> casi todos de pago, en inglés o solo para Mac.</li>
+    <li><b>Termovisor las abre juntas en Windows,</b> en español, y además hace el mapa térmico del vuelo y el informe en PDF.</li></ol></div>
+  <figure class="fig"><img src="../../assets/t3/tv-fachada.jpg" alt="Termovisor midiendo una foto FLIR de la fachada de un bloque de viviendas" width="1280" height="840" loading="lazy"><figcaption>Una foto FLIR de mano abierta en Termovisor: zonas, línea, escala y ajustes de la medida.</figcaption></figure>
+  <h2>Por qué FLIR y DJI no se entienden</h2>
+  <p>Una foto térmica radiométrica parece un JPG normal, pero lleva dentro la medida de cada píxel. El problema es <b>dónde y cómo</b> la guarda cada fabricante:</p>
+  <div class="tabla"><table><tr><th>Marca</th><th>Formato</th><th>Cómo se lee la temperatura</th></tr>
+    <tr><td><b>FLIR</b></td><td>JPG radiométrico</td><td>Los datos en bruto y los parámetros de la cámara van dentro del JPG, en el formato propio de FLIR</td></tr>
+    <tr><td><b>DJI</b></td><td>R-JPEG</td><td>Los datos van en otro bloque del archivo y se convierten a grados con el DJI Thermal SDK</td></tr></table></div>
+  <p>Por eso los programas de cada marca solo entienden sus propias fotos. Según explican los fabricantes de conversores, como <a href="https://convert.critir.jp/en/blog/open-dji-thermal-images-in-flir-tools" rel="noopener">CRITIR</a>, FLIR Tools y FLIR Thermal Studio no leen las R-JPEG de DJI si no se convierten antes. Y <a href="https://www.dji.com/downloads/softwares/dji-dtat3" rel="noopener">DJI Thermal Analysis Tool 3</a>, gratis y muy útil, solo trabaja con fotos de drones DJI.</p>
+  <h2>Qué programas leen las dos</h2>
+  <p>Hemos revisado las opciones que existen en diciembre de 2026. Muy pocas leen las dos marcas a la vez:</p>
+  <div class="tabla"><table><tr><th>Programa</th><th>Fotos FLIR</th><th>Fotos DJI</th><th>Sistema</th><th>Qué es</th></tr><tr><td>FLIR Thermal Studio / FLIR Tools</td><td>Sí</td><td>No, hay que convertirlas</td><td>Windows</td><td>El programa de FLIR para sus cámaras</td></tr><tr><td>DJI Thermal Analysis Tool 3</td><td>No</td><td>Sí</td><td>Windows</td><td>Gratis, de DJI, para sus drones</td></tr><tr><td>Thermogram</td><td>Prevista</td><td>Sí</td><td>Python</td><td>Código abierto, en fase preliminar</td></tr><tr><td>ThermoVisionX</td><td>Sí</td><td>Sí</td><td>Mac</td><td>Suscripción de 69 a 269 USD al año</td></tr><tr><td>CRITIR (ASOLAB)</td><td>Sí</td><td>Sí</td><td>—</td><td>Japonés; también HIKMICRO; precio a consultar</td></tr><tr><td>Pix4D, DroneDeploy, Drone2Map</td><td>—</td><td>Para mosaicos</td><td>Varios</td><td>Hacen el mapa del vuelo; no son para analizar fotos de mano</td></tr><tr><td><b>Termovisor</b></td><td><b>Sí</b></td><td><b>Sí</b></td><td><b>Windows</b></td><td><b>En español, con mapa térmico e informes; incluido con el libro</b></td></tr></table></div>
+  <p class="nota" style="font-family:var(--sans);font-size:13.5px;color:var(--grey)">Fuentes: las webs de <a href="https://thermovisionx.com/" rel="noopener">ThermoVisionX</a>, <a href="https://critir.jp/en/blog/dji-rjpeg-flir-conversion-unnecessary" rel="noopener">CRITIR</a>, <a href="https://github.com/s-du/Thermogram" rel="noopener">Thermogram</a>, <a href="https://www.dji.com/downloads/softwares/dji-dtat3" rel="noopener">DJI</a> y <a href="https://www.flir.com/thermal-studio-suite" rel="noopener">FLIR</a>. Los programas cambian: si ves un dato desactualizado, avísanos.</p>
+  <h2>Termovisor: las dos marcas en el mismo programa</h2>
+  <p><a href="../../termovisor/">Termovisor</a> es el programa de análisis termográfico que acompaña al libro <a href="../../termografia/"><i>Termografía aérea y terrestre</i></a>. Con él están hechas todas las prácticas, de la fachada con la cámara de mano al mapa térmico de una finca con el dron.</p>
+  <div class="ideas"><div><b>Abre FLIR y DJI</b>Las fotos radiométricas de las cámaras FLIR y las R-JPEG de los drones térmicos de DJI, como el Mavic 3T, la serie Matrice 30T y 4T o las Zenmuse H20T y H30T.</div>
+    <div><b>Mide y corrige</b>Punto, zona y línea, con emisividad, temperatura reflejada, distancia, aire y humedad para cada foto.</div>
+    <div><b>Hace el mapa del vuelo</b>Coloca las fotos cenitales del dron, las equilibra y exporta el mapa en GeoTIFF de temperaturas.</div>
+    <div><b>Escribe el informe</b>PDF con ocho modelos y su criterio de valoración: envolvente, humedades, eléctrico, máquinas, fotovoltaica, terreno, ganado y general.</div></div>
+  <figure class="fig"><img src="../../assets/t3/tv-vacas.jpg" alt="Termovisor con una foto térmica R-JPEG de un DJI Mavic 3T sobre un rebaño de vacas" width="1280" height="840" loading="lazy"><figcaption>Una R-JPEG del Mavic 3T en el mismo programa: el rebaño de la práctica 4 del libro.</figcaption></figure>
+  <h2>Cómo analizar las fotos de FLIR y de DJI, paso a paso</h2>
+  <ol>
+    <li><b>Descarga Termovisor</b> desde <a href="../../termovisor/#descarga">su página</a>, descomprímelo y abre <i>Termovisor.exe</i>. Si eres lector del libro, <a href="../../termovisor/#clave">pide tu clave</a>.</li>
+    <li><b>Abre una carpeta</b> con <i>Archivo › Abrir carpeta</i>. Da igual que las fotos sean de la FLIR o del dron: el programa reconoce cada formato.</li>
+    <li><b>Revisa los ajustes de la medida</b> de cada foto (emisividad, temperatura reflejada, distancia) y pulsa <i>Aplicar</i>.</li>
+    <li><b>Mide</b> con una zona de referencia y otra en cada anomalía, y compara con la foto normal.</li>
+    <li><b>Añade las fotos al informe</b> y genera el PDF con el modelo que corresponda al trabajo.</li>
+    <li><b>Con un vuelo completo,</b> usa <i>Herramientas › Mapa térmico</i> para obtener el mapa y su GeoTIFF.</li></ol>
+  <figure class="fig"><img src="../../assets/t3/tv-mapa.jpg" alt="Mapa térmico de una finca hecho con Termovisor a partir de las fotos de un vuelo DJI" width="1280" height="840" loading="lazy"><figcaption>El mapa térmico de un vuelo del Mavic 3T, hecho en Termovisor y exportable en GeoTIFF.</figcaption></figure>
+  <h2>Para quién es</h2>
+  <ul><li><b>Termógrafos con cámara de mano que empiezan con dron</b> y no quieren dos programas ni dos flujos de trabajo.</li>
+    <li><b>Pilotos de dron térmico</b> que tienen que entregar un informe que el cliente entienda, no solo fotos de colores.</li>
+    <li><b>Estudiantes y técnicos</b> que aprenden con el libro y quieren practicar con fotos reales de las dos marcas.</li></ul>
+  <div class="ctas">
+    <a href="../../termovisor/"><span class="k">El programa</span><b>Termovisor para Windows</b>Descarga, capturas, fotos de ejemplo y la clave para lectores.<span class="ir">Ver Termovisor →</span></a>
+    <a href="../../termografia/"><span class="k">Medir desde el aire · 3</span><b>Termografía aérea y terrestre</b>El libro: de la cámara de mano al dron, con seis prácticas reales hechas con Termovisor.<span class="ir">Conocer el libro →</span></a>
+  </div>
+  <h2>Preguntas frecuentes</h2>
+<details><summary>¿Por qué FLIR Tools no abre las fotos térmicas de mi dron DJI?</summary><p>Porque cada marca guarda la temperatura a su manera dentro del JPG. FLIR usa su propio formato radiométrico y DJI usa el R-JPEG, que se lee con el DJI Thermal SDK. FLIR Tools y FLIR Thermal Studio no leen las R-JPEG de DJI sin convertirlas antes.</p></details><details><summary>¿Hay un programa gratis para las fotos térmicas de DJI?</summary><p>Sí: DJI Thermal Analysis Tool 3, de DJI. Mide y exporta, pero solo abre fotos de drones DJI, no las de una cámara de mano FLIR.</p></details><details><summary>¿Qué programa abre a la vez las fotos de FLIR y de DJI?</summary><p>Pocos. En diciembre de 2026 lo hacen, por ejemplo, ThermoVisionX (solo para Mac, por suscripción), CRITIR (de la empresa japonesa ASOLAB) y Termovisor, el programa para Windows que acompaña al libro Termografía aérea y terrestre.</p></details><details><summary>¿Termovisor funciona en Mac?</summary><p>Por ahora no: es para Windows 10 y 11 de 64 bits.</p></details><details><summary>¿Se puede hacer un mapa térmico con las fotos del dron?</summary><p>Sí. Termovisor coloca las fotos cenitales de un vuelo DJI, las equilibra y genera un mapa térmico georreferenciado que se exporta en GeoTIFF con la temperatura de cada píxel.</p></details>
+  <h2>Más guías</h2><ul><li><a href="../que-es-la-termografia/">Qué es la termografía infrarroja, con vídeo</a></li><li><a href="../../t3-cap3-camaras/">Comparador de cámaras térmicas FLIR y DJI</a></li><li><a href="../../t3-cap2-emisividades/">Tabla de emisividades</a></li><li><a href="../">Todas las guías</a></li></ul>
+</div></main>
+<div class="compra"><div class="wrap"><span><b>Termografía aérea y terrestre</b> · con el programa Termovisor</span><a class="btn pri" href="../../termografia/">Conocer el libro</a></div></div>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../../autor/">Sobre el autor</a> · <a href="../../privacidad.html">Privacidad</a></span></div><div class="wrap afil">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/aviso.js" defer></script>
+</body>
+</html>
