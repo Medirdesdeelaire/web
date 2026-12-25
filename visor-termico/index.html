@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor de imágenes térmicas online: fotos FLIR y de dron en el navegador</title>
+<meta name="description" content="Abre una foto térmica FLIR o un TIFF de temperaturas de tu dron DJI y mide la temperatura en el navegador, sin instalar nada. Tus fotos no salen de tu ordenador.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/visor-termico/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Visor de imágenes térmicas online: fotos FLIR y de dron en el navegador"><meta property="og:description" content="Abre una foto térmica FLIR o un TIFF de temperaturas de tu dron DJI y mide la temperatura en el navegador, sin instalar nada. Tus fotos no salen de tu ordenador.">
+<meta property="og:url" content="https://medirdesdeelaire.com/visor-termico/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/t3/tv-fachada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Termovisor", "item": "https://medirdesdeelaire.com/termovisor/"}, {"@type": "ListItem", "position": 3, "name": "Visor de imágenes térmicas online", "item": "https://medirdesdeelaire.com/visor-termico/"}]}, {"@type": "WebApplication", "name": "Termovisor Web", "url": "https://medirdesdeelaire.com/visor-termico/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Cualquier navegador actual", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Visor de imágenes térmicas en el navegador: abre fotos radiométricas FLIR y TIFF de temperaturas de dron, mide con punto y zona y cambia la paleta y el rango.", "author": {"@type": "Person", "name": "Dani Tena"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo ver una imagen térmica FLIR sin instalar nada?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Abre el JPG radiométrico de tu cámara FLIR en este visor: verás la temperatura de cada píxel, podrás cambiar la paleta y el rango, y medir con puntos y zonas."}}, {"@type": "Question", "name": "¿Se suben mis fotos a internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. El visor funciona entero en tu navegador: la foto se lee en tu ordenador y no se envía a ningún servidor."}}, {"@type": "Question", "name": "¿Por qué no abre directamente las fotos de mi dron DJI?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la temperatura de las R-JPEG de DJI solo se puede leer con el programa de DJI (su SDK), que no funciona dentro de una web. Expórtalas antes a TIFF con DJI Thermal Analysis Tool 3, que es gratis, o ábrelas directamente con Termovisor para Windows."}}, {"@type": "Question", "name": "¿Puedo cambiar la emisividad?", "acceptedAnswer": {"@type": "Answer", "text": "En las fotos FLIR, sí: emisividad, temperatura reflejada, distancia, temperatura del aire y humedad, y el visor recalcula todas las temperaturas. En un TIFF las temperaturas ya vienen calculadas."}}, {"@type": "Question", "name": "¿Qué diferencia hay con Termovisor?", "acceptedAnswer": {"@type": "Answer", "text": "Termovisor es el programa completo para Windows: abre las R-JPEG de DJI sin convertir, compara con la foto normal, hace el mapa térmico de un vuelo y genera el informe en PDF con ocho modelos de valoración."}}]}]}</script>
+<link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilo.css">
+<link rel="stylesheet" href="../assets/t3/t3.css">
+</head>
+<body class="t3">
+<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../piloto/">Piloto de dron</a><a href="../termografia/">Termografía</a><a href="../altura-120/">Altura 120</a><a href="../practico-sts-01/">Examen práctico STS-01</a><a href="../guias/">Guías</a><a href="../recursos/">Recursos</a><a href="../#avisos">Avisos</a></nav></div></header>
+<style>
+.tv-app{display:grid;grid-template-columns:1fr 290px;gap:18px;margin:22px 0 10px}
+.tv-lienzo{position:relative;background:#0A1A30;border-radius:8px;min-height:420px;align-self:start;display:grid;place-items:center;overflow:hidden}
+.tv-lienzo.encima{outline:3px dashed var(--teal-l);outline-offset:-10px}
+.tv-inicio{text-align:center;color:#E6EEF5;font-family:var(--sans);padding:30px 22px}
+.tv-inicio b{display:block;font-family:var(--serif);font-size:22px;color:#fff;margin-bottom:6px}
+.tv-inicio p{color:#C9D6E3;font-size:15px;margin:0 0 18px}
+.tv-inicio .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tv-inicio .btn.sec{border-color:rgba(255,255,255,.4);color:#fff;background:transparent;cursor:pointer}
+.tv-inicio label.btn{cursor:pointer}
+.tv-foto{display:none;position:relative;width:100%}
+.con-foto .tv-foto{display:block}.con-foto .tv-inicio{display:none}
+.con-foto.tv-app .tv-lienzo{min-height:0}
+.tv-foto canvas#tv-imagen{display:block;width:100%;height:auto}
+#tv-marcas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+#tv-cursor{position:absolute;pointer-events:none;background:rgba(10,26,48,.85);color:#fff;font:12px var(--mono);padding:3px 7px;border-radius:3px;white-space:nowrap}
+.tv-panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;font-family:var(--sans);font-size:14px;align-self:start}
+.tv-panel h3{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:16px 0 8px}
+.tv-panel h3:first-child{margin-top:0}
+.tv-panel select,.tv-panel input[type=text]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:4px;font:13.5px var(--mono);background:#fff;color:var(--ink)}
+.tv-panel select{font-family:var(--sans)}
+.tv-fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tv-fila label,.tv-pars label{display:block;font-size:12.5px;color:var(--grey)}
+.tv-pars{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tv-seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tv-seg label{flex:1;text-align:center;padding:7px;cursor:pointer}
+.tv-seg input{display:none}.tv-seg input:checked+span{color:#fff}
+.tv-seg label:has(input:checked){background:var(--navy);color:#fff}
+.tv-escala{display:flex;gap:10px;align-items:stretch;height:130px}
+.tv-escala canvas{width:16px;height:130px;border:1px solid var(--line)}
+.tv-escala div{display:flex;flex-direction:column;justify-content:space-between;font:12.5px var(--mono);color:var(--ink)}
+#tv-res{list-style:none;margin:0!important;padding:0;font-size:13px}
+#tv-res li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line);margin:0!important}
+#tv-res li b{font-family:var(--mono);color:var(--navy);min-width:26px}
+#tv-res li span{flex:1;font-family:var(--mono);font-size:12.5px}
+#tv-res li button{border:0;background:none;color:var(--grey);cursor:pointer;font-size:16px;line-height:1}
+#tv-res li.vacio{color:var(--grey);border:0}
+.tv-btns{display:flex;gap:8px;margin-top:14px}
+.tv-btns button{flex:1;padding:9px;border:1px solid var(--line);border-radius:4px;background:#fff;font:600 13.5px var(--sans);cursor:pointer;color:var(--navy)}
+.tv-btns button.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.tv-meta{font-size:13px;color:var(--grey);margin-bottom:4px;word-break:break-all}
+.tv-meta b{color:var(--navy);display:block;font-size:14px}
+#tv-aviso{background:#FFF3EA;border:1px solid #F3C9AE;color:#7A3A12;border-radius:6px;padding:12px 14px;font-family:var(--sans);font-size:14.5px;margin:10px 0}
+.tv-sin{opacity:.45;pointer-events:none}
+.con-foto .tv-sin{opacity:1;pointer-events:auto}
+@media (max-width:900px){.tv-app{grid-template-columns:1fr}.tv-lienzo{min-height:300px}}
+</style>
+<main class="pagina"><div class="wrap" style="max-width:1080px">
+  <p class="migas"><a href="../termovisor/">Termovisor</a> · Visor web</p>
+  <h1>Visor de imágenes térmicas</h1>
+  <p class="lead">Abre una foto radiométrica de FLIR o el TIFF de temperaturas de tu dron, mira la temperatura de cada punto y mide zonas, sin instalar nada. La foto no sale de tu ordenador.</p>
+  <div class="tv-app" id="tv-app">
+  <div class="tv-lienzo" id="tv-zona">
+    <div class="tv-inicio"><b>Abre una foto térmica</b><p>Un JPG radiométrico de FLIR o un TIFF de temperaturas de tu dron. También puedes arrastrarla aquí.</p>
+      <div class="acc"><label class="btn pri">Abrir foto<input type="file" id="tv-archivo" accept=".jpg,.jpeg,.tif,.tiff" hidden></label>
+      <button class="btn sec" type="button" data-ejemplo="ejemplos/flir-cuadro-electrico.jpg">Ejemplo FLIR</button>
+      <button class="btn sec" type="button" data-ejemplo="ejemplos/dron-planta-mavic3t.tif">Ejemplo de dron</button></div></div>
+    <div class="tv-foto"><canvas id="tv-imagen" width="1" height="1"></canvas><svg id="tv-marcas" viewBox="0 0 1 1" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg><div id="tv-cursor" hidden></div></div>
+  </div>
+  <aside class="tv-panel">
+    <h3>Foto</h3><div class="tv-meta"><b id="tv-nombre">Ninguna abierta</b><span id="tv-tipo">Tus fotos no salen de tu ordenador</span></div>
+    <div class="tv-sin">
+    <h3>Medir</h3><div class="tv-seg"><label><input type="radio" name="tv-herr" value="zona" checked><span>Zona</span></label><label><input type="radio" name="tv-herr" value="punto"><span>Punto</span></label></div>
+    <h3>Colores y rango</h3><select id="tv-pal" aria-label="Paleta"><option value="hierro">Hierro</option><option value="arcoiris">Arcoíris</option><option value="grises">Grises</option></select>
+    <div class="tv-fila" style="margin-top:8px"><label>Mín.<input type="text" id="tv-min" inputmode="decimal"></label><label>Máx.<input type="text" id="tv-max" inputmode="decimal"></label></div>
+    <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px"><input type="checkbox" id="tv-auto" checked> Automático</label>
+    <div class="tv-escala" style="margin-top:10px"><canvas id="tv-escala" width="16" height="256"></canvas><div><span id="tv-esc-max">—</span><span id="tv-esc-min">—</span></div></div>
+    <div id="tv-pars" hidden><h3>Ajustes de la medida</h3><div class="tv-pars"><label>Emisividad<input type="text" inputmode="decimal" data-par="emisividad"></label><label>T reflejada (°C)<input type="text" inputmode="decimal" data-par="reflejada"></label><label>Distancia (m)<input type="text" inputmode="decimal" data-par="distancia"></label><label>T aire (°C)<input type="text" inputmode="decimal" data-par="aire"></label><label>Humedad (%)<input type="text" inputmode="decimal" data-par="humedad"></label></div><div class="tv-btns"><button type="button" id="tv-aplicar">Aplicar</button></div></div>
+    <h3>Resultados</h3><ul id="tv-res"><li class="vacio">Pon un punto o una zona sobre la imagen.</li></ul>
+    <div class="tv-btns"><button type="button" id="tv-borrar">Borrar</button><button type="button" class="pri" id="tv-png">Descargar PNG</button></div>
+    </div>
+  </aside>
+</div>
+<div id="tv-aviso" hidden></div>
+  <p class="t3-nota">Termovisor Web es la versión sencilla, en el navegador, de <a href="../termovisor/">Termovisor</a>, el programa del libro <a href="../termografia/"><i>Termografía aérea y terrestre</i></a>.</p>
+  <div style="max-width:820px">
+  <h2>Qué fotos abre</h2>
+  <div class="tabla"><table><tr><th>Foto</th><th>¿Se abre?</th><th>Qué puedes hacer</th></tr>
+    <tr><td><b>JPG radiométrico de FLIR</b></td><td>Sí, directamente</td><td>Medir y cambiar emisividad, temperatura reflejada, distancia, aire y humedad</td></tr>
+    <tr><td><b>TIFF de temperaturas</b></td><td>Sí</td><td>Medir: las temperaturas ya vienen calculadas en el archivo</td></tr>
+    <tr><td><b>R-JPEG de un dron DJI</b></td><td>Exportándola antes a TIFF</td><td>Con DJI Thermal Analysis Tool 3 o con Termovisor, que la abre sin convertir</td></tr></table></div>
+  <h2>Fotos de un dron DJI: cómo pasarlas a TIFF</h2>
+  <ol class="t3-pasos">
+    <li><b>Descarga DJI Thermal Analysis Tool 3</b> desde la <a href="https://www.dji.com/downloads/softwares/dji-dtat3" rel="noopener" target="_blank">web de DJI</a>. Es gratis.</li>
+    <li><b>Abre tus fotos térmicas</b>, las que terminan en <i>_T.JPG</i>, y revisa la emisividad y la distancia.</li>
+    <li><b>Expórtalas como TIFF</b> de temperaturas y ábrelas aquí con <i>Abrir foto</i>.</li>
+  </ol>
+  <div class="caja">Si trabajas a menudo con dron, <a href="../termovisor/"><b>Termovisor</b></a> abre las R-JPEG de DJI directamente, junto a las de FLIR, y hace el mapa térmico del vuelo y el informe en PDF.</div>
+  <h2>El visor web y Termovisor</h2>
+  <div class="tabla"><table><tr><th></th><th>Visor web</th><th>Termovisor</th></tr>
+    <tr><td>Fotos FLIR</td><td>Sí</td><td>Sí</td></tr><tr><td>Fotos DJI</td><td>Exportadas a TIFF</td><td>Directamente</td></tr>
+    <tr><td>Punto y zona</td><td>Sí</td><td>Sí, y línea con su perfil</td></tr><tr><td>Foto normal al lado</td><td>No</td><td>Sí</td></tr>
+    <tr><td>Mapa térmico de un vuelo</td><td>No</td><td>Sí, con GeoTIFF</td></tr><tr><td>Informe en PDF</td><td>No</td><td>Sí, con ocho modelos</td></tr>
+    <tr><td>Dónde</td><td>En el navegador</td><td>Windows 10 y 11</td></tr></table></div>
+  <p><a class="btn pri" href="../termovisor/">Conocer Termovisor</a></p>
+  <h2>Preguntas frecuentes</h2><div class="faq"><details><summary>¿Puedo ver una imagen térmica FLIR sin instalar nada?</summary><p>Sí. Abre el JPG radiométrico de tu cámara FLIR en este visor: verás la temperatura de cada píxel, podrás cambiar la paleta y el rango, y medir con puntos y zonas.</p></details><details><summary>¿Se suben mis fotos a internet?</summary><p>No. El visor funciona entero en tu navegador: la foto se lee en tu ordenador y no se envía a ningún servidor.</p></details><details><summary>¿Por qué no abre directamente las fotos de mi dron DJI?</summary><p>Porque la temperatura de las R-JPEG de DJI solo se puede leer con el programa de DJI (su SDK), que no funciona dentro de una web. Expórtalas antes a TIFF con DJI Thermal Analysis Tool 3, que es gratis, o ábrelas directamente con Termovisor para Windows.</p></details><details><summary>¿Puedo cambiar la emisividad?</summary><p>En las fotos FLIR, sí: emisividad, temperatura reflejada, distancia, temperatura del aire y humedad, y el visor recalcula todas las temperaturas. En un TIFF las temperaturas ya vienen calculadas.</p></details><details><summary>¿Qué diferencia hay con Termovisor?</summary><p>Termovisor es el programa completo para Windows: abre las R-JPEG de DJI sin convertir, compara con la foto normal, hace el mapa térmico de un vuelo y genera el informe en PDF con ocho modelos de valoración.</p></details></div>
+  <p class="volver"><a href="../termovisor/">← Termovisor</a> · <a href="../guias/programa-termografia-flir-dji/">Un programa para FLIR y DJI</a> · <a href="../termografia/">El libro</a></p>
+  </div>
+</div></main>
+<script src="geotiff.js" defer></script><script src="termico.js" defer></script><script src="visor.js" defer></script>
+<div class="compra"><div class="wrap"><span><b>Termografía aérea y terrestre</b> · tapa blanda a todo color y Kindle</span><a class="btn pri" href="../#avisos">Avísame cuando salga</a></div></div>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../guias/">Guías</a> · <a href="../autor/">Sobre el autor</a> · <a href="../privacidad.html">Privacidad</a></span></div><div class="wrap afil">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/aviso.js" defer></script>
+</body>
+</html>
