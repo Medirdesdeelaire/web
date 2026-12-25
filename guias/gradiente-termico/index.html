@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradiente térmico: cómo encontrar el origen de una anomalía</title>
+<meta name="description" content="Qué es el gradiente térmico en termografía, por qué señala de dónde viene el calor o el frío y cómo leerlo con el perfil de una línea: conexiones eléctricas, humedades, infiltraciones y tuberías.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/guias/gradiente-termico/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Gradiente térmico: cómo encontrar el origen de una anomalía"><meta property="og:description" content="Qué es el gradiente térmico en termografía, por qué señala de dónde viene el calor o el frío y cómo leerlo con el perfil de una línea: conexiones eléctricas, humedades, infiltraciones y tuberías.">
+<meta property="og:url" content="https://medirdesdeelaire.com/guias/gradiente-termico/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/t3/tv-conexion.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://medirdesdeelaire.com/guias/gradiente-termico/#articulo", "headline": "Gradiente térmico: cómo encontrar el origen de una anomalía", "description": "Qué es el gradiente térmico en termografía, por qué señala de dónde viene el calor o el frío y cómo leerlo con el perfil de una línea: conexiones eléctricas, humedades, infiltraciones y tuberías.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "es", "mainEntityOfPage": "https://medirdesdeelaire.com/guias/gradiente-termico/", "image": "https://medirdesdeelaire.com/assets/t3/tv-conexion.jpg", "author": {"@type": "Person", "name": "Dani Tena", "url": "https://medirdesdeelaire.com/autor/"}, "publisher": {"@type": "Organization", "name": "Medir desde el aire", "url": "https://medirdesdeelaire.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el gradiente térmico en termografía?", "acceptedAnswer": {"@type": "Answer", "text": "Es cómo cambia la temperatura a lo largo de una distancia. Como el calor nace en un punto y se reparte desde ahí, el gradiente señala hacia dónde está el origen de una anomalía."}}, {"@type": "Question", "name": "¿Es lo mismo gradiente que salto térmico?", "acceptedAnswer": {"@type": "Answer", "text": "No exactamente. El salto térmico es la diferencia de temperatura entre dos puntos, o entre dentro y fuera; el gradiente es cómo cambia por unidad de distancia. En el día a día se usan como sinónimos."}}, {"@type": "Question", "name": "¿Cómo sé de dónde viene una humedad con la cámara térmica?", "acceptedAnswer": {"@type": "Answer", "text": "Por la forma y el gradiente de la mancha fría. Si el frío aumenta hacia el suelo, sube por capilaridad; si se abre en corro alrededor de un punto del techo, baja de una fuga. Conviene confirmarlo con un medidor de humedad."}}, {"@type": "Question", "name": "¿Cómo distingo un mal contacto de una sobrecarga?", "acceptedAnswer": {"@type": "Answer", "text": "Con el perfil a lo largo del cable. Si el terminal es el punto más caliente y la temperatura baja al alejarse, es el contacto. Si todo el cable está igual de caliente, apunta a la carga."}}, {"@type": "Question", "name": "¿Qué herramienta uso para ver el gradiente?", "acceptedAnswer": {"@type": "Answer", "text": "El perfil de una línea que cruce la anomalía. Casi todos los programas de termografía la tienen; en Termovisor es la herramienta Línea."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://medirdesdeelaire.com/guias/"}, {"@type": "ListItem", "position": 3, "name": "Gradiente térmico", "item": "https://medirdesdeelaire.com/guias/gradiente-termico/"}]}]}</script>
+<link rel="icon" href="../../assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<style>
+.guia .meta{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;color:var(--grey);margin:4px 0 26px}
+.guia .meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.guia .meta a{color:var(--navy);font-weight:600}
+.rapida{background:var(--navy);color:#E6EEF5;border-radius:10px;padding:26px 28px;margin:26px 0 8px}
+.rapida h2{color:#fff;font-size:21px;margin:0 0 14px}
+.rapida ol{margin:0 0 0 20px} .rapida li{margin:8px 0;font-size:16.5px} .rapida b{color:#fff}
+.fig{margin:22px 0}.fig img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 34px rgba(11,27,48,.18)}
+.fig figcaption{font-family:var(--sans);font-size:13px;color:var(--grey);margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.ideas div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:8px;padding:14px;font-family:var(--sans);font-size:14px;line-height:1.45}
+.ideas b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:4px}
+.ideas.usos{grid-template-columns:repeat(3,1fr)}.ideas.usos div{border-top-color:var(--teal)}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.ctas a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.45}
+.ctas a:hover{text-decoration:none;border-color:var(--teal);box-shadow:0 6px 18px rgba(19,41,75,.08)}
+.ctas .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.ctas b{color:var(--navy);font-size:16.5px}
+.ctas span.ir{color:var(--teal);font-weight:600;margin-top:auto}
+.guia .videos{grid-template-columns:1fr;margin-top:6px}
+.guia details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}
+.guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
+.guia details p{margin:10px 0 0}
+@media (max-width:860px){.ideas{grid-template-columns:1fr 1fr}.ideas.usos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ideas,.ideas.usos,.ctas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top claro"><div class="wrap"><a class="brand" href="../../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../../piloto/">Piloto de dron</a><a href="../../termografia/">Termografía</a><a href="../../altura-120/">Altura 120</a><a href="../../practico-sts-01/">Examen práctico STS-01</a><a href="../../guias/">Guías</a><a href="../../recursos/">Recursos</a><a href="../../#avisos">Avisos</a></nav></div></header>
+<main class="pagina guia"><div class="wrap">
+  <p class="migas"><a href="../../">Medir desde el aire</a> · <a href="../">Guías</a> · Termografía</p>
+  <h1>Gradiente térmico: cómo encontrar el origen de una anomalía</h1>
+  <p class="lead">Una mancha térmica dice que algo pasa; el gradiente dice dónde empieza. El calor nace en un punto y se reparte desde ahí, así que la temperatura cambia al alejarse del origen. Leer ese cambio es la forma más rápida de pasar de «aquí hay algo» a «el problema está aquí».</p>
+  <div class="meta"><img src="../../assets/autor.jpg" alt="" width="40" height="40"><span>Por <a href="../../autor/">Dani Tena</a>, ingeniero en geodesia y cartografía y termógrafo de nivel 1 · Diciembre de 2026</span></div>
+  <div class="rapida"><h2>En pocas palabras</h2><ol><li><b>El gradiente es cuánto cambia la temperatura por unidad de distancia.</b> En el día a día se confunde con el salto térmico, que es la diferencia total.</li><li><b>El pico marca el origen:</b> el calor, o el frío, nace ahí y se atenúa al alejarse.</li><li><b>La pendiente da pistas:</b> brusca, el origen está en la superficie o en el propio punto; suave, viene de dentro o de lejos.</li><li><b>Se lee con una línea</b> que cruce la anomalía y el perfil de temperaturas que dibuja.</li></ol></div>
+
+  <figure class="fig"><img src="../../assets/t3/tv-conexion.jpg" alt="Perfil de temperatura a lo largo de una conexión eléctrica en Termovisor" width="1280" height="840" loading="lazy"><figcaption>Una conexión en Termovisor: el terminal, más caliente que el cable, y la línea que recorre la pletina con su perfil.</figcaption></figure>
+  <h2>Gradiente y salto térmico no son lo mismo</h2>
+  <div class="tabla"><table><tr><th></th><th>Qué es</th><th>Para qué sirve</th></tr><tr><td><b>Salto térmico (ΔT)</b></td><td>La diferencia de temperatura entre dos puntos, o entre dentro y fuera</td><td>Es la condición para ver algo, y la medida de la gravedad cuando se compara con algo igual</td></tr><tr><td><b>Gradiente</b></td><td>Cómo cambia la temperatura a lo largo de una distancia, en °C por centímetro o por metro</td><td>Dice hacia dónde crece el calor o el frío, y por tanto dónde está el origen</td></tr></table></div>
+  <p>Muchos cursos y fichas dicen «gradiente» cuando hablan del salto térmico entre dentro y fuera de un edificio. No pasa nada si se entiende, pero conviene separar las dos ideas: el salto dice <b>cuánto</b>; el gradiente dice <b>de dónde</b>.</p>
+  <h2>Cómo leerlo: el perfil de una línea</h2>
+  <ol><li><b>Traza una línea que cruce la anomalía,</b> de zona sana a zona sana, pasando por el punto más caliente o más frío.</li>
+    <li><b>Mira el perfil:</b> dónde está el pico, si sube y baja igual por los dos lados o si cae por uno y se arrastra por el otro.</li>
+    <li><b>Traza una segunda línea perpendicular</b> para confirmar el origen en las dos direcciones.</li>
+    <li><b>Compara con la foto visible:</b> qué hay justo en el pico. Un tornillo, una junta, una grieta, el paso de una tubería.</li>
+    <li><b>Escríbelo en el informe:</b> «el calor se origina en el terminal y se transmite por el cable», no solo «el terminal está caliente».</li></ol>
+  <div class="caja"><b>Ojo con el metal brillante.</b> En cobre o aluminio limpios, los altibajos del perfil pueden ser cambios de emisividad, no de temperatura. Mide el gradiente sobre zonas de emisividad conocida: terminales oxidados, aislamientos o cinta aislante.</div>
+  <h2>Cuatro casos típicos</h2>
+  <div class="tabla"><table><tr><th>Caso</th><th>Lo que dice el gradiente</th><th>Conclusión</th></tr><tr><td><b>Conexión eléctrica</b></td><td>El terminal está más caliente que el cable, y la temperatura baja a lo largo de él</td><td>El origen es el contacto, flojo o sucio, no la carga</td></tr><tr><td></td><td>El cable está igual de caliente en todo su recorrido</td><td>Apunta a la carga: sobrecarga o desequilibrio entre fases</td></tr><tr><td><b>Humedad en un muro</b></td><td>El frío aumenta hacia el suelo, con el borde superior difuso</td><td>Sube por capilaridad desde abajo</td></tr><tr><td></td><td>Un corro frío que se abre alrededor de un punto del techo</td><td>Baja desde una fuga por encima</td></tr><tr><td><b>Infiltración de aire</b></td><td>Una lengua o un abanico que se abre desde una rendija</td><td>El aire entra por el vértice del abanico</td></tr><tr><td><b>Tubería o suelo radiante</b></td><td>Un trazo caliente con un punto donde se ensancha y se hace máximo</td><td>Posible fuga en ese punto: confírmalo antes de picar</td></tr></table></div>
+  <h2>Lo que puede engañarte</h2>
+  <ul><li><b>Los reflejos también tienen gradiente.</b> Muévete: si la mancha se desplaza contigo, es un reflejo.</li>
+    <li><b>El sol y la sombra</b> dibujan bordes con mucho gradiente que no tienen nada que ver con el defecto.</li>
+    <li><b>Los cambios de material</b> cambian la emisividad: un perfil que salta al pasar de pintura a metal no es calor.</li>
+    <li><b>La distancia y el tamaño:</b> si la anomalía ocupa pocos píxeles, el pico se aplana. Acércate o usa más zoom.</li></ul>
+  <h2>Con Termovisor</h2>
+  <p>La herramienta <i>Línea</i> de <a href="../../termovisor/">Termovisor</a> dibuja el perfil de temperaturas en el panel inferior, con la emisividad y la temperatura reflejada ya corregidas. Es la forma más directa de ver hacia dónde crece el calor: traza la línea, busca el pico y compáralo con la foto visible.</p>
+
+  <div class="ctas"><a href="../../termovisor/"><span class="k">El programa</span><b>Termovisor para Windows</b>Fotos de FLIR y de drones DJI, mapa térmico e informes, en español. Pruébalo 14 días completo, con tus fotos.<span class="ir">Probar Termovisor →</span></a><a href="../../termografia/"><span class="k">Medir desde el aire · 3</span><b>Termografía aérea y terrestre</b>El libro: de la cámara de mano al dron, con seis prácticas reales. Incluye la clave de Termovisor.<span class="ir">Conocer el libro →</span></a></div>
+  <h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué es el gradiente térmico en termografía?</summary><p>Es cómo cambia la temperatura a lo largo de una distancia. Como el calor nace en un punto y se reparte desde ahí, el gradiente señala hacia dónde está el origen de una anomalía.</p></details><details><summary>¿Es lo mismo gradiente que salto térmico?</summary><p>No exactamente. El salto térmico es la diferencia de temperatura entre dos puntos, o entre dentro y fuera; el gradiente es cómo cambia por unidad de distancia. En el día a día se usan como sinónimos.</p></details><details><summary>¿Cómo sé de dónde viene una humedad con la cámara térmica?</summary><p>Por la forma y el gradiente de la mancha fría. Si el frío aumenta hacia el suelo, sube por capilaridad; si se abre en corro alrededor de un punto del techo, baja de una fuga. Conviene confirmarlo con un medidor de humedad.</p></details><details><summary>¿Cómo distingo un mal contacto de una sobrecarga?</summary><p>Con el perfil a lo largo del cable. Si el terminal es el punto más caliente y la temperatura baja al alejarse, es el contacto. Si todo el cable está igual de caliente, apunta a la carga.</p></details><details><summary>¿Qué herramienta uso para ver el gradiente?</summary><p>El perfil de una línea que cruce la anomalía. Casi todos los programas de termografía la tienen; en Termovisor es la herramienta Línea.</p></details>
+  <h2>Más guías de termografía</h2><ul><li><a href="../programa-termografia-flir-dji/">Un programa de termografía para FLIR y DJI</a></li><li><a href="../abrir-fotos-termicas-dji/">Cómo abrir las fotos térmicas de un dron DJI</a></li><li><a href="../alternativa-flir-tools/">Alternativas a FLIR Tools</a></li><li><a href="../informe-termografico/">Cómo hacer un informe termográfico</a></li><li><a href="../que-es-la-termografia/">Qué es la termografía infrarroja</a></li><li><a href="../../visor-termico/">Visor básico de imágenes térmicas en el navegador</a></li><li><a href="../../t3-cap2-emisividades/">Tabla de emisividades</a></li><li><a href="../">Todas las guías</a></li></ul>
+</div></main>
+<div class="compra"><div class="wrap"><span><b>Termografía aérea y terrestre</b> · incluye el programa Termovisor</span><a class="btn pri" href="https://www.amazon.es/dp/B0HXQQ7XMK?tag=medirdesdeela-21" rel="noopener sponsored">Comprar en Amazon</a></div></div>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../../autor/">Sobre el autor</a> · <a href="../../privacidad.html">Privacidad</a></span></div><div class="wrap afil">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/aviso.js" defer></script>
+</body>
+</html>
