@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to open DJI thermal images and read the temperature on Windows</title>
+<meta name="description" content="Why thermal photos from a Mavic 3T or Matrice 30T look like a plain colour JPG with no temperature, what R-JPEG is, and how to measure them on Windows: DJI Thermal Analysis Tool, Termovisor or TIFF conversion.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/en/guides/open-dji-thermal-images/">
+<link rel="alternate" hreflang="en" href="https://medirdesdeelaire.com/en/guides/open-dji-thermal-images/"><link rel="alternate" hreflang="es" href="https://medirdesdeelaire.com/guias/abrir-fotos-termicas-dji/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How to open DJI thermal images and read the temperature on Windows"><meta property="og:description" content="Why thermal photos from a Mavic 3T or Matrice 30T look like a plain colour JPG with no temperature, what R-JPEG is, and how to measure them on Windows: DJI Thermal Analysis Tool, Termovisor or TIFF conversion."><meta property="og:url" content="https://medirdesdeelaire.com/en/guides/open-dji-thermal-images/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/t3/tv-vacas.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to open DJI thermal images and read the temperature on Windows", "description": "Why thermal photos from a Mavic 3T or Matrice 30T look like a plain colour JPG with no temperature, what R-JPEG is, and how to measure them on Windows: DJI Thermal Analysis Tool, Termovisor or TIFF conversion.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "mainEntityOfPage": "https://medirdesdeelaire.com/en/guides/open-dji-thermal-images/", "image": "https://medirdesdeelaire.com/assets/t3/tv-vacas.jpg", "author": {"@type": "Person", "name": "Dani Tena"}, "publisher": {"@type": "Organization", "name": "Medir desde el aire", "url": "https://medirdesdeelaire.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my drone thermal photo not show the temperature?", "acceptedAnswer": {"@type": "Answer", "text": "Because the photo viewer only reads the colour image. The temperature is stored in a separate block of the R-JPEG file that only dedicated programs read, such as DJI Thermal Analysis Tool or Termovisor."}}, {"@type": "Question", "name": "Which program opens DJI thermal photos at no cost?", "acceptedAnswer": {"@type": "Answer", "text": "DJI Thermal Analysis Tool 3, from DJI itself, for 64-bit Windows. It measures, corrects the parameters and exports reports, in English or Chinese, for DJI drone photos only."}}, {"@type": "Question", "name": "Can I open DJI thermal photos in FLIR Tools or FLIR Thermal Studio?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly: FLIR programs do not read DJI R-JPEGs unless they are converted first. Termovisor opens both brands in the same program."}}, {"@type": "Question", "name": "Is the temperature lost if I edit or send the photo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the file is saved again: editors, messaging apps and many phone apps recompress the JPG and delete the data block. Keep the originals from the card."}}]}]}</script>
+<link rel="icon" href="/assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/estilo.css">
+<style>
+.guia .meta{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;color:var(--grey);margin:4px 0 26px}
+.guia .meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.guia .meta a{color:var(--navy);font-weight:600}
+.rapida{background:var(--navy);color:#E6EEF5;border-radius:10px;padding:26px 28px;margin:26px 0 8px}
+.rapida h2{color:#fff;font-size:21px;margin:0 0 14px}
+.rapida ol{margin:0 0 0 20px} .rapida li{margin:8px 0;font-size:16.5px} .rapida b{color:#fff}
+.fig{margin:22px 0}.fig img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 34px rgba(11,27,48,.18)}
+.fig figcaption{font-family:var(--sans);font-size:13px;color:var(--grey);margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.ideas div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:8px;padding:14px;font-family:var(--sans);font-size:14px;line-height:1.45}
+.ideas b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:4px}
+.ideas.usos{grid-template-columns:repeat(3,1fr)}.ideas.usos div{border-top-color:var(--teal)}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.ctas a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.45}
+.ctas a:hover{text-decoration:none;border-color:var(--teal);box-shadow:0 6px 18px rgba(19,41,75,.08)}
+.ctas .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.ctas b{color:var(--navy);font-size:16.5px}
+.ctas span.ir{color:var(--teal);font-weight:600;margin-top:auto}
+.guia .videos{grid-template-columns:1fr;margin-top:6px}
+.guia details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}
+.guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
+.guia details p{margin:10px 0 0}
+@media (max-width:860px){.ideas{grid-template-columns:1fr 1fr}.ideas.usos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ideas,.ideas.usos,.ctas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top claro"><div class="wrap"><a class="brand" href="../../../en/termovisor/">Medir desde el aire</a><button class="menu" type="button" aria-label="Open menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../../../en/termovisor/">Termovisor</a><a href="../../../en/guides/open-dji-thermal-images/">DJI thermal images</a><a href="../../../en/guides/flir-tools-alternative/">FLIR Tools alternatives</a><a href="../../../en/guides/thermography-report/">Thermography report</a><a href="../../../en/termovisor/#waitlist">Waitlist</a><a href="../../../termovisor/" hreflang="es" lang="es">Español</a></nav></div></header>
+<main class="pagina guia"><div class="wrap">
+  <p class="migas"><a href="../../termovisor/">Termovisor</a> · Guides · Thermography</p>
+  <h1>How to open DJI thermal images and read the temperature on Windows</h1>
+  <p class="lead">You come back with a full card, open a Mavic 3T photo on your computer and all you see is a colour picture: not a single temperature. That is not a fault. DJI thermal photos store the measurement in their own format, R-JPEG, which the Windows photo viewer cannot read. This is how to open and measure them.</p>
+  <div class="meta"><img src="../../../assets/autor.jpg" alt="" width="40" height="40"><span>By Dani Tena, geodesy and cartography engineer and level 1 thermographer · December 2026 · <a href="../../../guias/abrir-fotos-termicas-dji/" hreflang="es" lang="es">Leer en español</a></span></div>
+  <div class="rapida"><h2>In short</h2><ol><li><b>The <i>_T</i> files are R-JPEGs:</b> they look like an ordinary JPG but carry the measurement of every pixel.</li><li><b>Photo viewers, browsers and image editors only show the colours.</b> To read degrees you need a program that understands R-JPEG.</li><li><b>DJI Thermal Analysis Tool 3</b> is DJI's own tool, at no cost: it measures and exports reports, in English or Chinese, for DJI photos only.</li><li><b>Termovisor</b> opens them together with FLIR photos and also builds the thermal map of the flight and the report.</li></ol></div>
+
+  <figure class="fig"><img src="../../../assets/t3/tv-vacas.jpg" alt="DJI Mavic 3T R-JPEG thermal photo opened in Termovisor with a herd of cows measured" width="1280" height="840" loading="lazy"><figcaption>A Mavic 3T R-JPEG opened in Termovisor: every pixel has its temperature.</figcaption></figure>
+  <h2>What the drone saves on the card</h2>
+  <div class="tabla"><table><tr><th>File ending</th><th>What it is</th><th>Temperature?</th></tr><tr><td><b>_T.JPG</b></td><td>The thermal photo, in R-JPEG format</td><td><b>Yes</b>, for every pixel</td></tr><tr><td>_V, _W or _Z.JPG</td><td>The visible photos, depending on the model and camera (wide or zoom)</td><td>No</td></tr></table></div>
+  <p>DJI thermal drones that save R-JPEGs include the <b>Mavic 3T</b>, the <b>Mavic 2 Enterprise Advanced</b>, the <b>Matrice 30T</b> and <b>Matrice 4T</b> series, and the <b>Zenmuse H20T, H20N, H30T and XT S</b> cameras: the models read by the <a href="https://www.dji.com/downloads/softwares/dji-thermal-sdk" rel="noopener">DJI Thermal SDK</a>.</p>
+  <h2>Why you cannot see the temperature</h2>
+  <p>An ordinary JPG only stores colours. An R-JPEG also stores the raw sensor data and the camera parameters in a separate block of the file. Ordinary programs ignore that block and show the colour image, which is just a view: the palette and the scale are not the measurement.</p>
+  <div class="caja"><b>Be careful with the file.</b> If the photo goes through an editor, a messaging app or a phone and is saved again, that block is lost, and the temperature with it. Always copy the originals from the card and work on the copy.</div>
+  <h2>Four ways to open them</h2>
+  <div class="tabla"><table><tr><th>Option</th><th>What it does</th><th>Best for</th></tr><tr><td><a href="https://www.dji.com/downloads/softwares/dji-dtat3" rel="noopener"><b>DJI Thermal Analysis Tool 3</b></a></td><td>DJI's tool, at no cost, for 64-bit Windows. Spot, rectangle, circle and line; emissivity, distance, humidity and reflected temperature; PDF or Word reports. English and Chinese, DJI photos only</td><td>DJI-only pilots who need to measure the odd photo</td></tr><tr><td><a href="../../termovisor/"><b>Termovisor</b></a></td><td>Opens DJI R-JPEGs and FLIR radiometric JPEGs. Measures, corrects the parameters, builds the thermal map of a flight as a GeoTIFF and produces the PDF report with eight assessment models</td><td>Anyone delivering reports or mixing handheld cameras and drones</td></tr><tr><td><b>Convert to TIFF</b></td><td>Turn each R-JPEG into a temperature image with the <a href="https://www.dji.com/downloads/softwares/dji-thermal-sdk" rel="noopener">DJI Thermal SDK</a> or open-source tools such as <a href="https://github.com/uav4geo/Thermal-Tools" rel="noopener">Thermal Tools</a>, for Pix4D, Metashape, WebODM or QGIS</td><td>Thermal orthomosaics in photogrammetry software</td></tr><tr><td><a href="../../../visor-termico/">Browser thermal viewer</a> (Spanish)</td><td>No installation. Opens FLIR photos and temperature TIFFs; it does not read DJI R-JPEGs directly</td><td>Quick checks on any computer</td></tr></table></div>
+  <p style="font-size:14px;color:var(--grey)">The DJI Thermal SDK has no macOS version, so on a Mac R-JPEGs only open in programs with their own reader, such as ThermoVisionX (paid), or in Windows running in a virtual machine.</p>
+  <h2>Making the measurement count</h2>
+  <ul><li><b>Note the flight height:</b> it is the distance used to correct air absorption.</li>
+    <li><b>Set the emissivity of the material</b> you are measuring, not the default stored in the photo.</li>
+    <li><b>Measure the reflected temperature</b> on site, especially on roofs and solar panels.</li>
+    <li><b>Compare like with like:</b> what matters is rarely the absolute temperature, but the difference from a comparable reference.</li></ul>
+  <div class="ctas"><a href="../../termovisor/#waitlist"><span class="k">The program</span><b>Termovisor for Windows</b>FLIR and DJI thermal photos, thermal maps and reports in one program, with a one-time licence. English version in preparation.<span class="ir">Join the waitlist →</span></a><a href="../open-dji-thermal-images/"><span class="k">Guide</span><b>DJI thermal images</b>Why the photos show no temperature and how to measure them on Windows.<span class="ir">Read the guide →</span></a></div>
+  <h2>Frequently asked questions</h2>
+<details><summary>Why does my drone thermal photo not show the temperature?</summary><p>Because the photo viewer only reads the colour image. The temperature is stored in a separate block of the R-JPEG file that only dedicated programs read, such as DJI Thermal Analysis Tool or Termovisor.</p></details><details><summary>Which program opens DJI thermal photos at no cost?</summary><p>DJI Thermal Analysis Tool 3, from DJI itself, for 64-bit Windows. It measures, corrects the parameters and exports reports, in English or Chinese, for DJI drone photos only.</p></details><details><summary>Can I open DJI thermal photos in FLIR Tools or FLIR Thermal Studio?</summary><p>Not directly: FLIR programs do not read DJI R-JPEGs unless they are converted first. Termovisor opens both brands in the same program.</p></details><details><summary>Is the temperature lost if I edit or send the photo?</summary><p>Yes, if the file is saved again: editors, messaging apps and many phone apps recompress the JPG and delete the data block. Keep the originals from the card.</p></details>
+  <h2>More guides</h2><ul><li><a href="../flir-tools-alternative/">FLIR Tools alternatives now that it has been discontinued</a></li><li><a href="../thermography-report/">How to write a thermography report your client understands</a></li><li><a href="../../termovisor/">Termovisor</a></li></ul>
+</div></main>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../../../autor/">About the author</a> (Spanish) · <a href="../../../privacidad.html">Privacy</a> (Spanish)</span></div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

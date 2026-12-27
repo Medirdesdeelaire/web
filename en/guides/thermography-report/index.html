@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to write a thermography report your client understands</title>
+<meta name="description" content="The seven parts of a thermography report, how to grade severity with ΔT and the temperature factor, the standards worth citing and the most common mistakes.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/en/guides/thermography-report/">
+<link rel="alternate" hreflang="en" href="https://medirdesdeelaire.com/en/guides/thermography-report/"><link rel="alternate" hreflang="es" href="https://medirdesdeelaire.com/guias/informe-termografico/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How to write a thermography report your client understands"><meta property="og:description" content="The seven parts of a thermography report, how to grade severity with ΔT and the temperature factor, the standards worth citing and the most common mistakes."><meta property="og:url" content="https://medirdesdeelaire.com/en/guides/thermography-report/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/t3/tv-informes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to write a thermography report your client understands", "description": "The seven parts of a thermography report, how to grade severity with ΔT and the temperature factor, the standards worth citing and the most common mistakes.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "inLanguage": "en", "mainEntityOfPage": "https://medirdesdeelaire.com/en/guides/thermography-report/", "image": "https://medirdesdeelaire.com/assets/t3/tv-informes.jpg", "author": {"@type": "Person", "name": "Dani Tena"}, "publisher": {"@type": "Organization", "name": "Medir desde el aire", "url": "https://medirdesdeelaire.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should a thermography report include?", "acceptedAnswer": {"@type": "Answer", "text": "Cover, scope, conditions and equipment, a summary of anomalies ranked by severity, one sheet per anomaly, limitations and the thermographer's signature."}}, {"@type": "Question", "name": "Which standard applies to building thermography?", "acceptedAnswer": {"@type": "Answer", "text": "ISO 6781-1:2023, which replaces EN 13187. For photovoltaics, IEC TS 62446-3."}}, {"@type": "Question", "name": "Can I use the absolute temperature as proof of a defect?", "acceptedAnswer": {"@type": "Answer", "text": "Better not: camera accuracy is around ±2 °C. What can be defended is the difference from a comparable reference, the ΔT."}}]}]}</script>
+<link rel="icon" href="/assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/estilo.css">
+<style>
+.guia .meta{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;color:var(--grey);margin:4px 0 26px}
+.guia .meta img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.guia .meta a{color:var(--navy);font-weight:600}
+.rapida{background:var(--navy);color:#E6EEF5;border-radius:10px;padding:26px 28px;margin:26px 0 8px}
+.rapida h2{color:#fff;font-size:21px;margin:0 0 14px}
+.rapida ol{margin:0 0 0 20px} .rapida li{margin:8px 0;font-size:16.5px} .rapida b{color:#fff}
+.fig{margin:22px 0}.fig img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 34px rgba(11,27,48,.18)}
+.fig figcaption{font-family:var(--sans);font-size:13px;color:var(--grey);margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.ideas div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:8px;padding:14px;font-family:var(--sans);font-size:14px;line-height:1.45}
+.ideas b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:4px}
+.ideas.usos{grid-template-columns:repeat(3,1fr)}.ideas.usos div{border-top-color:var(--teal)}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.ctas a{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.45}
+.ctas a:hover{text-decoration:none;border-color:var(--teal);box-shadow:0 6px 18px rgba(19,41,75,.08)}
+.ctas .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.ctas b{color:var(--navy);font-size:16.5px}
+.ctas span.ir{color:var(--teal);font-weight:600;margin-top:auto}
+.guia .videos{grid-template-columns:1fr;margin-top:6px}
+.guia details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:10px 0}
+.guia summary{cursor:pointer;font-family:var(--sans);font-weight:600;color:var(--navy)}
+.guia details p{margin:10px 0 0}
+@media (max-width:860px){.ideas{grid-template-columns:1fr 1fr}.ideas.usos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.ideas,.ideas.usos,.ctas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top claro"><div class="wrap"><a class="brand" href="../../../en/termovisor/">Medir desde el aire</a><button class="menu" type="button" aria-label="Open menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../../../en/termovisor/">Termovisor</a><a href="../../../en/guides/open-dji-thermal-images/">DJI thermal images</a><a href="../../../en/guides/flir-tools-alternative/">FLIR Tools alternatives</a><a href="../../../en/guides/thermography-report/">Thermography report</a><a href="../../../en/termovisor/#waitlist">Waitlist</a><a href="../../../termovisor/" hreflang="es" lang="es">Español</a></nav></div></header>
+<main class="pagina guia"><div class="wrap">
+  <p class="migas"><a href="../../termovisor/">Termovisor</a> · Guides · Thermography</p>
+  <h1>How to write a thermography report your client understands</h1>
+  <p class="lead">Clients do not pay for colourful pictures: they pay for a report that tells them what is wrong, how serious it is and what to fix first. This is the structure we use in our thermography book and in Termovisor's reports.</p>
+  <div class="meta"><img src="../../../assets/autor.jpg" alt="" width="40" height="40"><span>By Dani Tena, geodesy and cartography engineer and level 1 thermographer · December 2026 · <a href="../../../guias/informe-termografico/" hreflang="es" lang="es">Leer en español</a></span></div>
+  <div class="rapida"><h2>In short</h2><ol><li><b>Seven parts:</b> cover, scope, conditions and equipment, summary, anomaly sheets, limitations and signature.</li><li><b>One sheet per anomaly:</b> thermal and visible images, measurement, reference, ΔT and recommendation.</li><li><b>Severity is a difference</b> from something comparable, not an absolute temperature.</li><li><b>Sign what you have seen:</b> «consistent with…», plus the test that would confirm it.</li></ol></div>
+
+  <figure class="fig"><img src="../../../assets/t3/tv-informes.jpg" alt="Two pages of a thermography report: cover and anomaly sheet" width="1280" height="840" loading="lazy"><figcaption>Two pages of a report: the cover with the summary and the sheet of one anomaly.</figcaption></figure>
+  <h2>The seven parts</h2>
+  <ol><li><b>Cover:</b> client, site, date, thermographer and certification.</li><li><b>Scope:</b> what was requested, what was inspected and what was left out.</li>
+    <li><b>Conditions and equipment:</b> weather, temperature difference, camera, lens and parameters.</li><li><b>Summary:</b> a table of every anomaly ranked by severity, with the action for each.</li>
+    <li><b>Anomaly sheets:</b> one page per anomaly, with the thermal and visible images, measurements, ΔT and recommendation.</li>
+    <li><b>Limitations:</b> what thermography cannot guarantee in that case.</li><li><b>Signature.</b></li></ol>
+  <div class="caja"><b>Sign what you have seen, not what you assume.</b> «Pattern consistent with air infiltration; a pressure test is recommended to confirm it» is a thermographer's sentence. «There is an air leak», without checking, is not.</div>
+  <h2>How serious: compare like with like</h2>
+  <div class="tabla"><table><tr><th>Job</th><th>How it is graded</th><th>Example criteria</th></tr><tr><td><b>Electrical</b></td><td>ΔT against an identical component under the same load</td><td>1–3 °C investigate · 4–15 °C repair when possible · over 15 °C repair immediately (similar to the NETA scale)</td></tr><tr><td><b>Buildings</b></td><td>Internal surface temperature factor (fRsi)</td><td>fRsi = (T surface − T outside) / (T inside − T outside); the minimum depends on the climate</td></tr><tr><td><b>Solar PV</b></td><td>ΔT of the cell or module against its neighbours</td><td>With enough irradiance: at least 600 W/m² under IEC TS 62446-3</td></tr></table></div>
+  <p>These scales are guidelines: each sector, country and type of equipment has its own. Whatever scale you use, it must say what to do and for which equipment, and it must be <b>described in the report</b>.</p>
+  <h2>Standards worth citing</h2>
+  <div class="tabla"><table><tr><th>Standard</th><th>Subject</th></tr><tr><td><b>ISO 6781-1:2023</b></td><td>Detection of heat, air and moisture irregularities in buildings by infrared methods (replaces EN 13187)</td></tr><tr><td><b>IEC TS 62446-3</b></td><td>Outdoor infrared thermography of photovoltaic modules and plants</td></tr><tr><td><b>ISO 18436-7 and ISO 9712</b></td><td>Qualification and certification of thermographers, levels 1 to 3</td></tr><tr><td><b>NETA MTS</b></td><td>Maintenance testing of electrical equipment, including thermographic surveys (United States)</td></tr></table></div>
+  <h2>Mistakes that weaken a report</h2>
+  <div class="tabla"><table><tr><th>Mistake</th><th>Consequence</th><th>How to avoid it</th></tr><tr><td>Ignoring the weather</td><td>Sun, wind or rain hide the defects</td><td>Forecast and conditions before booking the client</td></tr><tr><td>Comparing with a different reference</td><td>A meaningless ΔT</td><td>Compare like with like, in the same conditions</td></tr><tr><td>Using absolute temperature as proof</td><td>±2 °C accuracy casts doubt on the result</td><td>Report the ΔT and the reference</td></tr><tr><td>Stating the cause without checking</td><td>A report that cannot be defended</td><td>«Consistent with…» and the confirming test</td></tr><tr><td>Delivering only images</td><td>The client does not know what to do</td><td>Summary with priorities and actions</td></tr></table></div>
+  <div class="ctas"><a href="../../termovisor/#waitlist"><span class="k">The program</span><b>Termovisor for Windows</b>FLIR and DJI thermal photos, thermal maps and reports in one program, with a one-time licence. English version in preparation.<span class="ir">Join the waitlist →</span></a><a href="../open-dji-thermal-images/"><span class="k">Guide</span><b>DJI thermal images</b>Why the photos show no temperature and how to measure them on Windows.<span class="ir">Read the guide →</span></a></div>
+  <h2>Frequently asked questions</h2>
+<details><summary>What should a thermography report include?</summary><p>Cover, scope, conditions and equipment, a summary of anomalies ranked by severity, one sheet per anomaly, limitations and the thermographer&#x27;s signature.</p></details><details><summary>Which standard applies to building thermography?</summary><p>ISO 6781-1:2023, which replaces EN 13187. For photovoltaics, IEC TS 62446-3.</p></details><details><summary>Can I use the absolute temperature as proof of a defect?</summary><p>Better not: camera accuracy is around ±2 °C. What can be defended is the difference from a comparable reference, the ΔT.</p></details>
+  <h2>More guides</h2><ul><li><a href="../open-dji-thermal-images/">How to open DJI thermal images and read the temperature on Windows</a></li><li><a href="../flir-tools-alternative/">FLIR Tools alternatives now that it has been discontinued</a></li><li><a href="../../termovisor/">Termovisor</a></li></ul>
+</div></main>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../../../autor/">About the author</a> (Spanish) · <a href="../../../privacidad.html">Privacy</a> (Spanish)</span></div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
