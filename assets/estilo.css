@@ -377,3 +377,9 @@ body{color:#1B1E23}
 .ps-tv-img img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .ps-tv-link{color:#fff;margin-left:18px;font-family:var(--sans);font-size:15px}
 @media(max-width:860px){.ps-tv{padding:54px 0}.ps-tv-in{grid-template-columns:1fr;gap:30px}}
+.ps-tv-clave{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:12px}
+.ps-tv-k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-l)}
+.ps-tv-clave a{display:flex;gap:14px;align-items:center;color:#D6E1EB;text-decoration:none;font-family:var(--sans);font-size:14px}
+.ps-tv-clave a b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
+.ps-tv-clave img{width:44px;height:auto;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.4);flex:none}
+.ps-tv-clave a:hover b{text-decoration:underline}
