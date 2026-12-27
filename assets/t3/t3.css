@@ -87,3 +87,6 @@ a.t3-card:hover{box-shadow:0 10px 26px rgba(19,41,75,.12);transform:translateY(-
 .tv-pronto{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--orange);border:1px solid var(--orange);border-radius:20px;padding:6px 14px}
 @media(max-width:860px){.tv-compra{grid-template-columns:1fr}}
 @media(max-width:480px){.tv-lib{grid-template-columns:1fr}.tv-lib img{width:140px}}
+/* Preguntas frecuentes de Termovisor: índice de temas */
+.faq-idx{margin:28px 0 8px}
+@media (max-width:700px){.faq-idx{grid-template-columns:1fr;gap:10px}.faq-idx .t3-card{flex-direction:row;align-items:center}.faq-idx .t3-card img{width:92px;min-width:92px;aspect-ratio:1/1}.faq-idx .t3-card .tx{padding:10px 14px}.faq-idx .t3-card p,.faq-idx .t3-card .ir{display:none}.faq-idx .t3-card h3{margin:2px 0 0;font-size:17px}}
