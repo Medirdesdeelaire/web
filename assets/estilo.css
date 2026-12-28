@@ -383,3 +383,8 @@ body{color:#1B1E23}
 .ps-tv-clave a b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
 .ps-tv-clave img{width:44px;height:auto;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.4);flex:none}
 .ps-tv-clave a:hover b{text-decoration:underline}
+
+/* Menú: separación con márgenes para Safari antiguo, que no entiende gap en flex */
+.nav{gap:0}.nav a+a{margin-left:26px}
+@media (max-width:1180px){.nav a+a{margin-left:16px}}
+.top.abierto .nav a+a{margin-left:0}
