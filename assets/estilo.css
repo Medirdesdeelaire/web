@@ -388,3 +388,12 @@ body{color:#1B1E23}
 .nav{gap:0}.nav a+a{margin-left:26px}
 @media (max-width:1180px){.nav a+a{margin-left:16px}}
 .top.abierto .nav a+a{margin-left:0}
+
+/* Recuadro de drones recomendados (enlaces de afiliado) */
+.afil{background:#fff;border:1px solid var(--line);border-left:3px solid #E07A3F;border-radius:4px;padding:18px 20px 12px;margin:28px 0;font-size:15.5px}
+.afil-t{font-weight:600;font-size:17px;margin-bottom:10px;color:#13294B}
+.afil ul{margin:0 0 6px;padding-left:20px}.afil li{margin:6px 0}
+.afil-f{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}.afil-f:first-of-type{border-top:0}
+.afil-c{flex:0 0 118px;font-weight:600;color:#13294B}
+.afil-n{font-size:13.5px;color:#5A6B7B;margin:10px 0 0}
+@media (max-width:560px){.afil-f{flex-direction:column;gap:2px}.afil-c{flex:none}}
