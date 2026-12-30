@@ -106,6 +106,7 @@
 <script>
 document.querySelectorAll(".video").forEach(function(v){function go(){var src=v.dataset.uid?"https://sketchfab.com/models/"+v.dataset.uid+"/embed?autostart=1&ui_theme=dark&dnt=1":"https://www.youtube-nocookie.com/embed/"+v.dataset.id+"?autoplay=1&rel=0";v.innerHTML='<iframe src="'+src+'" title="'+(v.dataset.uid?"Modelo 3D":"Vídeo")+'" allow="autoplay; fullscreen; xr-spatial-tracking; encrypted-media; picture-in-picture" allowfullscreen></iframe>';v.style.cursor="default"}v.addEventListener("click",go,{once:true});v.addEventListener("keydown",function(e){if(e.key==="Enter")go()},{once:true})});
 </script>
+<script src="/assets/tienda.js" defer></script>
 <script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/assets/aviso.js" defer></script>
 </body>
