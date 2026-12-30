@@ -1,0 +1,25 @@
+name: Aviso a Bing (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      todo:
+        description: 'Enviar todas las URL del sitemap'
+        type: boolean
+        default: false
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Esperar a que GitHub Pages publique
+        run: sleep 120
+      - name: Avisar a IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          TODO: ${{ inputs.todo }}
+        run: python3 .github/indexnow.py
