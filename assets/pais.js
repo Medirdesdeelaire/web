@@ -2,7 +2,9 @@
 (function () {
   try {
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (tz.indexOf("America/") !== 0 && tz !== "Pacific/Honolulu" && tz !== "Pacific/Galapagos") return;
+    var EU = {"Europe/Lisbon": ["portugal", "Portugal"], "Atlantic/Madeira": ["portugal", "Portugal"], "Atlantic/Azores": ["portugal", "Portugal"],
+      "Europe/Andorra": ["andorra", "Andorra"], "Europe/London": ["reino-unido", "Reino Unido"], "Africa/Casablanca": ["marruecos", "Marruecos"]};
+    if (tz.indexOf("America/") !== 0 && tz !== "Pacific/Honolulu" && tz !== "Pacific/Galapagos" && !EU[tz]) return;
     try { if (localStorage.getItem("pais-cerrado")) return; } catch (e) {}
     var z = tz.replace("America/", ""), p = null;
     var MX = ["Mexico_City","Cancun","Merida","Monterrey","Matamoros","Chihuahua","Ciudad_Juarez","Ojinaga","Mazatlan","Bahia_Banderas","Hermosillo","Tijuana"];
@@ -24,7 +26,12 @@
     if (!p && OTROS[z]) p = OTROS[z];
     if (!p && tz === "Pacific/Galapagos") p = OTROS["Guayaquil"];
     if (!p && BR.indexOf(z) > -1) p = ["brasil", "Brasil", "la ANAC"];
-    var txt = p ? "¿Vuelas en " + p[1] + "? Allí las normas las pone " + p[2] + ", no AESA."
+    if (EU[tz]) p = [EU[tz][0], EU[tz][1], ""];
+    var TX = {"portugal": "¿Vuelas en Portugal? Además de la norma europea, para grabar con el dron hace falta un permiso de la AAN.",
+      "andorra": "¿Vuelas en Andorra? No es de la UE: tiene su propio reglamento de drones y tu registro de AESA no vale allí.",
+      "reino-unido": "¿Vuelas en el Reino Unido? Desde el Brexit tiene sus propias normas: necesitas el Flyer ID y el Operator ID de la CAA.",
+      "marruecos": "¿Estás en Marruecos? Importar y volar un dron exige licencia previa, y la aduana retiene los que no la tienen."};
+    var txt = p && TX[p[0]] ? TX[p[0]] : p ? "¿Vuelas en " + p[1] + "? Allí las normas las pone " + p[2] + ", no AESA."
                 : "¿Vuelas fuera de España? Las normas de AESA no se aplican en tu país.";
     var url = p ? "/paises/" + p[0] + "/" : "/paises/";
     var ver = p ? "Normativa de drones en " + p[1] + " →" : "Normativa de drones por país →";
