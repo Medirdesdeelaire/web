@@ -2,7 +2,7 @@
 (function () {
   try {
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (tz.indexOf("America/") !== 0 && tz !== "Pacific/Honolulu") return;
+    if (tz.indexOf("America/") !== 0 && tz !== "Pacific/Honolulu" && tz !== "Pacific/Galapagos") return;
     try { if (localStorage.getItem("pais-cerrado")) return; } catch (e) {}
     var z = tz.replace("America/", ""), p = null;
     var MX = ["Mexico_City","Cancun","Merida","Monterrey","Matamoros","Chihuahua","Ciudad_Juarez","Ojinaga","Mazatlan","Bahia_Banderas","Hermosillo","Tijuana"];
@@ -13,6 +13,17 @@
     else if (z === "Lima") p = ["peru", "Perú", "el MTC"];
     else if (MX.indexOf(z) > -1) p = ["mexico", "México", "la AFAC"];
     else if (US.indexOf(z) > -1 || /^(Indiana|Kentucky|North_Dakota)\//.test(z) || tz === "Pacific/Honolulu") p = ["estados-unidos", "Estados Unidos", "la FAA"];
+    var OTROS = {"Guayaquil": ["ecuador", "Ecuador", "la DGAC"], "La_Paz": ["bolivia", "Bolivia", "la DGAC"],
+      "Costa_Rica": ["costa-rica", "Costa Rica", "la DGAC"], "Santo_Domingo": ["republica-dominicana", "República Dominicana", "el IDAC"],
+      "Montevideo": ["uruguay", "Uruguay", "la DINACIA"], "Tegucigalpa": ["honduras", "Honduras", "la AHAC"],
+      "Guatemala": ["guatemala", "Guatemala", "la DGAC"], "Panama": ["panama", "Panamá", "la AAC"],
+      "Asuncion": ["paraguay", "Paraguay", "la DINAC"], "Caracas": ["venezuela", "Venezuela", "el INAC"],
+      "El_Salvador": ["el-salvador", "El Salvador", "la AAC"], "Managua": ["nicaragua", "Nicaragua", "el INAC"],
+      "Havana": ["cuba", "Cuba", "el IACC"], "Belize": ["belice", "Belice", "la Aviación Civil"]};
+    var BR = ["Sao_Paulo","Bahia","Fortaleza","Recife","Belem","Manaus","Cuiaba","Campo_Grande","Porto_Velho","Boa_Vista","Rio_Branco","Araguaina","Maceio","Santarem","Noronha","Eirunepe"];
+    if (!p && OTROS[z]) p = OTROS[z];
+    if (!p && tz === "Pacific/Galapagos") p = OTROS["Guayaquil"];
+    if (!p && BR.indexOf(z) > -1) p = ["brasil", "Brasil", "la ANAC"];
     var txt = p ? "¿Vuelas en " + p[1] + "? Allí las normas las pone " + p[2] + ", no AESA."
                 : "¿Vuelas fuera de España? Las normas de AESA no se aplican en tu país.";
     var url = p ? "/paises/" + p[0] + "/" : "/paises/";
