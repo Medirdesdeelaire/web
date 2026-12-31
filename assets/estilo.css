@@ -472,10 +472,10 @@ li.en-sigue{display:none}
 .top.abierto .nav .nav-lib .nav-sub a{padding:11px 0 11px 6px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.05)}
 .top.abierto .nav .nav-lib+a{margin-left:0}}
 
-/* Portada · cuatro libros (tomo 4) */
-.ps-libros .l1{left:-6%;width:164px;transform:translateY(-46%) rotate(-8deg);z-index:1}
-.ps-libros .l2{left:13%;width:188px;transform:translateY(-52%) rotate(-3deg);z-index:2}
-.ps-libros .l3{right:-8%;top:56%;width:168px;transform:translateY(-50%) rotate(7deg);z-index:3}
-.ps-libros .l4{left:50%;width:208px;transform:translate(-44%,-50%);z-index:4}
+/* Portada · cuatro libros (tomo 4): los dos más vendidos arriba y grandes; termografía y teledetección delante, abajo */
+.ps-libros .l1{left:6%;top:40%;width:196px;transform:translateY(-50%) rotate(-4deg);z-index:2}
+.ps-libros .l2{left:46%;top:40%;width:210px;transform:translateY(-50%) rotate(3deg);z-index:3}
+.ps-libros .l3{left:-2%;right:auto;top:73%;width:136px;transform:translateY(-50%) rotate(-8deg);z-index:4}
+.ps-libros .l4{left:auto;right:-2%;top:73%;width:136px;transform:translateY(-50%) rotate(8deg);z-index:5}
 .ps-compra a:nth-child(5){grid-column:1/-1}
-@media (max-width:860px){.ps-libros .l1{left:0;width:112px}.ps-libros .l2{left:14%;width:128px}.ps-libros .l3{right:0;width:112px}.ps-libros .l4{width:146px}}
+@media (max-width:860px){.ps-libros .l1{width:148px}.ps-libros .l2{width:158px}.ps-libros .l3{width:102px;left:0}.ps-libros .l4{width:102px;right:0}}
