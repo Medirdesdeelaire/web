@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDVI en QGIS, Pix4D y Metashape: dónde se calcula en cada programa</title>
+<meta name="description" content="Cómo calcular el NDVI en QGIS con la Calculadora ráster, en Pix4Dmapper y en Agisoft Metashape, y qué cambia en cada uno.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/t4-cap5-software/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="NDVI en QGIS, Pix4D y Metashape: dónde se calcula en cada programa"><meta property="og:description" content="Cómo calcular el NDVI en QGIS con la Calculadora ráster, en Pix4Dmapper y en Agisoft Metashape, y qué cambia en cada uno.">
+<meta property="og:url" content="https://medirdesdeelaire.com/t4-cap5-software/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/t4/teledeteccion-social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Teledetección", "item": "https://medirdesdeelaire.com/teledeteccion/"}, {"@type": "ListItem", "position": 3, "name": "NDVI en QGIS, Pix4D y Metashape", "item": "https://medirdesdeelaire.com/t4-cap5-software/"}]}]}</script>
+<link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilo.css">
+<link rel="stylesheet" href="../assets/t3/t3.css">
+</head>
+<body class="t3">
+<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../piloto/">Piloto de dron</a><a href="../termografia/">Termografía</a><a href="../termovisor/" title="Programa Termovisor"><span class="nav-x">Programa </span>Termovisor</a><a href="../altura-120/" title="App Altura 120"><span class="nav-x">App </span>Altura 120</a><a href="../practico-sts-01/">Examen práctico STS-01</a><a href="../guias/" title="Guías de libre acceso">Guías<span class="nav-x"> de libre acceso</span></a><a href="../recursos/" title="Recursos de los libros">Recursos<span class="nav-x"> de los libros</span></a><a href="../#avisos">Avisos</a></nav></div></header>
+<main class="pagina"><div class="wrap">
+  <p class="migas">Capítulo 5 · Las plantas vistas en infrarrojo</p>
+  <h1>El NDVI en QGIS, Pix4D y Metashape</h1>
+  <p class="lead">La misma fórmula en los tres programas. Lo que cambia es dónde está la calculadora y cómo guarda cada uno la reflectancia.</p>
+<div class="tabla"><table><tr><th>Programa</th><th>Dónde</th><th>Fórmula del NDVI</th></tr><tr><td><b>QGIS</b></td><td>Caja de herramientas de Procesos › <i>Calculadora ráster</i></td><td><code>("nir@1" - "rojo@1") / ("nir@1" + "rojo@1")</code></td></tr><tr><td><b>Pix4Dmapper</b></td><td><i>Calculadora de índices</i>, en el paso 3 del proceso</td><td>Elige NDVI en la lista; usa las bandas de reflectancia</td></tr><tr><td><b>Agisoft Metashape</b></td><td><i>Herramientas › Calculadora ráster</i>, con el ortomosaico creado</td><td>(B4 − B2) / (B4 + B2) con la Sequoia: B2 rojo, B4 NIR</td></tr></table></div><div class="caja aviso">Metashape guarda la reflectancia multiplicada por 32 768. Para el NDVI da igual, porque es un cociente; para el SAVI o para comparar valores, divide antes cada banda.</div><p>Más detalle, con los errores habituales: <a href="../guias/calcular-ndvi-qgis/">Cómo calcular el NDVI en QGIS</a>.</p>
+  <p class="volver"><a href="../teledeteccion/">← Teledetección con dron y satélite</a> · <a href="../t4-datos/">Todos los datos del libro</a> · <a href="../guias/descargar-imagenes-sentinel-2/">Descargar Sentinel-2 paso a paso</a> · <a href="../guias/calcular-ndvi-qgis/">Calcular el NDVI en QGIS</a></p>
+</div></main>
+<div class="compra"><div class="wrap"><span><b>Teledetección con dron y satélite</b> · manual de iniciación con QGIS · tapa blanda a todo color</span><a class="btn pri" href="../#avisos">Avísame cuando salga</a></div></div>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../guias/">Guías</a> · <a href="../teledeteccion/">Teledetección</a> · <a href="../autor/">Sobre el autor</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/aviso.js" defer></script>
+</body>
+</html>

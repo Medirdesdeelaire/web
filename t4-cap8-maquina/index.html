@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de dosis variable: shapefile o ISOXML para la máquina</title>
+<meta name="description" content="Qué formato necesita el terminal del tractor para aplicar una dosis variable: shapefile con campo de dosis, ISOXML (ISOBUS) y formatos de cada marca.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://medirdesdeelaire.com/t4-cap8-maquina/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Medir desde el aire"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Mapa de dosis variable: shapefile o ISOXML para la máquina"><meta property="og:description" content="Qué formato necesita el terminal del tractor para aplicar una dosis variable: shapefile con campo de dosis, ISOXML (ISOBUS) y formatos de cada marca.">
+<meta property="og:url" content="https://medirdesdeelaire.com/t4-cap8-maquina/"><meta property="og:image" content="https://medirdesdeelaire.com/assets/t4/teledeteccion-social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Medir desde el aire", "item": "https://medirdesdeelaire.com/"}, {"@type": "ListItem", "position": 2, "name": "Teledetección", "item": "https://medirdesdeelaire.com/teledeteccion/"}, {"@type": "ListItem", "position": 3, "name": "Mapa de dosis variable", "item": "https://medirdesdeelaire.com/t4-cap8-maquina/"}]}]}</script>
+<link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/estilo.css">
+<link rel="stylesheet" href="../assets/t3/t3.css">
+</head>
+<body class="t3">
+<header class="top claro"><div class="wrap"><a class="brand" href="../">Medir desde el aire</a><button class="menu" type="button" aria-label="Abrir el menú" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('abierto');this.setAttribute('aria-expanded',t.classList.contains('abierto'))"><span></span></button><nav class="nav"><a href="../del-vuelo-al-plano/">Del vuelo al plano</a><a href="../piloto/">Piloto de dron</a><a href="../termografia/">Termografía</a><a href="../termovisor/" title="Programa Termovisor"><span class="nav-x">Programa </span>Termovisor</a><a href="../altura-120/" title="App Altura 120"><span class="nav-x">App </span>Altura 120</a><a href="../practico-sts-01/">Examen práctico STS-01</a><a href="../guias/" title="Guías de libre acceso">Guías<span class="nav-x"> de libre acceso</span></a><a href="../recursos/" title="Recursos de los libros">Recursos<span class="nav-x"> de los libros</span></a><a href="../#avisos">Avisos</a></nav></div></header>
+<main class="pagina"><div class="wrap">
+  <p class="migas">Capítulo 8 · Práctica 1 · Viñedo en espaldera</p>
+  <h1>Dosis variable: el archivo para la máquina</h1>
+  <p class="lead">Cómo llega a la abonadora o a la pulverizadora el mapa de dosis que sale de QGIS.</p>
+<div class="tabla"><table><tr><th>Formato</th><th>Qué es</th><th>Quién lo lee</th></tr><tr><td><b>Shapefile</b> o GeoPackage con un campo de dosis</td><td>Polígonos con la dosis de cada zona</td><td>La mayoría de terminales y plataformas de los fabricantes</td></tr><tr><td><b>ISOXML</b> (ISOBUS, ISO 11783-10)</td><td>El estándar para pasar tareas al terminal del tractor</td><td>Terminales ISOBUS de casi todas las marcas</td></tr><tr><td>Formatos propios</td><td>Los de cada fabricante</td><td>Se convierten en su plataforma en la nube o en su programa de escritorio</td></tr></table></div><div class="caja">Antes de entregar, pregunta al cliente qué terminal tiene y en qué formato lo carga. Un shapefile en <b>WGS 84 (EPSG:4326)</b> con un campo numérico de dosis es lo que más se acepta; el modelo del capítulo 9 lo exporta así si se lo pides.</div><p>Para aplicar con dron, la normativa es distinta: <a href="../guias/fumigar-con-dron/">Fumigar con dron en España</a>.</p>
+  <p class="volver"><a href="../teledeteccion/">← Teledetección con dron y satélite</a> · <a href="../t4-datos/">Todos los datos del libro</a> · <a href="../guias/descargar-imagenes-sentinel-2/">Descargar Sentinel-2 paso a paso</a> · <a href="../guias/calcular-ndvi-qgis/">Calcular el NDVI en QGIS</a></p>
+</div></main>
+<div class="compra"><div class="wrap"><span><b>Teledetección con dron y satélite</b> · manual de iniciación con QGIS · tapa blanda a todo color</span><a class="btn pri" href="../#avisos">Avísame cuando salga</a></div></div>
+<footer><div class="wrap"><span>© 2026 Dani Tena · Medir desde el aire</span><span><a href="../guias/">Guías</a> · <a href="../teledeteccion/">Teledetección</a> · <a href="../autor/">Sobre el autor</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
+<script data-goatcounter="https://medirdesdeelaire.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/aviso.js" defer></script>
+</body>
+</html>

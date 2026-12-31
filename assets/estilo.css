@@ -216,7 +216,7 @@ body{color:#1B1E23}
 .ps-tercero b{font-family:var(--serif);font-size:22px;line-height:1.15;font-weight:600}
 .ps-tercero span{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:4px 10px}
 .ps-serie .ps-intro{max-width:640px;color:var(--grey);font-size:18px}
-.ps-tomos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.ps-tomos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}@media (max-width:1100px){.ps-tomos{grid-template-columns:repeat(2,1fr)}}
 .ps-tomo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column}
 .ps-tomo .cub{height:210px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:20px}
 .ps-tomo .cub img,.ps-tomo .cub .ps-tercero{height:210px;width:auto;border-radius:3px;box-shadow:0 14px 30px rgba(11,27,48,.22)}
