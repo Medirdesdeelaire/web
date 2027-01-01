@@ -60,3 +60,22 @@
   }
   if (document.body) montar(); else document.addEventListener("DOMContentLoaded", montar);
 })();
+
+/* Web instalable y consultable sin cobertura (sw.js). Botón «Instalar» donde haya [data-instalar]. */
+(function () {
+  try {
+    if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+    var aviso = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault(); aviso = e;
+      document.querySelectorAll("[data-instalar]").forEach(function (b) { b.hidden = false; });
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-instalar]");
+      if (!b || !aviso) return;
+      aviso.prompt(); aviso.userChoice.finally(function () { aviso = null; b.hidden = true; });
+    });
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+      document.addEventListener("DOMContentLoaded", function () { document.querySelectorAll(".caja-instalar").forEach(function (c) { c.remove(); }); });
+  } catch (e) {}
+})();

@@ -1,0 +1,16 @@
+{
+  "name": "Medir desde el aire",
+  "short_name": "Medir aire",
+  "description": "Guías, herramientas y recursos de drones, fotogrametría, termografía y teledetección. Las páginas visitadas se pueden consultar sin cobertura.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A1A30",
+  "theme_color": "#13294B",
+  "lang": "es",
+  "icons": [
+    { "src": "/assets/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icono-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
