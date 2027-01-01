@@ -1,7 +1,7 @@
 {
   "id": "/",
   "name": "Medir desde el aire",
-  "short_name": "Medir aire",
+  "short_name": "Medir desde el aire",
   "description": "Guías, herramientas y recursos de drones, fotogrametría, termografía y teledetección. Las páginas visitadas se pueden consultar sin cobertura.",
   "start_url": "/",
   "scope": "/",
