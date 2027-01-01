@@ -67,6 +67,7 @@
     if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
     var aviso = null;
     window.addEventListener("beforeinstallprompt", function (e) {
+      if (!document.querySelector("[data-instalar]")) return;   // en el resto de páginas, Chrome muestra su propio aviso
       e.preventDefault(); aviso = e;
       document.querySelectorAll("[data-instalar]").forEach(function (b) { b.hidden = false; });
     });

@@ -487,3 +487,12 @@ li.en-sigue{display:none}
 .resena blockquote{margin:8px 0 12px;font-family:var(--serif);font-size:16px;line-height:1.55;color:var(--ink)}
 .resena figcaption{font-family:var(--sans);font-size:13px;color:var(--grey)}
 .resenas-pie{font-family:var(--sans);font-size:14px;color:var(--grey)}
+
+/* Portada · lo que se usa hoy sin pagar, bajo cada libro */
+.ps-item{display:flex;flex-direction:column}
+.ps-compra .ps-item>a:first-child{flex:1;border-radius:8px 8px 0 0}
+.ps-compra a.ps-libre{display:block;background:rgba(31,138,132,.16);border:1px solid rgba(143,211,201,.35);border-top:0;border-radius:0 0 8px 8px;padding:9px 14px;color:#8FD3C9;font-weight:600;font-size:13px;line-height:1.35}
+.ps-compra a.ps-libre:hover{background:rgba(31,138,132,.3);border-color:rgba(143,211,201,.6);text-decoration:none}
+.ps-compra a.ps-libre.fuerte{background:var(--teal);border-color:var(--teal);color:#fff}
+.ps-compra a.ps-libre.fuerte:hover{background:#24A097}
+.ps-compra .ps-item:nth-child(5){grid-column:1/-1}
